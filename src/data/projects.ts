@@ -130,5 +130,65 @@ export const projects: Project[] = [
     "hard": "33 automated tests, decimal money maths and WebAuthn passkeys.",
     "liveLabel": "Live site",
     "case": ""
+  },
+  {
+    "slug": "halo",
+    "title": "HALO",
+    "kind": "3D storefront · Concept",
+    "year": "2026",
+    "img": "/img/halo.jpg",
+    "real": true,
+    "live": "https://halo-store-one.vercel.app",
+    "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/halo",
+    "stack": [
+      "Three.js",
+      "GSAP",
+      "Vite",
+      "JavaScript"
+    ],
+    "summary": "A concept audio store with 210 products you can spin, explode and recolour in 3D, with bundles, collections and a find-your-fit flow.",
+    "hard": "Real-time 3D product views in the browser with Three.js and GSAP, with no model downloads blocking the page.",
+    "liveLabel": "Live demo",
+    "case": ""
+  },
+  {
+    "slug": "orbis",
+    "title": "ORBIS",
+    "kind": "Interactive 3D atlas · Concept",
+    "year": "2026",
+    "img": "/img/orbis.jpg",
+    "real": true,
+    "live": "https://orbis-atlas-six.vercel.app",
+    "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/orbis",
+    "stack": [
+      "Three.js",
+      "GSAP",
+      "Vite",
+      "JavaScript"
+    ],
+    "summary": "An interactive 3D Earth to explore seasons, winds, layers, an atlas of countries and a quiz, all drawn live in the browser.",
+    "hard": "A procedural planet rendered in real time with Three.js, with atmosphere, clouds and a moon, and no image textures.",
+    "liveLabel": "Live demo",
+    "case": ""
+  },
+  {
+    "slug": "sonara",
+    "title": "SONARA",
+    "kind": "Music studio · Concept",
+    "year": "2026",
+    "img": "/img/sonara.jpg",
+    "real": true,
+    "live": "https://sonara-studio-two.vercel.app",
+    "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/sonara",
+    "stack": [
+      "Web Audio API",
+      "Three.js",
+      "GSAP",
+      "Vite"
+    ],
+    "summary": "A music studio made of code: 39 rhythms synthesised live in your browser, with a pad sequencer, arranger and recorder. No samples, no downloads.",
+    "hard": "Every drum, bass note and melody is synthesised with the Web Audio API, so there are no audio files to load.",
+    "liveLabel": "Live demo",
+    "case": ""
   }
 ];
