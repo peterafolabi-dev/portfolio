@@ -29,7 +29,7 @@ function answer(raw: string): Msg {
   if (has(q, ['paystack', 'payment', 'pay']))
     return { from: 'bot', text: 'Payments are verified on the server: the amount and currency are re-checked against the order before anything is marked paid (Travel & Stays and RedCart). All of it runs in Paystack test mode, so no real money moves.', links: [{ label: 'Travel & Stays', href: '/work/travel-stays/' }, { label: 'RedCart', href: '/work/redcart/' }] };
   if (has(q, ['stack', 'skill', 'tech', 'language', 'framework', 'tool', 'react', 'django', 'typescript', 'python']))
-    return { from: 'bot', text: 'Languages: TypeScript, JavaScript, Python. Frontend: React, Next.js, Tailwind CSS. Backend and data: Django, Supabase, PostgreSQL. This site is Astro + React + Tailwind.' };
+    return { from: 'bot', text: 'Peter’s primary technologies include Python, Django, JavaScript, React, Next.js, HTML and CSS. His projects also use TypeScript, Tailwind CSS, Supabase and PostgreSQL. This site is built with Astro, React and Tailwind CSS.' };
   if (has(q, ['experience', 'intern', 'malhub', 'tools by fk', 'company', 'employ']))
     return { from: 'bot', text: 'Software Engineering Intern at MALhub, Ilorin (Aug – Oct 2026, on-site industrial training): built Travel & Stays in React and Supabase. Also Customer Support & Sales Assistant at Tools by FK (Jul 2026 – now, remote, part-time).', links: [{ label: 'Experience', href: '/#experience' }] };
   if (has(q, ['school', 'study', 'university', 'education', 'cgpa', 'grade', 'degree', 'minna', 'futminna']))
@@ -41,7 +41,7 @@ function answer(raw: string): Msg {
   if (has(q, ['github', 'code', 'repo', 'source']))
     return { from: 'bot', text: 'All the code is public on GitHub.', links: [{ label: 'github.com/peterafolabi-dev', href: GITHUB }] };
   if (has(q, ['who', 'about', 'peter', 'yourself', 'introduce']))
-    return { from: 'bot', text: 'Afolabi Peter is a Junior Full-Stack Engineer and Computer Engineering student at FUT Minna (class of 2028). He builds money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, and payments the server confirms.', links: [{ label: 'About', href: '/#about' }] };
+    return { from: 'bot', text: 'Afolabi Peter is a Computer Engineering student at FUT Minna and a full-stack web developer in Nigeria. He builds practical web applications and solves real problems.', links: [{ label: 'About', href: '/#about' }] };
   if (has(q, ['hi', 'hello', 'hey', 'help', 'what can']))
     return { from: 'bot', text: 'Hi! Ask me about Peter’s projects, tests, experience, stack, education or how to hire him.' };
   return { from: 'bot', text: 'I can only answer from what is on this site, and I am not sure about that one. Try asking about a project (for example “Oja Ledger”), tests, experience, stack, education, or how to contact Peter. Or just email him.', links: [{ label: `Email ${EMAIL}`, href: `mailto:${EMAIL}` }] };
@@ -55,14 +55,20 @@ export default function AskPeter() {
   const [val, setVal] = useState('');
   const end = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
+
+  const close = () => {
+    setOpen(false);
+    requestAnimationFrame(() => launcher.current?.focus());
+  };
 
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [msgs, open]);
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
   useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape' && open) close(); };
     addEventListener('keydown', k);
     return () => removeEventListener('keydown', k);
-  }, []);
+  }, [open]);
 
   const [ai, setAi] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -94,12 +100,12 @@ export default function AskPeter() {
   return (
     <div className="fixed bottom-[5.25rem] right-3 z-50 md:bottom-6 md:right-6">
       {open && (
-        <div role="dialog" aria-label="Ask about Peter" className="mb-3 flex h-[min(32rem,70vh)] w-[min(22rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-white/20 bg-ink/95 shadow-[0_20px_60px_-10px_rgba(0,0,0,.9),0_0_30px_rgba(255,74,28,.12)] backdrop-blur-xl">
+        <div id="ask-peter-dialog" role="dialog" aria-labelledby="ask-peter-title" aria-modal="false" className="mb-3 flex h-[min(32rem,70vh)] w-[min(22rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-white/20 bg-ink/95 shadow-[0_20px_60px_-10px_rgba(0,0,0,.9),0_0_30px_rgba(255,74,28,.12)] backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-white/[.14] px-4 py-3">
-            <div><p className="text-sm font-semibold text-white">Ask about Peter</p><p className="font-mono text-[10px] uppercase tracking-widest text-cream/75">{ai ? 'AI (Groq) · may make mistakes' : 'Answers from this site'}</p></div>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="grid size-8 place-items-center rounded-full text-cream/90 hover:bg-white/10">✕</button>
+            <div><p id="ask-peter-title" className="text-sm font-semibold text-white">Ask about Peter</p><p className="font-mono text-[10px] uppercase tracking-widest text-cream/75">{ai ? 'AI (Groq) · may make mistakes' : 'Answers from this site'}</p></div>
+            <button type="button" onClick={close} aria-label="Close chat" className="grid size-8 place-items-center rounded-full text-cream/90 hover:bg-white/10">✕</button>
           </div>
-          <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
+          <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite" aria-relevant="additions">
             {msgs.map((m, i) => (
               <div key={i} className={m.from === 'me' ? 'flex justify-end' : 'flex'}>
                 <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.from === 'me' ? 'bg-accent text-white' : 'border border-white/[.14] bg-panel text-cream/95'}`}>
@@ -117,7 +123,7 @@ export default function AskPeter() {
           </form>
         </div>
       )}
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close chat' : 'Ask about Peter'} className="ml-auto grid h-10 place-items-center rounded-full bg-accent px-4 text-xs md:h-12 md:px-5 md:text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_0_0_1px_rgba(255,74,28,.55),0_8px_28px_-6px_rgba(255,74,28,.6)] transition active:scale-95">
+      <button ref={launcher} type="button" onClick={() => open ? close() : setOpen(true)} aria-haspopup="dialog" aria-expanded={open} aria-label={open ? 'Close chat' : 'Ask about Peter'} className="ml-auto grid h-10 place-items-center rounded-full bg-accent px-4 text-xs md:h-12 md:px-5 md:text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_0_0_1px_rgba(255,74,28,.55),0_8px_28px_-6px_rgba(255,74,28,.6)] transition active:scale-95">
         {open ? 'Close' : 'Ask about Peter'}
       </button>
     </div>

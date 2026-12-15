@@ -4,10 +4,13 @@ const COUNT = 190;
 const conn = (typeof navigator !== 'undefined' ? (navigator as any).connection : undefined) as { saveData?: boolean; effectiveType?: string } | undefined;
 /** Slow links load fewer frames (never different-shaped ones): Data Saver or 2G -> every 4th, 3G -> every 2nd. */
 const step = !conn ? 1 : conn.saveData === true || ['slow-2g', '2g'].includes(conn.effectiveType ?? '') ? 4 : conn.effectiveType === '3g' ? 2 : 1;
-const small = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 767px)').matches;
-/** Large desktop screens get the 1920x1080 frames (upscaled from the 720p source); smaller screens the 1280x720 ones. */
-const hd = !small && step === 1 && typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1100px)').matches;
-const src = (i: number) => `/img/${small ? 'seq-s' : hd ? 'seq-hd' : 'seq'}/${String(i + 1).padStart(3, '0')}.jpg`;
+/** Select the frame set at runtime so rotation and responsive resizing use the appropriate asset size. */
+const sourceSet = () => {
+  const small = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 767px)').matches;
+  const hd = !small && step === 1 && typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1100px)').matches;
+  return small ? 'seq-s' : hd ? 'seq-hd' : 'seq';
+};
+const src = (i: number) => `/img/${sourceSet()}/${String(i + 1).padStart(3, '0')}.jpg`;
 
 /** Full-screen scroll-scrubbed image sequence (190 frames) behind the whole page. */
 export default function SeqBackground() {
@@ -22,6 +25,9 @@ export default function SeqBackground() {
     const frames: HTMLImageElement[] = [];
     let last = -1;
     let ready = false;
+    let generation = 0;
+    let started = false;
+    let activeSet = sourceSet();
 
     // Retina-sharp drawing: the canvas backing store is sized to its CSS box x devicePixelRatio,
     // and each frame is drawn with "cover" scaling at that resolution (no CSS up-scaling of a small bitmap).
@@ -97,14 +103,32 @@ export default function SeqBackground() {
       if (i < 0) return;
       state.set(i, 'loading');
       const im = frames[i];
-      im.onload = im.onerror = () => { state.set(i, 'done'); if (i === 0) ready = true; update(); pump(); };
+      const requestGeneration = generation;
+      im.onload = im.onerror = () => {
+        if (dead || requestGeneration !== generation) return;
+        state.set(i, 'done'); if (i === 0) ready = true; update(); pump();
+      };
       im.src = src(i);
     };
-    const start = () => { for (let k = 0; k < 6; k++) pump(); };
+    const start = () => { started = true; for (let k = 0; k < 6; k++) pump(); };
     pump();
     if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 
-    const onResize = () => { fit(); update(); };
+    const onResize = () => {
+      fit();
+      const nextSet = sourceSet();
+      if (nextSet !== activeSet) {
+        activeSet = nextSet;
+        generation++;
+        ready = false;
+        last = -1;
+        state.clear();
+        for (const im of frames) { im.onload = null; im.onerror = null; im.removeAttribute('src'); }
+        pump();
+        if (started) for (let k = 0; k < 5; k++) pump();
+      }
+      update();
+    };
     fit();
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', onResize);

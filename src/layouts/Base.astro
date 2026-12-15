@@ -7,13 +7,13 @@ import SeqBackground from '../components/SeqBackground';
 
 interface Props { title?: string; description?: string; home?: boolean }
 const {
-  title = 'Afolabi Peter — Junior Full-Stack Engineer',
-  description = 'Afolabi Peter, Junior Full-Stack Engineer and Computer Engineering student in Nigeria. Builds money-handling software: an offline ledger with a tamper-evident hash chain, bookings the database will not double, server-verified Paystack payments. Open to remote roles and internships.',
+  title = 'Afolabi Peter — Full-Stack Web Developer',
+  description = 'Afolabi Peter is a Computer Engineering student at FUT Minna and a full-stack web developer in Nigeria. He builds practical web applications with Python, Django, JavaScript, React and Next.js. Open to remote roles and internships.',
   home = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site).href;
-const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Afolabi Peter', jobTitle: 'Junior Full-Stack Engineer', url: Astro.site?.href, email: 'mailto:afolabiprosper329@gmail.com', alumniOf: 'Federal University of Technology, Minna', sameAs: ['https://github.com/peterafolabi-dev', 'https://www.linkedin.com/in/afolabipeter-dev'] };
+const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Afolabi Peter', jobTitle: 'Full-Stack Web Developer', description: 'Computer Engineering student at the Federal University of Technology, Minna, and full-stack web developer based in Nigeria.', url: Astro.site?.href, email: 'mailto:afolabiprosper329@gmail.com', affiliation: { '@type': 'CollegeOrUniversity', name: 'Federal University of Technology, Minna' }, knowsAbout: ['Python', 'Django', 'JavaScript', 'React', 'Next.js', 'HTML', 'CSS'], sameAs: ['https://github.com/peterafolabi-dev', 'https://www.linkedin.com/in/afolabipeter-dev'] };
 import AskPeter from '../components/AskPeter';
 import PageChrome from '../components/PageChrome';
 ---
@@ -25,8 +25,8 @@ import PageChrome from '../components/PageChrome';
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-<meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /><meta name="theme-color" content="#09090b" />
+<meta property="og:type" content="website" /><meta property="og:site_name" content="Afolabi Peter" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={ogImage} /><meta name="theme-color" content="#09090b" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23293237'/%3E%3Cpath d='M9 24 16 8l7 16' stroke='%23FF4A1C' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
