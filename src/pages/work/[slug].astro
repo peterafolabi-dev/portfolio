@@ -9,12 +9,14 @@ export function getStaticPaths() {
 }
 const { p, next } = Astro.props;
 const c = cases[p.slug];
-const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
+const isConcept = p.status === 'concept';
+interface SnippetSource { title: string; file: string; why: string; code: string; url: string; test: string; testUrl?: string }
+const snips = (snippets as Record<string, SnippetSource[]>)[p.slug] ?? [];
 ---
-<Base title={`${p.title} — Afolabi Peter`} description={p.summary}>
+<Base title={`${p.title} ${isConcept ? 'Concept overview' : 'Case study'} — Afolabi Peter`} description={isConcept ? `${p.title} is an interactive concept demo by Afolabi Peter, exploring ${p.kind.toLowerCase()}.` : p.summary}>
 <article class="wrap pb-16 pt-32 sm:pt-40">
   <a href="/work/" class="font-mono text-xs uppercase tracking-widest text-cream/90 hover:text-accent">← All projects</a>
-  <p class="eyebrow mt-8">Case study · {p.kind}</p>
+  <p class="eyebrow mt-8">{isConcept ? 'Concept overview' : 'Case study'} · {p.kind}</p>
   <h1 class="mt-3 text-[clamp(2.4rem,6.5vw,4.75rem)] font-semibold leading-[.92] tracking-[-0.04em]">{p.title}</h1>
 
   <div class="card mt-10 overflow-hidden p-2.5 sm:p-3">
@@ -34,6 +36,8 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
       {p.note && <p class="rounded-full border border-amber/40 bg-amber/10 px-3.5 py-1.5 text-amber">{p.note}</p>}
     </div>
   )}
+
+  {isConcept && <p class="mt-5 rounded-2xl border border-amber/30 bg-amber/10 px-4 py-3 text-sm text-cream/90">Interactive concept demo, not a production application. This page describes the experience and its implementation.</p>}
 
   {c ? (
     <div class="mt-14 space-y-16">
@@ -90,8 +94,8 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
     </div>
   ) : (
     <div class="mt-12 grid gap-10 md:grid-cols-2">
-      <section><h2 class="eyebrow mb-3 !text-teal">What it is</h2><p class="text-lg text-cream/94">{p.summary}</p></section>
-      <section><h2 class="eyebrow mb-3 !text-teal">The hard part</h2><p class="text-lg text-cream/94">{p.hard}</p></section>
+      <section><h2 class="eyebrow mb-3 !text-teal">{isConcept ? 'Concept' : 'What it is'}</h2><p class="text-lg text-cream/94">{p.summary}</p></section>
+      <section><h2 class="eyebrow mb-3 !text-teal">{isConcept ? 'What the demo implements' : 'The hard part'}</h2><p class="text-lg text-cream/94">{p.hard}</p></section>
     </div>
   )}
 

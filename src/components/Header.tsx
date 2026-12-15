@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const links = [
   { label: 'Work', href: '/#work', id: 'work' },
@@ -11,6 +11,9 @@ export default function Header({ home = false }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
   const [hidden, setHidden] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const mobileMenu = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -35,14 +38,29 @@ export default function Header({ home = false }: { home?: boolean }) {
   }, [home]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && open) {
+        e.preventDefault();
+        setOpen(false);
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [open]);
+
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      mobileMenu.current?.querySelector<HTMLElement>('a')?.focus();
+    } else if (wasOpen.current) {
+      wasOpen.current = false;
+      menuButton.current?.focus();
+    }
+  }, [open]);
 
   return (
     <header
-      className={`fixed inset-x-0 top-3 z-50 flex justify-center px-3 transition-transform duration-500 sm:top-5 ${hidden ? '-translate-y-[140%]' : ''}`}
+      className={`fixed inset-x-0 top-[calc(env(safe-area-inset-top,0px)+0.75rem)] z-50 flex justify-center px-3 transition-transform duration-500 sm:top-[calc(env(safe-area-inset-top,0px)+1.25rem)] ${hidden ? '-translate-y-[140%]' : ''}`}
     >
       <div className="w-full max-w-3xl">
         <nav
@@ -71,6 +89,7 @@ export default function Header({ home = false }: { home?: boolean }) {
           <div className="flex items-center gap-1.5">
             <a href="/#contact" className="btn btn-primary !px-5 !py-2.5">Let’s talk</a>
             <button
+              ref={menuButton}
               type="button"
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -88,7 +107,10 @@ export default function Header({ home = false }: { home?: boolean }) {
         </nav>
 
         <div
+          ref={mobileMenu}
           id="mobile-menu"
+          inert={!open}
+          aria-hidden={!open}
           className={`mt-2 origin-top overflow-hidden rounded-3xl border border-white/[.14] bg-ink/90 backdrop-blur-xl transition-all duration-300 md:hidden ${open ? 'max-h-96 opacity-100' : 'pointer-events-none max-h-0 border-transparent opacity-0'}`}
         >
           <ul className="p-2">

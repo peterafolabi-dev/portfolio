@@ -17,8 +17,9 @@ const redcartCode = [
   "    return redirect('products:checkout')",
 ].join('\n');
 
-const s = snippets as Record<string, any[]>;
-const fromSnippet = (x: any, lang: Lang): Peek => ({ title: x.title, file: x.file, lang, why: x.why, code: x.code, url: x.url, proof: x.test, proofUrl: x.testUrl });
+interface SnippetSource { title: string; file: string; why: string; code: string; url: string; test: string; testUrl?: string }
+const s = snippets as Record<string, SnippetSource[]>;
+const fromSnippet = (x: SnippetSource, lang: Lang): Peek => ({ title: x.title, file: x.file, lang, why: x.why, code: x.code, url: x.url, proof: x.test, proofUrl: x.testUrl });
 
 export const peeks: Record<string, Peek> = {
   'oja-ledger': fromSnippet(s['oja-ledger'][0], 'ts'),

@@ -1,15 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/projects';
+import { cases } from '../../data/cases';
 import CodePeek from '../../components/CodePeek';
 import { peeks } from '../../data/peeks';
+const implementedCount = projects.filter((project) => project.status === 'implemented').length;
+const conceptCount = projects.filter((project) => project.status === 'concept').length;
+const caseCount = Object.keys(cases).length;
 ---
-<Base title="Projects — Afolabi Peter" description="Nine real projects by Afolabi Peter: fintech, marketplace, e-commerce, edtech, logistics and 3D web, each with a live demo and code.">
+<Base title="Projects — Afolabi Peter" description={`${implementedCount} implemented projects and ${conceptCount} interactive concept demos by Afolabi Peter, with live demos and source code.`}>
 <section class="wrap pb-20 pt-32 sm:pt-40">
   <p class="mb-5 inline-block rounded-md bg-cream/10 px-3 py-1 text-sm text-cream/92">I love building things</p>
-  <p class="eyebrow mb-4">Selected work · {projects.length} projects</p>
+  <p class="eyebrow mb-4">Selected work · {projects.length} projects, {conceptCount} concepts</p>
   <h1 class="text-[clamp(2.6rem,7vw,5rem)] font-semibold leading-[.92] tracking-[-0.04em]">Projects</h1>
-  <p class="mt-6 max-w-xl text-base text-cream/90 sm:text-lg">Nine real, shipped projects across fintech, marketplaces, e-commerce, edtech, logistics and 3D web experiences. Each one has a live demo, the code on GitHub, and a short case study.</p>
+  <p class="mt-6 max-w-xl text-base text-cream/90 sm:text-lg">{implementedCount} implemented projects across fintech, marketplaces, e-commerce, edtech and logistics, plus {conceptCount} interactive concept demos. Every page includes a live demo and source code; the {caseCount} long-form case studies explain decisions and lessons learned.</p>
 
   <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((p, i) => (
@@ -20,6 +24,7 @@ import { peeks } from '../../data/peeks';
             <div class="px-2 pb-2 pt-4">
               <div class="flex items-baseline justify-between gap-3"><h2 class="text-xl font-medium tracking-tight group-hover:text-accent">{p.title}</h2><span class="font-mono text-[11px] text-cream/75">0{i + 1} · {p.year}</span></div>
               <p class="mt-1 text-sm text-cream/90">{p.kind}</p>
+              <p class="mt-1 font-mono text-[10px] uppercase tracking-wider text-teal">{p.status === 'concept' ? 'Interactive concept demo' : 'Implemented project'}</p>
               <p class="mt-3 line-clamp-3 text-sm text-cream/90">{p.summary}</p>
               {p.note && <p class="mt-3 text-xs text-amber">{p.note}</p>}
               <div class="mt-4 flex flex-wrap gap-1.5">{p.stack.slice(0, 4).map((s) => <span class="rounded-full border border-white/20 px-2.5 py-1 font-mono text-[10.5px] text-cream/90">{s}</span>)}</div>

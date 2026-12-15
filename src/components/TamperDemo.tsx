@@ -1,41 +1,23 @@
 import { useEffect, useMemo, useState } from 'react';
+import { sealAll, verifyChain, type RowStatus, type SealedRow } from '../lib/hashChain';
 
 /** A tiny, real hash-chained ledger (same idea as Oja Ledger): edit an amount and watch the chain break. */
-interface Row { memo: string; kobo: number; prev: string; hash: string }
 const START: { memo: string; kobo: number }[] = [
   { memo: 'Sold 12 bags of rice', kobo: 4_800_000 },
   { memo: 'Restocked from the depot', kobo: -3_000_000 },
   { memo: 'Transfer from a customer', kobo: 2_150_000 },
   { memo: 'Paid for transport', kobo: -350_000 },
 ];
-const GENESIS = '0'.repeat(64);
-
-async function sha256(text: string): Promise<string> {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-const seal = (seq: number, prev: string, memo: string, kobo: number) => sha256(`${seq}|${prev}|${memo}|${kobo}`);
-async function sealAll(items: { memo: string; kobo: number }[]): Promise<Row[]> {
-  const rows: Row[] = [];
-  let prev = GENESIS;
-  for (let i = 0; i < items.length; i++) {
-    const hash = await seal(i + 1, prev, items[i].memo, items[i].kobo);
-    rows.push({ ...items[i], prev, hash });
-    prev = hash;
-  }
-  return rows;
-}
 const naira = (k: number) => `${k < 0 ? '−' : ''}₦${(Math.abs(k) / 100).toLocaleString('en-NG', { maximumFractionDigits: 0 })}`;
 const short = (h: string) => `${h.slice(0, 4)} ${h.slice(4, 8)} ${h.slice(8, 12)}`;
 
-type Status = { kind: 'ok' } | { kind: 'changed' } | { kind: 'link' };
-
 export default function TamperDemo() {
   const [supported] = useState(() => typeof crypto !== 'undefined' && !!crypto.subtle);
-  const [stored, setStored] = useState<Row[]>([]);   // what was written when each entry was recorded
+  const [stored, setStored] = useState<SealedRow[]>([]);   // what was written when each entry was recorded
   const [noted, setNoted] = useState('');            // the fingerprint the owner wrote down
   const [edits, setEdits] = useState<Record<number, number>>({});  // visitor's changes (naira) by index
-  const [live, setLive] = useState<string[]>([]);    // recomputed hashes of the (possibly edited) entries
+  const [status, setStatus] = useState<RowStatus[]>([]);
+  const [verifying, setVerifying] = useState(false);
 
   useEffect(() => {
     if (!supported) return;
@@ -44,23 +26,14 @@ export default function TamperDemo() {
 
   const current = useMemo(() => stored.map((r, i) => ({ memo: r.memo, kobo: edits[i] !== undefined ? edits[i] * 100 : r.kobo })), [stored, edits]);
 
-  // verify: recompute each hash from the current amounts and the STORED previous hash, like verifyChain() does
   useEffect(() => {
     if (!stored.length) return;
     let live = true;
-    (async () => {
-      const out: string[] = [];
-      for (let i = 0; i < stored.length; i++) out.push(await seal(i + 1, stored[i].prev, current[i].memo, current[i].kobo));
-      if (live) setLive(out);
-    })();
+    setVerifying(true);
+    verifyChain(stored, current).then((result) => { if (live) { setStatus(result); setVerifying(false); } });
     return () => { live = false; };
   }, [stored, current]);
-
-  const status: Status[] = stored.map((r, i) => {
-    if (live[i] && live[i] !== r.hash) return { kind: 'changed' };
-    return { kind: 'ok' };
-  });
-  const firstBad = status.findIndex((s) => s.kind !== 'ok');
+  const firstBad = status.findIndex((s) => s !== 'ok');
   const headNow = stored.at(-1)?.hash ?? '';
   const chainOk = firstBad === -1;
   const fingerprintMatches = headNow === noted;
@@ -80,8 +53,12 @@ export default function TamperDemo() {
     <div className="card overflow-hidden">
       <div className={`flex flex-wrap items-center justify-between gap-3 border-b border-white/[.14] px-5 py-4 sm:px-6 ${chainOk ? (fingerprintMatches ? 'bg-teal/10' : 'bg-amber/10') : 'bg-accent/15'}`} role="status" aria-live="polite">
         <p className="text-sm font-medium sm:text-base">
-          {!chainOk
-            ? `✗ Entry #${firstBad + 1} was changed after it was recorded`
+        {verifying
+          ? 'Checking the seal…'
+          : !chainOk
+            ? status[firstBad] === 'link'
+              ? `✗ Entry #${firstBad + 1} no longer links to the entry before it`
+              : `✗ Entry #${firstBad + 1} was changed after it was recorded`
             : fingerprintMatches
               ? '✓ Books balanced and sealed'
               : '⚠ Chain is valid again, but the fingerprint is not the one you wrote down'}
@@ -91,8 +68,8 @@ export default function TamperDemo() {
 
       <ol className="divide-y divide-white/[.12]">
         {stored.map((r, i) => {
-          const s = status[i] ?? { kind: 'ok' };
-          const bad = s.kind !== 'ok';
+          const s = verifying ? 'checking' : status[i] ?? 'ok';
+          const bad = s !== 'ok';
           const amount = edits[i] !== undefined ? edits[i] : r.kobo / 100;
           return (
             <li key={i} className={`grid grid-cols-[2rem_1fr_auto] items-center gap-x-3 gap-y-1 px-5 py-3.5 sm:grid-cols-[2rem_1.4fr_9rem_1fr_6.5rem] sm:px-6 ${bad ? 'bg-accent/[.07]' : ''}`}>
@@ -108,7 +85,7 @@ export default function TamperDemo() {
                 />
               </label>
               <span className="col-span-2 font-mono text-[11px] text-cream/75 sm:col-span-1">seal {short(r.hash)}</span>
-              <span className={`justify-self-end font-mono text-[11px] uppercase tracking-wider ${bad ? 'text-accent' : 'text-teal'}`}>{bad ? 'changed' : 'sealed'}</span>
+              <span className={`justify-self-end font-mono text-[11px] uppercase tracking-wider ${bad ? 'text-accent' : 'text-teal'}`}>{s === 'changed' ? 'changed' : s === 'link' ? 'broken link' : s === 'checking' ? 'checking' : 'sealed'}</span>
             </li>
           );
         })}

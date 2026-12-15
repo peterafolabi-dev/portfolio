@@ -8,6 +8,7 @@ export default function ProjectCarousel({ items }: { items: Item[] }) {
   const [pct, setPct] = useState(0);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
   const drag = useRef({ down: false, x: 0, left: 0, moved: false });
 
   const update = useCallback(() => {
@@ -18,11 +19,19 @@ export default function ProjectCarousel({ items }: { items: Item[] }) {
     setAtEnd(t.scrollLeft > max - 8);
   }, []);
 
-  useEffect(() => { update(); addEventListener('resize', update); return () => removeEventListener('resize', update); }, [update]);
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const onMotion = () => setReduceMotion(motion.matches);
+    onMotion();
+    motion.addEventListener('change', onMotion);
+    update();
+    addEventListener('resize', update);
+    return () => { motion.removeEventListener('change', onMotion); removeEventListener('resize', update); };
+  }, [update]);
 
   const go = (dir: 1 | -1) => {
     const t = track.current; if (!t) return;
-    t.scrollBy({ left: dir * Math.max(300, t.clientWidth * 0.7), behavior: 'smooth' });
+    t.scrollBy({ left: dir * Math.max(300, t.clientWidth * 0.7), behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
   return (
@@ -31,6 +40,7 @@ export default function ProjectCarousel({ items }: { items: Item[] }) {
         ref={track}
         onScroll={update}
         tabIndex={0}
+        role="region"
         aria-label="Projects. Scroll sideways, drag, or use the arrow keys."
         onKeyDown={(e) => { if (e.key === 'ArrowRight') { go(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(-1); e.preventDefault(); } }}
         onPointerDown={(e) => { if (e.pointerType !== 'mouse') return; drag.current = { down: true, x: e.clientX, left: track.current!.scrollLeft, moved: false }; }}

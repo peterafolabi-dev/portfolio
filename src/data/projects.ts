@@ -1,9 +1,9 @@
 export interface Project {
   note?: string;
-  slug: string; title: string; kind: string; year: string; img: string; real: boolean;
+  slug: string; title: string; kind: string; year: string; img: string; status: 'implemented' | 'concept';
   live: string; liveLabel: string; case?: string; repo: string; stack: string[]; summary: string; hard: string;
 }
-// Real project data, taken from the live site afolabi-peter.vercel.app.
+// Portfolio project facts shared by the project pages and chatbot.
 export const projects: Project[] = [
   {
     "slug": "oja-ledger",
@@ -11,7 +11,7 @@ export const projects: Project[] = [
     "kind": "Fintech · Own product",
     "year": "2026",
     "img": "/img/oja.jpg",
-    "real": true,
+    "status": "implemented",
     "live": "https://oja-ledger.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/oja-ledger",
     "stack": [
@@ -33,7 +33,7 @@ export const projects: Project[] = [
     "kind": "Marketplace · MALhub internship",
     "year": "Aug – Oct 2026",
     "img": "/img/travel.jpg",
-    "real": true,
+    "status": "implemented",
     "live": "https://travel-stays.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/travel-stays",
     "stack": [
@@ -54,7 +54,7 @@ export const projects: Project[] = [
     "kind": "E-commerce · Own product",
     "year": "Dec 2025 – now",
     "img": "/img/redcart.jpg",
-    "real": true,
+    "status": "implemented",
     "live": "https://redcart-ten.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/Retail-Logistics-Core",
     "stack": [
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     "kind": "EdTech · For FUT Minna students",
     "year": "2026",
     "img": "/img/studyflow.jpg",
-    "real": true,
+    "status": "implemented",
     "live": "https://studyflow-xt1x.onrender.com",
     "repo": "https://github.com/peterafolabi-dev/studyflow",
     "stack": [
@@ -99,7 +99,7 @@ export const projects: Project[] = [
     "kind": "Shipment tracking · Demo",
     "year": "2026",
     "img": "/img/logitrack.jpg",
-    "real": true,
+    "status": "implemented",
     "live": "https://logitrack-demo-kappa.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/LogiTrack",
     "stack": [
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     "kind": "Personal finance · Naira",
     "year": "2026",
     "img": "/img/spendwise.jpg",
-    "real": true,
+    "status": "implemented",
     "live": "https://spendwise-topaz-nine.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/Spendwise",
     "stack": [
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     "kind": "3D storefront · Concept",
     "year": "2026",
     "img": "/img/halo.jpg",
-    "real": true,
+    "status": "concept",
     "live": "https://halo-store-one.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/halo",
     "stack": [
@@ -157,7 +157,7 @@ export const projects: Project[] = [
     "kind": "Interactive 3D atlas · Concept",
     "year": "2026",
     "img": "/img/orbis.jpg",
-    "real": true,
+    "status": "concept",
     "live": "https://orbis-atlas-six.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/orbis",
     "stack": [
@@ -177,7 +177,7 @@ export const projects: Project[] = [
     "kind": "Music studio · Concept",
     "year": "2026",
     "img": "/img/sonara.jpg",
-    "real": true,
+    "status": "concept",
     "live": "https://sonara-studio-two.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/sonara",
     "stack": [
