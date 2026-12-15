@@ -3,7 +3,7 @@ export interface Project {
   slug: string; title: string; kind: string; year: string; img: string; real: boolean;
   live: string; liveLabel: string; case?: string; repo: string; stack: string[]; summary: string; hard: string;
 }
-// Real project data, taken from the live site afolabi-peter.vercel.app.
+// Project data displayed on the canonical portfolio site: https://portfolio-one-kappa-p2gg1ejjj4.vercel.app.
 export const projects: Project[] = [
   {
     "slug": "oja-ledger",
