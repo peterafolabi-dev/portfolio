@@ -1,6 +1,6 @@
 # Afolabi Peter: portfolio
 
-Live: **https://portfolio-one-kappa-p2gg1ejjj4.vercel.app**
+Live: **https://afolabipeter-dev.vercel.app**
 
 My portfolio as a junior full-stack engineer: nine real projects, each with a case study covering the problem, my decisions and what I got wrong. No invented clients or metrics.
 
