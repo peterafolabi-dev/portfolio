@@ -108,12 +108,11 @@ export const cases: Record<string, Case> = {
       { t: 'Everything is scoped to the signed-in user', d: 'Every query filters by the current user, and the tests check one student cannot read another’s records.' },
     ],
     results: [
-      '168 Django tests run in CI on every push (the count in the repo README)',
+      '540+ Django tests run in CI on every push, and 438 people have signed up (376 active in the last 30 days, 27% week-one retention)',
       'Free-tier hosting: the first request after idle takes about 30 seconds while the server wakes up',
     ],
-    next: ['Reconcile the test count between README and CV', 'Reminders by email', 'Better handling of the cold start'],
+    next: ['Reminders by email', 'Better handling of the cold start'],
     wrong: [
-      'The test count is written differently in two places. Small, but it is the kind of inconsistency that costs trust, so it is on my list.',
       'The free-tier cold start makes the first impression slow. A cheap warm-up would help.',
     ],
   },

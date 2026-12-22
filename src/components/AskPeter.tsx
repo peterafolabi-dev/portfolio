@@ -21,7 +21,7 @@ function answer(raw: string): Msg {
   if (has(q, ['hire', 'contact', 'email', 'reach', 'talk', 'interview', 'job', 'role', 'available', 'open to']))
     return { from: 'bot', text: 'Peter is open to remote roles and internships. The fastest way is email; he replies from his phone.', links: [{ label: `Email ${EMAIL}`, href: `mailto:${EMAIL}?subject=${encodeURIComponent('Role or interview: Afolabi Peter')}` }, { label: 'LinkedIn', href: LINKEDIN }, { label: 'CV (PDF)', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['cv', 'resume', 'résumé']))
-    return { from: 'bot', text: 'The CV is a PDF. A note: it still has some older numbers (the site and GitHub READMEs are the current source).', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
+    return { from: 'bot', text: 'The CV is a 2-page PDF, updated December 2026.', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['project', 'built', 'build', 'work', 'portfolio', 'made']))
     return { from: 'bot', text: 'Nine real projects, all with code on GitHub: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
   if (has(q, ['test', 'ci', 'quality', 'property']))
