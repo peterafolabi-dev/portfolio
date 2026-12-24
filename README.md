@@ -2,7 +2,7 @@
 
 Live: **https://afolabipeter-dev.vercel.app**
 
-My portfolio as a junior full-stack engineer: nine real projects, each with a case study covering the problem, my decisions and what I got wrong. No invented clients or metrics.
+My portfolio as a Full-Stack Developer: nine real projects, each with a case study covering the problem, my decisions and what I got wrong. No invented clients or metrics.
 
 ## What's on it
 

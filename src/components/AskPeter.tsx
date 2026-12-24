@@ -41,7 +41,7 @@ function answer(raw: string): Msg {
   if (has(q, ['github', 'code', 'repo', 'source']))
     return { from: 'bot', text: 'All the code is public on GitHub.', links: [{ label: 'github.com/peterafolabi-dev', href: GITHUB }] };
   if (has(q, ['who', 'about', 'peter', 'yourself', 'introduce']))
-    return { from: 'bot', text: 'Afolabi Peter is a Junior Full-Stack Engineer and Computer Engineering student at FUT Minna (class of 2028). He builds money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, and payments the server confirms.', links: [{ label: 'About', href: '/#about' }] };
+    return { from: 'bot', text: 'Afolabi Peter is a Full-Stack Developer and Computer Engineering student at FUT Minna (class of 2028). He builds money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, and payments the server confirms.', links: [{ label: 'About', href: '/#about' }] };
   if (has(q, ['hi', 'hello', 'hey', 'help', 'what can']))
     return { from: 'bot', text: 'Hi! Ask me about Peter’s projects, tests, experience, stack, education or how to hire him.' };
   return { from: 'bot', text: 'I can only answer from what is on this site, and I am not sure about that one. Try asking about a project (for example “Oja Ledger”), tests, experience, stack, education, or how to contact Peter. Or just email him.', links: [{ label: `Email ${EMAIL}`, href: `mailto:${EMAIL}` }] };

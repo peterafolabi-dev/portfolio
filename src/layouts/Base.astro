@@ -7,13 +7,13 @@ import SeqBackground from '../components/SeqBackground';
 
 interface Props { title?: string; description?: string; home?: boolean }
 const {
-  title = 'Afolabi Peter — Junior Full-Stack Engineer',
-  description = 'Afolabi Peter, Junior Full-Stack Engineer and Computer Engineering student in Nigeria. Builds money-handling software: an offline ledger with a tamper-evident hash chain, bookings the database will not double, server-verified Paystack payments. Open to remote roles and internships.',
+  title = 'Afolabi Peter — Full-Stack Developer',
+  description = 'Afolabi Peter, Full-Stack Developer and Computer Engineering student in Nigeria. Builds money-handling software: an offline ledger with a tamper-evident hash chain, bookings the database will not double, server-verified Paystack payments. Open to remote roles and internships.',
   home = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site).href;
-const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Afolabi Peter', jobTitle: 'Junior Full-Stack Engineer', url: Astro.site?.href, email: 'mailto:afolabiprosper329@gmail.com', alumniOf: 'Federal University of Technology, Minna', sameAs: ['https://github.com/peterafolabi-dev', 'https://www.linkedin.com/in/afolabipeter-dev'] };
+const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Afolabi Peter', jobTitle: 'Full-Stack Developer', url: Astro.site?.href, email: 'mailto:afolabiprosper329@gmail.com', alumniOf: 'Federal University of Technology, Minna', sameAs: ['https://github.com/peterafolabi-dev', 'https://www.linkedin.com/in/afolabipeter-dev'] };
 import AskPeter from '../components/AskPeter';
 import PageChrome from '../components/PageChrome';
 ---
