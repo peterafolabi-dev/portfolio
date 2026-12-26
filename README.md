@@ -2,11 +2,11 @@
 
 Live: **https://afolabipeter-dev.vercel.app**
 
-My portfolio as a Full-Stack Developer: nine real projects, each with a case study covering the problem, my decisions and what I got wrong. No invented clients or metrics.
+My portfolio as a Full-Stack Developer: six full-stack projects with case studies covering the problem, my decisions and what I got wrong, plus three interactive concepts. No invented clients or metrics.
 
 ## What's on it
 
-- A scroll-scrubbed hero: 190 video frames drawn to a canvas by scroll position, with lighter frame sets for phones and slow connections.
+- A scroll-scrubbed hero: a 31-frame head turn drawn to a canvas by scroll position, with smaller frames for phones and fewer on slow connections.
 - Case studies for Oja Ledger, Travel & Stays, RedCart, StudyFlow, LogiTrack and SpendWise.
 - "Ask about Peter", a chat that answers only questions about me, backed by a Vercel serverless function calling Groq (`api/chat.js`). Without a key it falls back to scripted answers.
 - A live Lagos clock, count-up numbers, a section rail and a scroll progress bar.
@@ -31,6 +31,7 @@ Chat in production needs one environment variable, `GROQ_API_KEY`, set in the Ve
 |---|---|
 | `src/data/projects.ts`, `cases.ts` | Project cards and case-study content |
 | `src/components/SeqBackground.tsx` | Scroll-scrubbed hero canvas |
+| `scripts/make-turn.py` | Builds the hero frames in `public/img/turn` and `turn-s` from the full `seq` sets |
 | `api/chat.js`, `api/_facts.json` | Chat endpoint and the facts it may use |
 | `scripts/gen-facts.mjs` | Regenerates `_facts.json` from the data files |
 

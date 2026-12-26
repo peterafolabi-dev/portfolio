@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 const SECTIONS = [
   ['top', 'Home'],
   ['flagship', 'Oja Ledger'],
+  ['studyflow', 'StudyFlow'],
   ['work', 'More projects'],
   ['capabilities', 'Capabilities'],
   ['experience', 'Experience'],

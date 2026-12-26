@@ -51,7 +51,7 @@ export const cases: Record<string, Case> = {
   'travel-stays': {
     problem:
       'Travellers in Nigeria book short stays mostly through WhatsApp and Instagram: they send money to a stranger and hope the apartment exists. Hosts can’t easily prove they are legitimate, take payment in naira, or stop two people booking the same weekend. The brief was a marketplace for travellers, hosts and tour guides where money, dates and identity can be trusted.',
-    role: 'Built during my MALhub industrial training (Aug to Oct 2026): React front end, Supabase back end, payments, and CI.',
+    role: 'Co-built with a partner during my MALhub industrial training (Aug to Oct 2026). I owned the React front end, Supabase back end, payments and CI.',
     decisions: [
       { t: 'Two guests, same weekend, same second', d: 'A “is the date free?” check followed by an insert has a race. I moved the guarantee into Postgres with an exclusion constraint on listing and date range, so a double booking is impossible, not merely unlikely.' },
       { t: '“The popup said success” is not proof', d: 'The Paystack popup runs in the browser, so anyone can fake it. A server-side Edge Function asks Paystack directly and only accepts the payment when the status, the exact amount to the kobo and the NGN currency all match.' },
@@ -104,16 +104,21 @@ export const cases: Record<string, Case> = {
     role: 'Solo project: Django backend, templates and JavaScript, AI integration, tests and deployment.',
     decisions: [
       { t: 'The coach works from the student’s own data', d: 'The AI coach is given the student’s real courses and tasks, so its suggestions refer to things that exist rather than generic advice.' },
+      { t: 'Judge uploads by their bytes', d: 'Students share notes and past questions, so uploads are a real risk. The server reads each file’s magic bytes, so an .exe renamed to .pdf is rejected, and files are stored under a random UUID instead of the name they arrived with.' },
+      { t: 'Treat AI output as untrusted', d: 'Model replies can contain HTML, so they are sanitised with DOMPurify before they touch the page. Expensive AI features are rate-limited per user, so one account cannot run up the bill.' },
+      { t: 'Measure, then fix', d: 'An admin page tracks the activation funnel (signed up, added a course, added a task, studied, came back) and week-one retention, so the next fix comes from data rather than a guess.' },
       { t: 'Say when the AI is not configured', d: 'If no AI key is set, the app says so instead of returning a made-up reply.' },
       { t: 'Everything is scoped to the signed-in user', d: 'Every query filters by the current user, and the tests check one student cannot read another’s records.' },
     ],
     results: [
-      '540+ Django tests run in CI on every push, and 438 people have signed up (376 active in the last 30 days, 27% week-one retention)',
-      'Free-tier hosting: the first request after idle takes about 30 seconds while the server wakes up',
+      '438 people had signed up by 17 December 2026, with 376 active in the previous 30 days and 27% week-one retention (117 of 430), from the app’s own dashboard',
+      '540+ Django tests run in CI on every push',
+      'Free-tier hosting: the first request after idle can take up to a minute while the server wakes up',
     ],
-    next: ['Reminders by email', 'Better handling of the cold start'],
+    next: ['Reminders by email', 'Paid hosting, so there is no cold start to work around'],
+    ci: { badge: 'https://github.com/peterafolabi-dev/studyflow/actions/workflows/tests.yml/badge.svg', url: 'https://github.com/peterafolabi-dev/studyflow/actions/workflows/tests.yml' },
     wrong: [
-      'The free-tier cold start makes the first impression slow. A cheap warm-up would help.',
+      'The free-tier cold start makes the first impression slow. A scheduled job now pings the site to keep it awake, but it is a workaround, not real hosting.',
     ],
   },
   logitrack: {

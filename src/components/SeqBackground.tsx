@@ -1,15 +1,13 @@
 import { useEffect, useRef } from 'react';
 
-const COUNT = 190;
+const COUNT = 31;
 const conn = (typeof navigator !== 'undefined' ? (navigator as any).connection : undefined) as { saveData?: boolean; effectiveType?: string } | undefined;
 /** Slow links load fewer frames (never different-shaped ones): Data Saver or 2G -> every 4th, 3G -> every 2nd. */
 const step = !conn ? 1 : conn.saveData === true || ['slow-2g', '2g'].includes(conn.effectiveType ?? '') ? 4 : conn.effectiveType === '3g' ? 2 : 1;
 const small = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 767px)').matches;
-/** Large desktop screens get the 1920x1080 frames (upscaled from the 720p source); smaller screens the 1280x720 ones. */
-const hd = !small && step === 1 && typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1100px)').matches;
-const src = (i: number) => `/img/${small ? 'seq-s' : hd ? 'seq-hd' : 'seq'}/${String(i + 1).padStart(3, '0')}.jpg`;
+const src = (i: number) => `/img/${small ? 'turn-s' : 'turn'}/${String(i + 1).padStart(3, '0')}.webp`;
 
-/** Full-screen scroll-scrubbed image sequence (190 frames) behind the whole page. */
+/** Scroll-scrubbed head turn (31 frames, built by scripts/make-turn.py) that plays while the hero is on screen, then fades back. */
 export default function SeqBackground() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -65,10 +63,8 @@ export default function SeqBackground() {
         cx.globalCompositeOperation = 'source-over';
       }
     };
-    const progress = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    };
+    // The turn plays over the hero only: past that the canvas is a faint backdrop, so extra frames would be wasted data.
+    const progress = () => Math.min(1, Math.max(0, scrollY / Math.max(1, innerHeight * 0.8)));
     const update = () => {
       // After the hero the portrait sinks to a barely-there backdrop so it never competes with section content (e.g. the About portrait).
       cv.style.opacity = String(Math.max(0.06, 1 - (scrollY / Math.max(1, innerHeight * 0.8)) * 0.94));
@@ -76,12 +72,11 @@ export default function SeqBackground() {
     };
 
     for (let i = 0; i < COUNT; i++) { const im = new Image(); im.decoding = 'async'; frames.push(im); }
-    // load first frame now, then every 8th frame (coarse turn first), then the rest, a few at a time (slow links only load every 2nd or 4th)
     const all = Array.from({ length: COUNT }, (_, i) => i);
-    const wanted = step > 1 ? all.filter((i) => i % step === 0) : all;
+    const wanted = reduce ? [0] : all.filter((i) => i % step === 0); // reduced motion only ever shows the first frame
     const state = new Map<number, 'loading' | 'done'>();
     let dead = false;
-    const target = () => (reduce ? 0 : Math.round(progress() * (COUNT - 1)));
+    const target = () => Math.round(progress() * (COUNT - 1));
     // Frame 0 first, then whichever missing frame is closest to where the reader is scrolling now,
     // so a fast scroll up or down lands on real frames instead of a far-away coarse one.
     const nextFrame = () => {
@@ -122,7 +117,7 @@ export default function SeqBackground() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,.8),rgba(9,9,11,.3)_50%,rgba(9,9,11,0)),linear-gradient(transparent_75%,rgba(9,9,11,.4))] max-md:bg-ink/35"
+        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,.8),rgba(9,9,11,.3)_50%,rgba(9,9,11,0)),linear-gradient(transparent_75%,rgba(9,9,11,.4))] max-md:bg-[linear-gradient(rgba(9,9,11,.35),rgba(9,9,11,.12)_22%,rgba(9,9,11,.82)_52%,rgba(9,9,11,.94))]"
       />
     </>
   );
