@@ -144,15 +144,15 @@ export const projects: Project[] = [
     "img": "/img/spendwise.jpg",
     "real": true,
     "live": "https://spendwise-topaz-nine.vercel.app",
-    "repo": "https://github.com/peterafolabi-dev/Spendwise",
+    "repo": "https://github.com/peterafolabi-dev/spendwise",
     "stack": [
       "Django",
       "Canvas",
       "JavaScript",
       "WebAuthn passkeys"
     ],
-    "summary": "When will sapa catch you? Type what you have and what you spend, and it names the exact day your money runs out, then shows which small cuts push it back. Behind it is a full naira budget tracker with passkey sign-in.",
-    "hard": "The pile of notes is drawn live on a canvas with no libraries, and the calculator never sends your numbers anywhere. In the app, sign-in uses WebAuthn passkeys checked on the server. 43 automated tests cover the maths, budgets and sign-in.",
+    "summary": "When will sapa catch you? SpendWise reads your records and names the exact day your money runs out. Type \"2k shawarma, 500 okada yesterday\" and it becomes two records. Type a price and it shows how many days closer broke comes. No sign-up needed: press Try the demo.",
+    "hard": "The forecast walks forward one day at a time through your usual spending and every scheduled bill, without counting any bill twice, even when a month is short. The sentence reader and the pattern finder are plain rules, not AI, so every number can be explained. 83 automated tests cover the forecast, the reader, record ownership and passkeys.",
     "liveLabel": "Live site",
     "case": ""
   },
