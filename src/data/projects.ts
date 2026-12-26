@@ -95,6 +95,25 @@ export const projects: Project[] = [
     "case": "https://github.com/peterafolabi-dev/travel-stays/blob/master/docs/CASE_STUDY.md"
   },
   {
+    "slug": "up-nepa",
+    "title": "UP NEPA",
+    "kind": "3D game · One night in Lagos",
+    "year": "2026",
+    "img": "/img/up-nepa.jpg",
+    "real": true,
+    "live": "https://up-nepa-ebon.vercel.app",
+    "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/up-nepa",
+    "stack": [
+      "three.js",
+      "JavaScript",
+      "Web Audio"
+    ],
+    "summary": "NEPA has taken the light and you own the only generator on the street. Pull the rope to start it, wire the clinic, the barber and the viewing centre, watch the load, and survive till morning. When NEPA returns, the whole street jumps and shouts.",
+    "hard": "The night is a small simulation of watts, litres, money and patience, tested on 60 full nights so that a careful player always survives and a lazy one is chased out. Every house, person and sound is made in code, with no model or audio files.",
+    "liveLabel": "Play it",
+    "case": ""
+  },
+  {
     "slug": "redcart",
     "title": "RedCart",
     "kind": "Online shop where you bargain",

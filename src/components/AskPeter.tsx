@@ -23,7 +23,7 @@ function answer(raw: string): Msg {
   if (has(q, ['cv', 'resume', 'résumé']))
     return { from: 'bot', text: 'The CV is a one-page PDF, updated December 2026.', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['project', 'built', 'build', 'work', 'portfolio', 'made']))
-    return { from: 'bot', text: 'Seven apps and three interactive concepts: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
+    return { from: 'bot', text: 'Seven apps and four interactive concepts: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
   if (has(q, ['test', 'unittest', 'ci\\b', 'cicd', 'quality', 'property']))
     return { from: 'bot', text: 'Tests are a habit, not an afterthought. StudyFlow has 550+ Django tests in CI. Oja Ledger runs 4 ledger invariants against 200 generated ledgers on every push (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests that run on a real database in CI. RedCart has 114 Django tests including the payment-amount check.', links: [{ label: 'Oja Ledger case study', href: '/work/oja-ledger/' }] };
   if (has(q, ['paystack', 'payment', 'pay']))
