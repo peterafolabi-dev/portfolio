@@ -2,14 +2,13 @@ import { useEffect, useRef } from 'react';
 
 const COUNT = 190;
 const conn = (typeof navigator !== 'undefined' ? (navigator as any).connection : undefined) as { saveData?: boolean; effectiveType?: string } | undefined;
-/** Slow links load fewer frames (never different-shaped ones): Data Saver or 2G -> every 4th, 3G -> every 2nd. */
-const step = !conn ? 1 : conn.saveData === true || ['slow-2g', '2g'].includes(conn.effectiveType ?? '') ? 4 : conn.effectiveType === '3g' ? 2 : 1;
+/** Data Saver, 2G and 3G get the still first frame only. Everyone else gets every 8th frame: 24 of the 190. */
+const still = !!conn && (conn.saveData === true || ['slow-2g', '2g', '3g'].includes(conn.effectiveType ?? ''));
+const STEP = 8;
 const small = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 767px)').matches;
-/** Large desktop screens get the 1920x1080 frames (upscaled from the 720p source); smaller screens the 1280x720 ones. */
-const hd = !small && step === 1 && typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1100px)').matches;
-const src = (i: number) => `/img/${small ? 'seq-s' : hd ? 'seq-hd' : 'seq'}/${String(i + 1).padStart(3, '0')}.jpg`;
+const src = (i: number) => `/img/${small ? 'seq-s' : 'seq'}/${String(i + 1).padStart(3, '0')}.jpg`;
 
-/** Full-screen scroll-scrubbed image sequence (190 frames) behind the whole page. */
+/** Scroll-scrubbed portrait behind the hero. It plays while the hero scrolls away, then holds as a faint backdrop. */
 export default function SeqBackground() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -66,8 +65,7 @@ export default function SeqBackground() {
       }
     };
     const progress = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      return Math.min(1, Math.max(0, scrollY / Math.max(1, innerHeight * 0.8)));
     };
     const update = () => {
       // After the hero the portrait sinks to a barely-there backdrop so it never competes with section content (e.g. the About portrait).
@@ -76,9 +74,9 @@ export default function SeqBackground() {
     };
 
     for (let i = 0; i < COUNT; i++) { const im = new Image(); im.decoding = 'async'; frames.push(im); }
-    // load first frame now, then every 8th frame (coarse turn first), then the rest, a few at a time (slow links only load every 2nd or 4th)
+    // Frame 0 loads now. The rest wait for the first scroll, so a visitor who never scrolls never pays for them.
     const all = Array.from({ length: COUNT }, (_, i) => i);
-    const wanted = step > 1 ? all.filter((i) => i % step === 0) : all;
+    const wanted = reduce || still ? [0] : all.filter((i) => i % STEP === 0);
     const state = new Map<number, 'loading' | 'done'>();
     let dead = false;
     const target = () => (reduce ? 0 : Math.round(progress() * (COUNT - 1)));
@@ -102,13 +100,13 @@ export default function SeqBackground() {
     };
     const start = () => { for (let k = 0; k < 6; k++) pump(); };
     pump();
-    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+    if (scrollY > 0) start(); else addEventListener('scroll', start, { once: true, passive: true });
 
     const onResize = () => { fit(); update(); };
     fit();
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', onResize);
-    return () => { dead = true; removeEventListener('scroll', update); removeEventListener('resize', onResize); };
+    return () => { dead = true; removeEventListener('scroll', start); removeEventListener('scroll', update); removeEventListener('resize', onResize); };
   }, []);
 
   return (
@@ -122,7 +120,7 @@ export default function SeqBackground() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,.8),rgba(9,9,11,.3)_50%,rgba(9,9,11,0)),linear-gradient(transparent_75%,rgba(9,9,11,.4))] max-md:bg-ink/35"
+        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,.8),rgba(9,9,11,.3)_50%,rgba(9,9,11,0)),linear-gradient(transparent_75%,rgba(9,9,11,.4))] max-md:bg-[linear-gradient(rgba(9,9,11,.25),rgba(9,9,11,.82)_38%)]"
       />
     </>
   );

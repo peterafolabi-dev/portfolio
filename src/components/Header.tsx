@@ -50,7 +50,7 @@ export default function Header({ home = false }: { home?: boolean }) {
           className="flex items-center justify-between gap-2 rounded-full border border-white/[.14] bg-ink/70 p-1.5 pl-2 shadow-[0_10px_40px_-10px_rgba(0,0,0,.7)] backdrop-blur-xl"
         >
           <a href={home ? '#top' : '/'} className="flex items-center gap-2 rounded-full pr-2 text-sm font-semibold" aria-label="Afolabi Peter, home">
-            <span className="grid size-9 place-items-center rounded-full bg-accent text-[13px] font-semibold text-white">AP</span>
+            <span className="grid size-9 place-items-center rounded-full bg-accent text-[13px] font-semibold text-ink">AP</span>
             <span className="hidden sm:inline">Afolabi Peter</span>
           </a>
 

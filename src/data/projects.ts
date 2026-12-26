@@ -27,6 +27,28 @@ export const projects: Project[] = [
     "case": "https://github.com/peterafolabi-dev/oja-ledger/blob/main/docs/CASE_STUDY.md"
   },
   {
+    "slug": "studyflow",
+    "note": "Free-tier hosting: the first load after a quiet spell can take up to a minute.",
+    "title": "StudyFlow",
+    "kind": "EdTech · For FUT Minna students",
+    "year": "2026",
+    "img": "/img/studyflow.jpg",
+    "real": true,
+    "live": "https://studyflow-xt1x.onrender.com",
+    "repo": "https://github.com/peterafolabi-dev/studyflow",
+    "stack": [
+      "Django",
+      "Python",
+      "Tailwind",
+      "KaTeX",
+      "Groq"
+    ],
+    "summary": "A study platform used by 438 students at FUT Minna: an AI coach that knows each student's courses and deadlines, CGPA and attendance trackers, spaced-repetition flashcards, CBT practice and study groups.",
+    "hard": "Uploads are judged by their bytes, not their names: a renamed .exe is rejected by its magic bytes. AI output is sanitised before it touches the page, and AI features are rate-limited per user. 550+ tests run in CI.",
+    "liveLabel": "Live site",
+    "case": ""
+  },
+  {
     "slug": "travel-stays",
     "note": "Payments run in Paystack test mode: no real money moves.",
     "title": "Travel & Stays",
@@ -66,31 +88,9 @@ export const projects: Project[] = [
       "RAG"
     ],
     "summary": "An online store with 103 products, Google sign-in, Paystack checkout, review fraud scoring, an AI shopping assistant, and a second storefront in Next.js reading the store's API.",
-    "hard": "The AI assistant isn't allowed to guess. Order status and stock come from the database, and policy answers come from real documents through a small retrieval layer. Payments are re-checked against the cart total on the server before an order exists. 98 tests run in CI.",
+    "hard": "The AI assistant isn't allowed to guess. Order status and stock come from the database, and policy answers come from real documents through a small retrieval layer. Payments are re-checked against the cart total on the server before an order exists. 114 tests run in CI.",
     "liveLabel": "Live site",
     "case": "https://github.com/peterafolabi-dev/Retail-Logistics-Core/blob/main/docs/CASE_STUDY.md"
-  },
-  {
-    "slug": "studyflow",
-    "note": "Free-tier hosting: the first load after a quiet spell can take up to a minute.",
-    "title": "StudyFlow",
-    "kind": "EdTech · For FUT Minna students",
-    "year": "2026",
-    "img": "/img/studyflow.jpg",
-    "real": true,
-    "live": "https://studyflow-xt1x.onrender.com",
-    "repo": "https://github.com/peterafolabi-dev/studyflow",
-    "stack": [
-      "Django",
-      "Python",
-      "Tailwind",
-      "KaTeX",
-      "Groq"
-    ],
-    "summary": "A study platform with an AI coach that knows each student's courses and deadlines, a CGPA tracker, an attendance tracker for the 75% rule, spaced-repetition flashcards, CBT practice and study groups.",
-    "hard": "Uploads are judged by their bytes, not their names: a renamed .exe is rejected by its magic bytes. AI output is sanitised before it touches the page, and AI features are rate-limited per user. 168 tests run in CI.",
-    "liveLabel": "Live site",
-    "case": ""
   },
   {
     "slug": "logitrack",
