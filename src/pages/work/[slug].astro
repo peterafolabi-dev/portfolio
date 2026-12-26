@@ -25,7 +25,7 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
     <div><dt class="eyebrow mb-1.5">Year</dt><dd>{p.year}</dd></div>
     <div><dt class="eyebrow mb-1.5">Stack</dt><dd>{p.stack.join(', ')}</dd></div>
     <div><dt class="eyebrow mb-1.5">Live</dt><dd><a class="text-accent hover:underline" href={p.live} target="_blank" rel="noopener">{p.liveLabel} ↗</a></dd></div>
-    <div><dt class="eyebrow mb-1.5">Code</dt><dd><a class="text-accent hover:underline" href={p.repo} target="_blank" rel="noopener">GitHub ↗</a>{p.case && <> · <a class="text-accent hover:underline" href={p.case} target="_blank" rel="noopener">Case study ↗</a></>}</dd></div>
+    <div><dt class="eyebrow mb-1.5">Code</dt><dd>{p.repo ? <a class="text-accent hover:underline" href={p.repo} target="_blank" rel="noopener">GitHub ↗</a> : 'Private repository'}{p.case && <> · <a class="text-accent hover:underline" href={p.case} target="_blank" rel="noopener">Case study ↗</a></>}</dd></div>
   </dl>
 
   {(p.note || c?.ci) && (

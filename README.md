@@ -2,7 +2,7 @@
 
 Live: **https://afolabipeter-dev.vercel.app**
 
-My portfolio as a Full-Stack Developer: six full-stack apps, each with a case study covering the problem, my decisions and what I got wrong, plus three interactive concepts. No invented clients or metrics.
+My portfolio as a Full-Stack Developer: seven full-stack apps, most with a case study covering the problem, my decisions and what I got wrong, plus three interactive concepts. No invented clients or metrics.
 
 ## What's on it
 

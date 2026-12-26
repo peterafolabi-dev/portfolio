@@ -14,7 +14,7 @@ const facts = {
   stack: 'Languages: TypeScript, JavaScript, Python. Frontend: React, Next.js, Tailwind CSS. Backend and data: Django, Supabase, PostgreSQL.',
   projects: projects.map((p) => ({
     name: p.title, kind: p.kind, year: p.year, summary: p.summary, hardestPart: p.hard, note: p.note ?? null, stack: p.stack,
-    live: p.live, code: p.repo, page: `/work/${p.slug}/`,
+    live: p.live, code: p.repo ?? 'private repository', page: `/work/${p.slug}/`,
     caseStudy: cases[p.slug] ? { problem: cases[p.slug].problem, decisions: cases[p.slug].decisions, results: cases[p.slug].results, whatIGotWrong: cases[p.slug].wrong, next: cases[p.slug].next } : null,
   })),
 };

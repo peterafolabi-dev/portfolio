@@ -1,10 +1,34 @@
 export interface Project {
   note?: string;
   slug: string; title: string; kind: string; year: string; img: string; real: boolean;
-  live: string; liveLabel: string; case?: string; repo: string; stack: string[]; summary: string; hard: string;
+  live: string; liveLabel: string; case?: string;
+  /** Leave out when the repository is private. */
+  repo?: string; stack: string[]; summary: string; hard: string;
 }
 // Real project data, taken from the live site afolabi-peter.vercel.app.
 export const projects: Project[] = [
+  {
+    "slug": "kingimaster",
+    "note": "In development for an online event on 29 to 31 January 2027. The code is in a private repository.",
+    "title": "KingiMaster Live",
+    "kind": "Live events · Ticketing and voting",
+    "year": "Dec 2026 – now",
+    "img": "/img/kingimaster.jpg",
+    "real": true,
+    "live": "https://kingimaster-live.vercel.app",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "SQLite",
+      "Paystack",
+      "Stripe"
+    ],
+    "summary": "A platform for an online rap battle event: event passes, live fan voting, auditions, artist pages, and an admin control room that runs the show from the first round to the winner.",
+    "hard": "Each account gets one vote per battle, the server closes voting when time runs out, and the split stays secret until the result is announced. A payment message can arrive twice without opening a second pass, and pot splits are exact to the last kobo. 133 automated tests cover voting, tickets, refunds and payouts.",
+    "liveLabel": "Live site",
+    "case": ""
+  },
   {
     "slug": "oja-ledger",
     "title": "Oja Ledger",
