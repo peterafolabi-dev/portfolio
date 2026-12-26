@@ -7,7 +7,7 @@ const EMAIL = 'afolabiprosper329@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/afolabipeter-dev';
 const GITHUB = 'https://github.com/peterafolabi-dev';
 
-const has = (q: string, words: string[]) => words.some((w) => q.includes(w));
+const has = (q: string, words: string[]) => words.some((w) => new RegExp(`(^|[^a-z])${w}`).test(q)) // match from the start of a word, so “ci” does not hit “specialty”;
 
 function answer(raw: string): Msg {
   const q = raw.toLowerCase();
@@ -24,16 +24,16 @@ function answer(raw: string): Msg {
     return { from: 'bot', text: 'The CV is a 2-page PDF, updated December 2026.', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['project', 'built', 'build', 'work', 'portfolio', 'made']))
     return { from: 'bot', text: 'Six apps and three interactive concepts, all with code on GitHub: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
-  if (has(q, ['test', 'ci', 'quality', 'property']))
-    return { from: 'bot', text: 'Tests are a habit, not an afterthought. Oja Ledger runs 4 ledger invariants against 200 generated ledgers on every push (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests that run on a real database in CI. RedCart has 114 Django tests including the payment-amount check.', links: [{ label: 'Oja Ledger case study', href: '/work/oja-ledger/' }] };
+  if (has(q, ['test', 'ci\\b', 'quality', 'property']))
+    return { from: 'bot', text: 'Tests are a habit, not an afterthought. StudyFlow has 550+ Django tests in CI. Oja Ledger runs 4 ledger invariants against 200 generated ledgers on every push (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests that run on a real database in CI. RedCart has 114 Django tests including the payment-amount check.', links: [{ label: 'Oja Ledger case study', href: '/work/oja-ledger/' }] };
   if (has(q, ['paystack', 'payment', 'pay']))
     return { from: 'bot', text: 'Payments are verified on the server: the amount and currency are re-checked against the order before anything is marked paid (Travel & Stays and RedCart). All of it runs in Paystack test mode, so no real money moves.', links: [{ label: 'Travel & Stays', href: '/work/travel-stays/' }, { label: 'RedCart', href: '/work/redcart/' }] };
-  if (has(q, ['stack', 'skill', 'tech', 'language', 'framework', 'tool', 'react', 'django', 'typescript', 'python']))
+  if (has(q, ['stack', 'skill', 'tech', 'language', 'framework', 'special', 'tool', 'react', 'django', 'typescript', 'python']))
     return { from: 'bot', text: 'Languages: TypeScript, JavaScript, Python. Frontend: React, Next.js, Tailwind CSS. Backend and data: Django, Supabase, PostgreSQL. This site is Astro + React + Tailwind.' };
-  if (has(q, ['experience', 'intern', 'malhub', 'tools by fk', 'company', 'employ']))
-    return { from: 'bot', text: 'Software Engineering Intern at MALhub, Ilorin (Aug – Oct 2026, on-site industrial training): built Travel & Stays in React and Supabase. Also Customer Support & Sales Assistant at Tools by FK (Jul 2026 – now, remote, part-time).', links: [{ label: 'Experience', href: '/#experience' }] };
+  if (has(q, ['experience', 'intern', 'freelance', 'malhub', 'tools by fk', 'company', 'employ']))
+    return { from: 'bot', text: 'Freelance Full-Stack Developer since Dec 2025, including StudyFlow, which 438 students had signed up to by 17 December 2026. Software Engineering Intern at MALhub, Ilorin (Aug – Oct 2026, on-site industrial training): co-built Travel & Stays with a partner in React and Supabase. Also Customer Support & Sales Assistant at Tools by FK (Jul 2026 – now, remote, part-time).', links: [{ label: 'Experience', href: '/#experience' }] };
   if (has(q, ['school', 'study', 'university', 'education', 'cgpa', 'grade', 'degree', 'minna', 'futminna']))
-    return { from: 'bot', text: 'B.Eng. Computer Engineering at the Federal University of Technology, Minna (2024 – 2028). CGPA 3.79/5.00, plus a Frontend Development certificate from MALhub (Oct 2026).' };
+    return { from: 'bot', text: 'B.Eng. at the Federal University of Technology, Minna (2024 – 2028). CGPA 3.79/5.00, plus a Frontend Development certificate from MALhub (Oct 2026).' };
   if (has(q, ['where', 'location', 'nigeria', 'live', 'based', 'time zone', 'timezone']))
     return { from: 'bot', text: 'Based in Nigeria (Lagos time, WAT, UTC+1), open to remote work.' };
   if (has(q, ['wrong', 'mistake', 'weak', 'limit', 'honest', 'gap', 'improve']))
@@ -41,8 +41,8 @@ function answer(raw: string): Msg {
   if (has(q, ['github', 'code', 'repo', 'source']))
     return { from: 'bot', text: 'All the code is public on GitHub.', links: [{ label: 'github.com/peterafolabi-dev', href: GITHUB }] };
   if (has(q, ['who', 'about', 'peter', 'yourself', 'introduce']))
-    return { from: 'bot', text: 'Afolabi Peter is a Full-Stack Developer and Computer Engineering student at FUT Minna (class of 2028). He builds money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, and payments the server confirms.', links: [{ label: 'About', href: '/#about' }] };
-  if (has(q, ['hi', 'hello', 'hey', 'help', 'what can']))
+    return { from: 'bot', text: 'Afolabi Peter is a Full-Stack Developer based in Nigeria. He builds money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, and payments the server confirms.', links: [{ label: 'About', href: '/#about' }] };
+  if (has(q, ['hi\\b', 'hello', 'hey', 'help', 'what can']))
     return { from: 'bot', text: 'Hi! Ask me about Peter’s projects, tests, experience, stack, education or how to hire him.' };
   return { from: 'bot', text: 'I can only answer from what is on this site, and I am not sure about that one. Try asking about a project (for example “Oja Ledger”), tests, experience, stack, education, or how to contact Peter. Or just email him.', links: [{ label: `Email ${EMAIL}`, href: `mailto:${EMAIL}` }] };
 }
@@ -60,8 +60,10 @@ export default function AskPeter() {
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    const ask = () => setOpen((o) => !o); // fired by the phone action bar (HireBar.astro)
     addEventListener('keydown', k);
-    return () => removeEventListener('keydown', k);
+    addEventListener('ask-peter', ask);
+    return () => { removeEventListener('keydown', k); removeEventListener('ask-peter', ask); };
   }, []);
 
   const [ai, setAi] = useState(false);
@@ -117,8 +119,8 @@ export default function AskPeter() {
           </form>
         </div>
       )}
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close chat' : 'Ask about Peter'} className="ml-auto grid h-10 place-items-center rounded-full bg-accent px-4 text-xs md:h-12 md:px-5 md:text-sm font-medium text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_0_0_1px_rgba(255,74,28,.55),0_8px_28px_-6px_rgba(255,74,28,.6)] transition active:scale-95">
-        {open ? 'Close' : <><span className="md:hidden">Ask</span><span className="hidden md:inline">Ask about Peter</span></>}
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close chat' : 'Ask about Peter'} className="ml-auto hidden h-12 place-items-center rounded-full bg-accent px-5 text-sm font-medium md:grid text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_0_0_1px_rgba(255,74,28,.55),0_8px_28px_-6px_rgba(255,74,28,.6)] transition active:scale-95">
+        {open ? 'Close' : 'Ask about Peter'}
       </button>
     </div>
   );

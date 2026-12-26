@@ -14,7 +14,7 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
 <Base title={`${p.title} — Afolabi Peter`} description={p.summary} image={p.img}>
 <article class="wrap pb-16 pt-32 sm:pt-40">
   <a href="/work/" class="font-mono text-xs uppercase tracking-widest text-cream/90 hover:text-accent">← All projects</a>
-  <p class="eyebrow mt-8">Case study · {p.kind}</p>
+  <p class="eyebrow mt-8">{c ? 'Case study · ' : ''}{p.kind}</p>
   <h1 class="mt-3 text-[clamp(2.4rem,6.5vw,4.75rem)] font-semibold leading-[.92] tracking-[-0.04em]">{p.title}</h1>
 
   <div class="card mt-10 max-w-4xl overflow-hidden p-2.5 sm:p-3">

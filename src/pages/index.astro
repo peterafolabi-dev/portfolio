@@ -6,7 +6,7 @@ import TamperDemo from '../components/TamperDemo';
 import { peeks } from '../data/peeks';
 import { projects } from '../data/projects';
 
-const items = projects.filter((p) => p.slug !== 'oja-ledger').map((p) => ({ slug: p.slug, title: p.title, kind: p.kind, year: p.year, img: p.img, stack: p.stack, peek: peeks[p.slug] }));
+const items = projects.filter((p) => !['oja-ledger', 'studyflow'].includes(p.slug)).map((p) => ({ slug: p.slug, title: p.title, kind: p.kind, year: p.year, img: p.img, stack: p.stack, peek: peeks[p.slug] }));
 const caps = [
   ['Full-stack web apps', 'React, Next.js and Django front to back, deployed on real infrastructure.'],
   ['Payments & money logic', 'Server-verified Paystack payments, whole-kobo maths, ledgers that can’t be quietly edited.'],
@@ -16,8 +16,12 @@ const caps = [
   ['Clean, fast UI', 'Responsive, accessible interfaces in Tailwind that load quickly on mobile data.'],
 ];
 const jobs = [
+  { role: 'Full-Stack Developer', org: 'Freelance', where: 'Remote', when: 'Dec 2025 – now', pts: [
+    'Design, build, test and deploy full-stack web apps, from database schema to live release, across edtech, finance, e-commerce and logistics.',
+    'Built and launched StudyFlow alone in three weeks; 438 students had signed up by 17 December 2026.',
+  ] },
   { role: 'Software Engineering Intern', org: 'MALhub', where: 'Ilorin · On-site · Industrial training', when: 'Aug – Oct 2026', pts: [
-    'Built Travel & Stays, a booking marketplace for stays and tours with guest, host and tour-guide roles, in React and Supabase.',
+    'Co-built Travel & Stays, a booking marketplace for stays and tours, with a partner. I owned the React front end and the Supabase back end.',
     'Made double bookings impossible with a PostgreSQL exclusion constraint on booking dates instead of checks in application code.',
     'Integrated Paystack with server-side verification of the exact amount and currency before a booking is marked paid, covered by 11 unit tests in CI.',
   ] },
@@ -34,12 +38,13 @@ const tools = [
   ['Languages', ['TypeScript', 'JavaScript', 'Python']],
   ['Frontend', ['React', 'Next.js', 'Tailwind CSS']],
   ['Backend & data', ['Django', 'Supabase', 'PostgreSQL']],
+  ['Testing & delivery', ['Property-based tests', 'GitHub Actions', 'Vercel', 'Render']],
 ] as const;
 ---
 <Base home>
 <div id="top"></div>
 
-<section class="relative flex min-h-svh items-end pb-16 pt-32 sm:pb-24" aria-label="Introduction">
+<section class="relative flex min-h-svh items-end pb-28 pt-32 sm:pb-24" aria-label="Introduction">
   <Dots client:idle />
   <div class="wrap relative">
     <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[.22] bg-ink/50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[.16em] text-cream/90 backdrop-blur"><span class="size-2 rounded-full bg-teal shadow-[0_0_10px_var(--color-teal)]"></span>Open to remote roles &amp; internships</p>
@@ -59,7 +64,7 @@ const tools = [
           <span class="inline-flex items-center gap-1.5 rounded-full border border-teal/40 bg-teal/10 px-2.5 py-1 text-[11px] font-medium text-teal"><span class="relative flex size-1.5"><span class="absolute inline-flex size-full animate-ping rounded-full bg-teal opacity-70"></span><span class="relative inline-flex size-1.5 rounded-full bg-teal"></span></span>Open to work</span>
         </div>
         <dl class="divide-y divide-white/10 text-[13px]">
-          {[['Discipline', 'Full-stack'], ['Focus', 'Fintech · Marketplaces'], ['Base', 'Nigeria · Remote'], ['Studying', 'FUT Minna · 2028']].map(([k, v]) => (
+          {[['Role', 'Full-Stack Developer'], ['Focus', 'Fintech · Marketplaces'], ['Base', 'Nigeria · Remote'], ['Looking for', 'Remote roles']].map(([k, v]) => (
             <div class="flex items-baseline justify-between gap-4 py-2"><dt class="text-cream/75">{k}</dt><dd class="text-right font-medium text-white">{v}</dd></div>
           ))}
         </dl>
@@ -115,10 +120,34 @@ const tools = [
   </div>
 </section>
 
+<section id="studyflow" class="py-12 sm:py-16" aria-label="StudyFlow">
+  <div class="wrap">
+    <div data-r class="mb-10 grid gap-6 md:grid-cols-2 md:items-end">
+      <div><p class="eyebrow mb-4"><span class="text-accent">02</span> — In real use</p><h2 class="h2">StudyFlow</h2></div>
+      <p class="text-lg text-cream/90">A free study platform for FUT Minna students, with an AI coach that knows each student’s courses and deadlines. I built it alone in three weeks.</p>
+    </div>
+    <div data-r class="card grid overflow-hidden p-2.5 sm:p-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <a href="/work/studyflow/" class="block overflow-hidden rounded-2xl bg-slate"><img src="/img/studyflow.jpg" width="846" height="529" alt="StudyFlow dashboard with flashcards due, account setup and quick tools" loading="lazy" decoding="async" class="size-full object-cover object-top" /></a>
+      <div class="flex flex-col justify-center p-5 sm:p-8">
+        <dl class="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-white/10">
+          {[['376', 'active in 30 days'], ['27%', 'came back in week one'], ['550+', 'tests on every push']].map(([n, l]) => (
+            <div class="flex flex-col-reverse justify-end gap-1 lg:flex-row-reverse lg:items-baseline lg:gap-4 lg:py-3.5"><dt class="flex-1 text-xs text-cream/90 sm:text-sm">{l}</dt><dd class="text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:w-24">{n}</dd></div>
+          ))}
+        </dl>
+        <p class="mt-5 text-xs text-cream/75">Usage from the app’s own dashboard, 18 Nov – 17 Dec 2026.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/work/studyflow/" class="btn btn-primary">Read the case study →</a>
+          <a href="https://studyflow-xt1x.onrender.com" target="_blank" rel="noopener" class="btn btn-ghost">Live site ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="work" class="py-12 sm:py-16">
   <div class="wrap">
     <div data-r class="mb-10 flex items-end justify-between gap-6">
-      <div><p class="eyebrow mb-4"><span class="text-accent">02</span> — Also built</p><h2 class="h2">More projects</h2></div>
+      <div><p class="eyebrow mb-4"><span class="text-accent">03</span> — Also built</p><h2 class="h2">More projects</h2></div>
       <a href="/work/" class="btn btn-ghost hidden sm:inline-flex">All {projects.length} projects →</a>
     </div>
   </div>
@@ -128,7 +157,7 @@ const tools = [
 <section id="capabilities" class="py-12 sm:py-16" aria-label="Capabilities">
   <div class="wrap">
     <div data-r class="mb-10 grid gap-4 md:grid-cols-2 md:items-end">
-      <div><p class="eyebrow mb-4"><span class="text-accent">03</span> — Capabilities</p><h2 class="h2">How I can help</h2></div>
+      <div><p class="eyebrow mb-4"><span class="text-accent">04</span> — Capabilities</p><h2 class="h2">How I can help</h2></div>
       <p class="text-cream/90">From first schema to deployed, tested product, these are the things I’ve actually shipped.</p>
     </div>
     <ul class="grid gap-px overflow-hidden rounded-3xl border border-white/[.14] bg-cream/10 sm:grid-cols-2 lg:grid-cols-3">
@@ -145,7 +174,7 @@ const tools = [
 
 <section id="experience" class="py-12 sm:py-16" aria-label="Experience">
   <div class="wrap">
-    <div data-r class="mb-10"><p class="eyebrow mb-4"><span class="text-accent">04</span> — Experience</p><h2 class="h2">Where I’ve worked</h2></div>
+    <div data-r class="mb-10"><p class="eyebrow mb-4"><span class="text-accent">05</span> — Experience</p><h2 class="h2">Where I’ve worked</h2></div>
     <ol class="space-y-5">
       {jobs.map((j, i) => (
         <li data-r style={`--st:${6 + i * 1.25}rem`} class="card grid gap-5 p-6 sm:p-8 md:sticky md:top-(--st) md:bg-panel md:grid-cols-[minmax(0,.8fr)_minmax(0,1.6fr)] md:gap-12">
@@ -158,8 +187,8 @@ const tools = [
           <ul class="space-y-3 text-cream/90">{j.pts.map((t) => <li class="flex gap-3"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-teal"></span>{t}</li>)}</ul>
         </li>
       ))}
-      <li data-r style="--st:8.5rem" class="card flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 md:sticky md:top-(--st) md:bg-panel">
-        <div><p class="font-mono text-xs uppercase tracking-widest text-accent">2024 – 2028</p><h3 class="mt-2 text-xl font-medium tracking-tight">B.Eng. Computer Engineering, FUT Minna</h3></div>
+      <li data-r style="--st:9.75rem" class="card flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 md:sticky md:top-(--st) md:bg-panel">
+        <div><p class="font-mono text-xs uppercase tracking-widest text-accent">2024 – 2028</p><h3 class="mt-2 text-xl font-medium tracking-tight">B.Eng., FUT Minna</h3></div>
         <p class="text-sm text-cream/90">CGPA 3.79/5.00 · Frontend Development certificate, MALhub (Oct 2026)</p>
       </li>
     </ol>
@@ -174,16 +203,15 @@ const tools = [
       </div>
     </div>
     <div data-r>
-      <p class="eyebrow mb-4"><span class="text-accent">05</span> — About</p>
+      <p class="eyebrow mb-4"><span class="text-accent">06</span> — About</p>
       <h2 class="h2 mb-8">About me</h2>
-      <p class="text-base text-cream/92 sm:text-lg">I’m a Computer Engineering student at the Federal University of Technology, Minna, and a Full-Stack Developer who learns by shipping. I like the unglamorous layer: database constraints, payment verification, offline behaviour and tests that fail loudly.</p>
+      <p class="text-base text-cream/92 sm:text-lg">I’m a Full-Stack Developer who learns by shipping. I like the unglamorous layer: database constraints, payment verification, offline behaviour and tests that fail loudly.</p>
       <p class="mt-6 text-xl font-semibold leading-tight tracking-tight sm:text-3xl">Correctness is a feature you <span class="text-accent">can’t bolt on later.</span></p>
       <ul class="mt-8 flex flex-wrap gap-2.5 text-sm">
         <li class="rounded-full border border-teal/60 px-4 py-2 text-teal">Open to remote roles</li>
         <li class="rounded-full border border-white/[.22] px-4 py-2">Internships</li>
         <li class="rounded-full border border-white/[.22] px-4 py-2">Based in Nigeria</li>
       </ul>
-      <p class="mt-6 font-mono text-xs uppercase tracking-widest text-cream/75">B.Eng. Computer Engineering · FUT Minna · 2024–2028</p>
     </div>
   </div>
 </section>
@@ -191,8 +219,8 @@ const tools = [
 <section id="toolkit" class="py-12 sm:py-16" aria-label="Toolkit">
   <div class="wrap">
     <div data-r>
-      <p class="eyebrow mb-5"><span class="text-accent">06</span> — Toolkit</p>
-      <div class="grid gap-4 md:grid-cols-3">
+      <p class="eyebrow mb-5"><span class="text-accent">07</span> — Toolkit</p>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tools.map(([name, list]) => (
           <div class="card p-6">
             <h3 class="mb-4 font-mono text-xs uppercase tracking-widest text-teal">{name}</h3>
