@@ -24,7 +24,7 @@ function answer(raw: string): Msg {
     return { from: 'bot', text: 'The CV is a 2-page PDF, updated December 2026.', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['project', 'built', 'build', 'work', 'portfolio', 'made']))
     return { from: 'bot', text: 'Six apps and three interactive concepts, all with code on GitHub: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
-  if (has(q, ['test', 'ci\\b', 'quality', 'property']))
+  if (has(q, ['test', 'unittest', 'ci\\b', 'cicd', 'quality', 'property']))
     return { from: 'bot', text: 'Tests are a habit, not an afterthought. StudyFlow has 550+ Django tests in CI. Oja Ledger runs 4 ledger invariants against 200 generated ledgers on every push (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests that run on a real database in CI. RedCart has 114 Django tests including the payment-amount check.', links: [{ label: 'Oja Ledger case study', href: '/work/oja-ledger/' }] };
   if (has(q, ['paystack', 'payment', 'pay']))
     return { from: 'bot', text: 'Payments are verified on the server: the amount and currency are re-checked against the order before anything is marked paid (Travel & Stays and RedCart). All of it runs in Paystack test mode, so no real money moves.', links: [{ label: 'Travel & Stays', href: '/work/travel-stays/' }, { label: 'RedCart', href: '/work/redcart/' }] };
@@ -58,6 +58,7 @@ export default function AskPeter() {
 
   useEffect(() => { end.current?.scrollIntoView({ block: 'end' }); }, [msgs, open]);
   useEffect(() => { if (open) input.current?.focus(); }, [open]);
+  useEffect(() => { document.getElementById('ask-toggle')?.setAttribute('aria-expanded', String(open)); }, [open]); // the phone button lives in HireBar.astro
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
     const ask = () => setOpen((o) => !o); // fired by the phone action bar (HireBar.astro)
