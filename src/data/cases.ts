@@ -87,7 +87,7 @@ export const cases: Record<string, Case> = {
       { t: 'Fake reviews without punishing real customers', d: 'Each review gets a fraud score from signals like near-duplicate text, a burst on one product, brand-new accounts and generic text with an extreme rating. Only high-confidence fraud is hidden; borderline reviews stay public and are flagged for staff.' },
     ],
     results: [
-      '98 Django tests pass in CI, including new tests for payment verification (wrong amount, replayed reference, failed payment)',
+      '114 Django tests pass in CI, including new tests for payment verification (wrong amount, replayed reference, failed payment)',
       'Moved from Render to Vercel with a Neon Postgres database',
       'Payments run in Paystack test mode only; no real money moves',
     ],
@@ -104,21 +104,19 @@ export const cases: Record<string, Case> = {
     role: 'Solo project: Django backend, templates and JavaScript, AI integration, tests and deployment.',
     decisions: [
       { t: 'The coach works from the student’s own data', d: 'The AI coach is given the student’s real courses and tasks, so its suggestions refer to things that exist rather than generic advice.' },
-      { t: 'Judge uploads by their bytes', d: 'Students share notes and past questions, so uploads are a real risk. The server reads each file’s magic bytes, so an .exe renamed to .pdf is rejected, and files are stored under a random UUID instead of the name they arrived with.' },
-      { t: 'Treat AI output as untrusted', d: 'Model replies can contain HTML, so they are sanitised with DOMPurify before they touch the page. Expensive AI features are rate-limited per user, so one account cannot run up the bill.' },
-      { t: 'Measure, then fix', d: 'An admin page tracks the activation funnel (signed up, added a course, added a task, studied, came back) and week-one retention, so the next fix comes from data rather than a guess.' },
       { t: 'Say when the AI is not configured', d: 'If no AI key is set, the app says so instead of returning a made-up reply.' },
       { t: 'Everything is scoped to the signed-in user', d: 'Every query filters by the current user, and the tests check one student cannot read another’s records.' },
+      { t: 'Uploads are judged by their bytes', d: 'A file renamed from .exe to .pdf is rejected because the server reads its first bytes, not its name. Accepted files are stored under a random name.' },
+      { t: 'AI output is untrusted input', d: 'Model replies can contain HTML, so they are sanitised with DOMPurify before they reach the page, and expensive AI features are rate-limited per student.' },
+      { t: 'Retention is measured, not guessed', d: 'The admin page has an activation funnel, from signing up to coming back, plus week-one retention, so the next fix is picked from data.' },
     ],
     results: [
-      '438 people had signed up by 17 December 2026, with 376 active in the previous 30 days and 27% week-one retention (117 of 430), from the app’s own dashboard',
-      '540+ Django tests run in CI on every push',
-      'Free-tier hosting: the first request after idle can take up to a minute while the server wakes up',
+      '550+ Django tests run in CI on every push, and 438 people have signed up (376 active in 30 days, 27% week-one retention, 18 Nov to 17 Dec 2026)',
+      'Free-tier hosting: the first request after idle takes about 30 seconds while the server wakes up',
     ],
-    next: ['Reminders by email', 'Paid hosting, so there is no cold start to work around'],
-    ci: { badge: 'https://github.com/peterafolabi-dev/studyflow/actions/workflows/tests.yml/badge.svg', url: 'https://github.com/peterafolabi-dev/studyflow/actions/workflows/tests.yml' },
+    next: ['Reminders by email', 'Better handling of the cold start'],
     wrong: [
-      'The free-tier cold start makes the first impression slow. A scheduled job now pings the site to keep it awake, but it is a workaround, not real hosting.',
+      'The free-tier cold start makes the first impression slow. A cheap warm-up would help.',
     ],
   },
   logitrack: {

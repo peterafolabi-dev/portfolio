@@ -5,14 +5,15 @@ import HireBar from '../components/HireBar.astro';
 import Footer from '../components/Footer.astro';
 import SeqBackground from '../components/SeqBackground';
 
-interface Props { title?: string; description?: string; home?: boolean }
+interface Props { title?: string; description?: string; home?: boolean; image?: string }
 const {
   title = 'Afolabi Peter — Full-Stack Developer',
   description = 'Afolabi Peter, Full-Stack Developer and Computer Engineering student in Nigeria. Builds money-handling software: an offline ledger with a tamper-evident hash chain, bookings the database will not double, server-verified Paystack payments. Open to remote roles and internships.',
   home = false,
+  image,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogImage = new URL(image ?? '/og.png', Astro.site).href;
 const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Afolabi Peter', jobTitle: 'Full-Stack Developer', url: Astro.site?.href, email: 'mailto:afolabiprosper329@gmail.com', alumniOf: 'Federal University of Technology, Minna', sameAs: ['https://github.com/peterafolabi-dev', 'https://www.linkedin.com/in/afolabipeter-dev'] };
 import AskPeter from '../components/AskPeter';
 import PageChrome from '../components/PageChrome';
@@ -26,7 +27,7 @@ import PageChrome from '../components/PageChrome';
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogImage} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /><meta name="theme-color" content="#09090b" />
+<meta property="og:image" content={ogImage} />{!image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /><meta name="theme-color" content="#09090b" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23293237'/%3E%3Cpath d='M9 24 16 8l7 16' stroke='%23FF4A1C' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" />
@@ -34,7 +35,7 @@ import PageChrome from '../components/PageChrome';
 <script is:inline>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-ink">Skip to content</a>
 <Header client:load home={home} />
 {home ? <SeqBackground client:load /> : <div aria-hidden="true" class="fixed inset-0 -z-10 bg-[radial-gradient(60%_45%_at_85%_0%,rgba(255,74,28,.16),transparent),radial-gradient(45%_35%_at_0%_60%,rgba(61,224,197,.08),transparent)]"></div>}
 <main id="main"><slot /></main>
@@ -43,9 +44,6 @@ import PageChrome from '../components/PageChrome';
 <AskPeter client:idle />
 <PageChrome client:idle rail={home} />
 <script is:inline>
-(function(){var els=[].slice.call(document.querySelectorAll('[data-num]'));if(!els.length)return;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm||!('IntersectionObserver' in window))return;
-els.forEach(function(el){var t=el.textContent,parts=t.split(/(\d+)/);el.__p=parts;el.__t=t;el.textContent=parts.map(function(x,i){return i%2?'0':x}).join('')});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target,p=el.__p;cancelAnimationFrame(el.__r);if(!e.isIntersecting){el.textContent=p.map(function(x,i){return i%2?'0':x}).join('');return}var st=performance.now(),d=1500;function f(n){var k=Math.min(1,(n-st)/d),v=k===1?1:1-Math.pow(2,-10*k);el.textContent=p.map(function(x,i){return i%2?Math.round(+x*v):x}).join('');if(k<1)el.__r=requestAnimationFrame(f);else el.textContent=el.__t}el.__r=requestAnimationFrame(f)})},{threshold:.5});els.forEach(function(e){io.observe(e)})})();
 (function(){var els=[].slice.call(document.querySelectorAll('[data-r]'));if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(function(e){io.observe(e)})})();
 </script>

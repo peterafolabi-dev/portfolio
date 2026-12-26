@@ -23,9 +23,9 @@ function answer(raw: string): Msg {
   if (has(q, ['cv', 'resume', 'résumé']))
     return { from: 'bot', text: 'The CV is a 2-page PDF, updated December 2026.', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['project', 'built', 'build', 'work', 'portfolio', 'made']))
-    return { from: 'bot', text: 'Six full-stack projects and three interactive 3D and audio concepts, all with code on GitHub: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
+    return { from: 'bot', text: 'Six apps and three interactive concepts, all with code on GitHub: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
   if (has(q, ['test', 'ci\\b', 'quality', 'property']))
-    return { from: 'bot', text: 'Tests are a habit, not an afterthought. StudyFlow has 540+ Django tests in CI. Oja Ledger runs 4 ledger invariants against 200 generated ledgers on every push (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests that run on a real database in CI. RedCart has 98 Django tests including the payment-amount check.', links: [{ label: 'Oja Ledger case study', href: '/work/oja-ledger/' }] };
+    return { from: 'bot', text: 'Tests are a habit, not an afterthought. StudyFlow has 550+ Django tests in CI. Oja Ledger runs 4 ledger invariants against 200 generated ledgers on every push (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests that run on a real database in CI. RedCart has 114 Django tests including the payment-amount check.', links: [{ label: 'Oja Ledger case study', href: '/work/oja-ledger/' }] };
   if (has(q, ['paystack', 'payment', 'pay']))
     return { from: 'bot', text: 'Payments are verified on the server: the amount and currency are re-checked against the order before anything is marked paid (Travel & Stays and RedCart). All of it runs in Paystack test mode, so no real money moves.', links: [{ label: 'Travel & Stays', href: '/work/travel-stays/' }, { label: 'RedCart', href: '/work/redcart/' }] };
   if (has(q, ['stack', 'skill', 'tech', 'language', 'framework', 'special', 'tool', 'react', 'django', 'typescript', 'python']))
@@ -104,7 +104,7 @@ export default function AskPeter() {
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
             {msgs.map((m, i) => (
               <div key={i} className={m.from === 'me' ? 'flex justify-end' : 'flex'}>
-                <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.from === 'me' ? 'bg-accent text-white' : 'border border-white/[.14] bg-panel text-cream/95'}`}>
+                <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.from === 'me' ? 'bg-accent text-ink' : 'border border-white/[.14] bg-panel text-cream/95'}`}>
                   <p>{m.text}</p>
                   {m.links && <div className="mt-2 flex flex-wrap gap-1.5">{m.links.map((l) => <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener" className="rounded-full border border-white/25 px-2.5 py-1 font-mono text-[11px] text-teal hover:bg-white/10">{l.label} →</a>)}</div>}
                 </div>
@@ -115,11 +115,11 @@ export default function AskPeter() {
           </div>
           <form onSubmit={(e) => { e.preventDefault(); ask(val); }} className="flex gap-2 border-t border-white/[.14] p-3">
             <input ref={input} value={val} onChange={(e) => setVal(e.target.value)} placeholder="Ask about projects, tests, hiring…" aria-label="Your question" className="min-w-0 flex-1 rounded-full border border-white/20 bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-cream/60 focus:border-accent focus:outline-none" />
-            <button type="submit" disabled={busy} className="rounded-full bg-accent px-4 text-sm font-medium text-white active:scale-95 disabled:opacity-60">{busy ? '…' : 'Send'}</button>
+            <button type="submit" disabled={busy} className="rounded-full bg-accent px-4 text-sm font-medium text-ink active:scale-95 disabled:opacity-60">{busy ? '…' : 'Send'}</button>
           </form>
         </div>
       )}
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close chat' : 'Ask about Peter'} className="ml-auto hidden h-12 place-items-center rounded-full bg-accent px-5 text-sm font-medium md:grid text-white shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_0_0_1px_rgba(255,74,28,.55),0_8px_28px_-6px_rgba(255,74,28,.6)] transition active:scale-95">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close chat' : 'Ask about Peter'} className="ml-auto hidden h-12 place-items-center rounded-full bg-accent px-5 text-sm font-medium md:grid text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_0_0_1px_rgba(255,74,28,.55),0_8px_28px_-6px_rgba(255,74,28,.6)] transition active:scale-95">
         {open ? 'Close' : 'Ask about Peter'}
       </button>
     </div>

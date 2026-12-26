@@ -2,14 +2,14 @@
 
 Live: **https://afolabipeter-dev.vercel.app**
 
-My portfolio as a Full-Stack Developer: six full-stack projects with case studies covering the problem, my decisions and what I got wrong, plus three interactive concepts. No invented clients or metrics.
+My portfolio as a Full-Stack Developer: six full-stack apps, each with a case study covering the problem, my decisions and what I got wrong, plus three interactive concepts. No invented clients or metrics.
 
 ## What's on it
 
-- A scroll-scrubbed hero: a 31-frame head turn drawn to a canvas by scroll position, with smaller frames for phones and fewer on slow connections.
+- A scroll-scrubbed hero: video frames drawn to a canvas as you scroll. Only the first frame loads up front; 23 more load on the first scroll, and slow connections or reduced motion keep the still.
 - Case studies for Oja Ledger, Travel & Stays, RedCart, StudyFlow, LogiTrack and SpendWise.
 - "Ask about Peter", a chat that answers only questions about me, backed by a Vercel serverless function calling Groq (`api/chat.js`). Without a key it falls back to scripted answers.
-- A live Lagos clock, count-up numbers, a section rail and a scroll progress bar.
+- A tamper demo on the home page: edit a past sale and watch the hash chain break.
 
 ## Stack
 
@@ -21,6 +21,8 @@ Astro 7 (static pages) · React 19 islands · Tailwind CSS 4 · TypeScript · Ve
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # static output in dist/
+npm run check    # after a build: internal links, assets, chat facts
+npm run facts    # after editing src/data: refresh what the chat knows
 ```
 
 Chat in production needs one environment variable, `GROQ_API_KEY`, set in the Vercel project.
@@ -31,9 +33,9 @@ Chat in production needs one environment variable, `GROQ_API_KEY`, set in the Ve
 |---|---|
 | `src/data/projects.ts`, `cases.ts` | Project cards and case-study content |
 | `src/components/SeqBackground.tsx` | Scroll-scrubbed hero canvas |
-| `scripts/make-turn.py` | Builds the hero frames in `public/img/turn` and `turn-s` from the full `seq` sets |
 | `api/chat.js`, `api/_facts.json` | Chat endpoint and the facts it may use |
 | `scripts/gen-facts.mjs` | Regenerates `_facts.json` from the data files |
+| `scripts/check-dist.mjs` | The checks CI runs on every push |
 
 ## Contact
 

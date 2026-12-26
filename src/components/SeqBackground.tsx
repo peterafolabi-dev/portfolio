@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
 
-const COUNT = 31;
+const COUNT = 190;
 const conn = (typeof navigator !== 'undefined' ? (navigator as any).connection : undefined) as { saveData?: boolean; effectiveType?: string } | undefined;
-/** Slow links load fewer frames (never different-shaped ones): Data Saver or 2G -> every 4th, 3G -> every 2nd. */
-const step = !conn ? 1 : conn.saveData === true || ['slow-2g', '2g'].includes(conn.effectiveType ?? '') ? 4 : conn.effectiveType === '3g' ? 2 : 1;
+/** Data Saver, 2G and 3G get the still first frame only. Everyone else gets every 8th frame: 24 of the 190. */
+const still = !!conn && (conn.saveData === true || ['slow-2g', '2g', '3g'].includes(conn.effectiveType ?? ''));
+const STEP = 8;
 const small = typeof matchMedia !== 'undefined' && matchMedia('(max-width: 767px)').matches;
-const src = (i: number) => `/img/${small ? 'turn-s' : 'turn'}/${String(i + 1).padStart(3, '0')}.webp`;
+const src = (i: number) => `/img/${small ? 'seq-s' : 'seq'}/${String(i + 1).padStart(3, '0')}.jpg`;
 
-/** Scroll-scrubbed head turn (31 frames, built by scripts/make-turn.py) that plays while the hero is on screen, then fades back. */
+/** Scroll-scrubbed portrait behind the hero. It plays while the hero scrolls away, then holds as a faint backdrop. */
 export default function SeqBackground() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -63,8 +64,9 @@ export default function SeqBackground() {
         cx.globalCompositeOperation = 'source-over';
       }
     };
-    // The turn plays over the hero only: past that the canvas is a faint backdrop, so extra frames would be wasted data.
-    const progress = () => Math.min(1, Math.max(0, scrollY / Math.max(1, innerHeight * 0.8)));
+    const progress = () => {
+      return Math.min(1, Math.max(0, scrollY / Math.max(1, innerHeight * 0.8)));
+    };
     const update = () => {
       // After the hero the portrait sinks to a barely-there backdrop so it never competes with section content (e.g. the About portrait).
       cv.style.opacity = String(Math.max(0.06, 1 - (scrollY / Math.max(1, innerHeight * 0.8)) * 0.94));
@@ -72,11 +74,12 @@ export default function SeqBackground() {
     };
 
     for (let i = 0; i < COUNT; i++) { const im = new Image(); im.decoding = 'async'; frames.push(im); }
+    // Frame 0 loads now. The rest wait for the first scroll, so a visitor who never scrolls never pays for them.
     const all = Array.from({ length: COUNT }, (_, i) => i);
-    const wanted = reduce ? [0] : all.filter((i) => i % step === 0); // reduced motion only ever shows the first frame
+    const wanted = reduce || still ? [0] : all.filter((i) => i % STEP === 0);
     const state = new Map<number, 'loading' | 'done'>();
     let dead = false;
-    const target = () => Math.round(progress() * (COUNT - 1));
+    const target = () => (reduce ? 0 : Math.round(progress() * (COUNT - 1)));
     // Frame 0 first, then whichever missing frame is closest to where the reader is scrolling now,
     // so a fast scroll up or down lands on real frames instead of a far-away coarse one.
     const nextFrame = () => {
@@ -97,13 +100,13 @@ export default function SeqBackground() {
     };
     const start = () => { for (let k = 0; k < 6; k++) pump(); };
     pump();
-    if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
+    if (scrollY > 0) start(); else addEventListener('scroll', start, { once: true, passive: true });
 
     const onResize = () => { fit(); update(); };
     fit();
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', onResize);
-    return () => { dead = true; removeEventListener('scroll', update); removeEventListener('resize', onResize); };
+    return () => { dead = true; removeEventListener('scroll', start); removeEventListener('scroll', update); removeEventListener('resize', onResize); };
   }, []);
 
   return (
@@ -117,7 +120,7 @@ export default function SeqBackground() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,.8),rgba(9,9,11,.3)_50%,rgba(9,9,11,0)),linear-gradient(transparent_75%,rgba(9,9,11,.4))] max-md:bg-[linear-gradient(rgba(9,9,11,.35),rgba(9,9,11,.12)_22%,rgba(9,9,11,.82)_52%,rgba(9,9,11,.94))]"
+        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,.8),rgba(9,9,11,.3)_50%,rgba(9,9,11,0)),linear-gradient(transparent_75%,rgba(9,9,11,.4))] max-md:bg-[linear-gradient(rgba(9,9,11,.25),rgba(9,9,11,.82)_38%)]"
       />
     </>
   );

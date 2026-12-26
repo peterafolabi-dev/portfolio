@@ -6,13 +6,12 @@ import TamperDemo from '../components/TamperDemo';
 import { peeks } from '../data/peeks';
 import { projects } from '../data/projects';
 
-// Oja Ledger and StudyFlow have their own sections above the carousel.
-const items = projects.filter((p) => !['oja-ledger', 'studyflow'].includes(p.slug)).map((p) => ({ slug: p.slug, title: p.title, kind: p.kind, year: p.year, img: p.img, stack: p.stack, cropLeft: p.cropLeft, peek: peeks[p.slug] }));
+const items = projects.filter((p) => !['oja-ledger', 'studyflow'].includes(p.slug)).map((p) => ({ slug: p.slug, title: p.title, kind: p.kind, year: p.year, img: p.img, stack: p.stack, peek: peeks[p.slug] }));
 const caps = [
   ['Full-stack web apps', 'React, Next.js and Django front to back, deployed on real infrastructure.'],
   ['Payments & money logic', 'Server-verified Paystack payments, whole-kobo maths, ledgers that can’t be quietly edited.'],
   ['Data & constraints', 'PostgreSQL and Supabase with row-level security and rules the database enforces.'],
-  ['Offline-first & PWA', 'Apps that keep working with no network and sync safely later.'],
+  ['Offline-first & PWA', 'Apps that open, save and report with no network, and keep each save atomic.'],
   ['Testing & CI', 'Unit and property-based tests that run on every push.'],
   ['Clean, fast UI', 'Responsive, accessible interfaces in Tailwind that load quickly on mobile data.'],
 ];
@@ -31,18 +30,16 @@ const jobs = [
   ] },
 ];
 const stats = [
-  ['438', 'Students signed up to StudyFlow by 17 December 2026'],
-  ['8 → 1', 'Eight sessions race for the same dates in CI; exactly one booking wins (Travel & Stays)'],
-  ['11', 'Unit tests on the Paystack payment decision, down to one kobo (Travel & Stays)'],
+  ['438', 'students signed up to StudyFlow, 376 of them active in 30 days (18 Nov to 17 Dec 2026).', '/work/studyflow/', 'StudyFlow'],
+  ['8 → 1', 'Eight sessions race for the same dates on every push. The database lets exactly one book.', '/work/travel-stays/', 'Travel & Stays'],
+  ['4 × 200', 'Four ledger rules, each checked on 200 generated trading histories on every push.', '/work/oja-ledger/', 'Oja Ledger'],
 ];
 const tools = [
-  ['Languages', ['TypeScript', 'JavaScript', 'Python', 'SQL']],
-  ['Frontend', ['React', 'Next.js', 'Tailwind CSS', 'Three.js']],
-  ['Backend & data', ['Django', 'PostgreSQL', 'Supabase', 'Paystack']],
+  ['Languages', ['TypeScript', 'JavaScript', 'Python']],
+  ['Frontend', ['React', 'Next.js', 'Tailwind CSS']],
+  ['Backend & data', ['Django', 'Supabase', 'PostgreSQL']],
   ['Testing & delivery', ['Property-based tests', 'GitHub Actions', 'Vercel', 'Render']],
 ] as const;
-import LiveTime from '../components/LiveTime';
-import BuildClock from '../components/BuildClock';
 ---
 <Base home>
 <div id="top"></div>
@@ -55,9 +52,9 @@ import BuildClock from '../components/BuildClock';
     <h1 class="text-[clamp(3rem,9vw,7.5rem)] font-semibold leading-[.92] tracking-[-0.055em]">Afolabi<br /><span class="bg-gradient-to-r from-cream via-cream to-teal bg-clip-text text-transparent">Peter</span></h1>
     <div class="mt-8 grid gap-8 sm:mt-10 md:grid-cols-[1fr_auto] md:items-end">
       <div>
-        <p class="max-w-md text-base text-cream/90 sm:text-lg">I build software people trust with money and data: an offline ledger that catches a changed naira, bookings the database refuses to double, and a study app 438 students signed up to.</p>
+        <p class="max-w-md text-base text-cream/90 sm:text-lg">I build money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, payments the server confirms. Based in Nigeria, open to remote roles and internships.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#flagship" class="btn btn-primary">View my work ↓</a>
+          <a href="#work" class="btn btn-primary">View my work ↓</a>
           <a href="/Afolabi-Peter-CV.pdf" download class="btn btn-ghost">Download CV</a>
         </div>
       </div>
@@ -76,22 +73,23 @@ import BuildClock from '../components/BuildClock';
   </div>
 </section>
 
-<section class="pb-6 sm:pb-10" aria-label="By the numbers">
+<section class="pb-10 sm:pb-14" aria-label="Proof">
   <div class="wrap">
-    <div data-r class="card grid grid-cols-1 overflow-hidden sm:grid-cols-3">
-      {stats.map(([n, l], i) => (
-        <div class={`p-6 sm:p-8 ${i < 2 ? 'border-b border-white/[.14] sm:border-b-0 sm:border-r' : ''}`}>
-          <p data-num class="bg-gradient-to-r from-accent via-amber to-teal bg-clip-text text-4xl font-semibold tracking-tighter text-transparent sm:text-5xl">{n}</p>
-          <p class="mt-3 text-xs text-cream/90 sm:text-sm">{l}</p>
-        </div>
+    <ul data-r class="card grid grid-cols-1 divide-y divide-white/[.14] overflow-hidden md:grid-cols-3 md:divide-x md:divide-y-0">
+      {stats.map(([n, l, href, cta]) => (
+        <li class="flex flex-col p-6 sm:p-8">
+          <p class="bg-gradient-to-r from-accent via-amber to-teal bg-clip-text text-4xl font-semibold tracking-tighter text-transparent sm:text-5xl">{n}</p>
+          <p class="mb-4 mt-3 text-sm text-cream/90">{l}</p>
+          <a href={href} class="mt-auto text-sm font-medium text-teal underline-offset-4 hover:underline">{cta} →</a>
+        </li>
       ))}
-    </div>
+    </ul>
   </div>
 </section>
 
 <section class="py-12 sm:py-16" aria-label="Summary">
   <div class="wrap">
-    <p data-r class="max-w-4xl text-2xl font-medium leading-[1.2] tracking-tight sm:text-3xl lg:text-4xl">My first property test caught a bug in <span class="text-accent">my own test</span>. That is why I write them first.</p>
+    <p data-r class="max-w-4xl text-2xl font-medium leading-[1.2] tracking-tight sm:text-3xl lg:text-4xl">My first property test caught a bug in <span class="text-accent">my own test</span>. That is why I keep writing them.</p>
   </div>
 </section>
 
@@ -103,7 +101,7 @@ import BuildClock from '../components/BuildClock';
     </div>
     <div data-r class="mb-6 grid gap-4 sm:grid-cols-3">
       {[['4 × 200', 'invariants × generated ledgers, per push'], ['0 floats', 'money is whole kobo behind a branded type'], ['Offline', 'works with no network; each save is one atomic transaction']].map(([n, l]) => (
-        <div class="card p-5"><p data-num class="bg-gradient-to-r from-accent to-amber bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">{n}</p><p class="mt-2 text-xs text-cream/90">{l}</p></div>
+        <div class="card p-5"><p class="bg-gradient-to-r from-accent to-amber bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">{n}</p><p class="mt-2 text-xs text-cream/90">{l}</p></div>
       ))}
     </div>
     <div data-r class="mb-6">
@@ -132,7 +130,7 @@ import BuildClock from '../components/BuildClock';
       <a href="/work/studyflow/" class="block overflow-hidden rounded-2xl bg-slate"><img src="/img/studyflow.jpg" width="846" height="529" alt="StudyFlow dashboard with flashcards due, account setup and quick tools" loading="lazy" decoding="async" class="size-full object-cover object-top" /></a>
       <div class="flex flex-col justify-center p-5 sm:p-8">
         <dl class="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-white/10">
-          {[['376', 'active in 30 days'], ['27%', 'came back in week one'], ['540+', 'tests on every push']].map(([n, l]) => (
+          {[['376', 'active in 30 days'], ['27%', 'came back in week one'], ['550+', 'tests on every push']].map(([n, l]) => (
             <div class="flex flex-col-reverse justify-end gap-1 lg:flex-row-reverse lg:items-baseline lg:gap-4 lg:py-3.5"><dt class="flex-1 text-xs text-cream/90 sm:text-sm">{l}</dt><dd class="text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:w-24">{n}</dd></div>
           ))}
         </dl>
@@ -150,7 +148,7 @@ import BuildClock from '../components/BuildClock';
   <div class="wrap">
     <div data-r class="mb-10 flex items-end justify-between gap-6">
       <div><p class="eyebrow mb-4"><span class="text-accent">03</span> — Also built</p><h2 class="h2">More projects</h2></div>
-      <a href="/work/" class="btn btn-ghost hidden sm:inline-flex">All projects →</a>
+      <a href="/work/" class="btn btn-ghost hidden sm:inline-flex">All {projects.length} projects →</a>
     </div>
   </div>
   <ProjectCarousel client:visible items={items} />
@@ -230,23 +228,6 @@ import BuildClock from '../components/BuildClock';
             <ul class="flex flex-wrap gap-2">{list.map((t) => <li class="rounded-full border border-white/[.22] px-3.5 py-1.5 text-sm">{t}</li>)}</ul>
           </div>
         ))}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section aria-label="Live clocks" class="py-6 sm:py-8">
-  <div class="wrap">
-    <div data-r class="card grid grid-cols-1 divide-y divide-white/[.14] overflow-hidden sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-      <div class="p-6 sm:p-8">
-        <p class="eyebrow mb-3">Local time · Lagos</p>
-        <p class="font-mono text-2xl font-medium tracking-tight text-white sm:text-4xl"><LiveTime client:load /></p>
-        <p class="mt-3 text-xs text-cream/90 sm:text-sm">Where I am working from, right now</p>
-      </div>
-      <div class="p-6 sm:p-8">
-        <p class="eyebrow mb-3">Building since Dec 2025</p>
-        <p class="bg-gradient-to-r from-accent via-amber to-teal bg-clip-text font-mono text-2xl font-medium tracking-tight text-transparent sm:text-4xl"><BuildClock client:load /></p>
-        <p class="mt-3 text-xs text-cream/90 sm:text-sm">Counting up since I started building RedCart</p>
       </div>
     </div>
   </div>

@@ -1,7 +1,7 @@
 import CodePeek, { type PeekData } from './CodePeek';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-export interface Item { slug: string; title: string; kind: string; year: string; img: string; stack: string[]; peek?: PeekData; cropLeft?: boolean }
+export interface Item { slug: string; title: string; kind: string; year: string; img: string; stack: string[]; peek?: PeekData }
 
 export default function ProjectCarousel({ items }: { items: Item[] }) {
   const track = useRef<HTMLDivElement>(null);
@@ -48,8 +48,8 @@ export default function ProjectCarousel({ items }: { items: Item[] }) {
           <div key={p.slug} className="group w-[68vw] max-w-[300px] shrink-0 snap-start sm:w-[290px]">
             <div className="card overflow-hidden p-2.5 transition duration-500 group-hover:-translate-y-1.5 group-hover:border-accent/60 group-hover:shadow-[0_0_0_1px_rgba(255,74,28,.35),0_18px_48px_-16px_rgba(255,74,28,.35)]">
               <a href={`/work/${p.slug}/`} draggable={false} className="block rounded-2xl focus-visible:outline-offset-4">
-                <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-slate ring-1 ring-white/10">
-                  <img src={p.img} alt={`${p.title} screenshot`} draggable={false} loading="lazy" decoding="async" className={`size-full object-cover transition duration-700 group-hover:scale-105 ${p.cropLeft ? 'object-left' : ''}`} />
+                <div className="aspect-[19/10] overflow-hidden rounded-2xl bg-slate ring-1 ring-white/10">
+                  <img src={p.img} alt={`${p.title} screenshot`} loading="lazy" draggable={false} className="size-full object-cover object-left-top transition duration-700 group-hover:scale-105" />
                 </div>
                 <div className="px-2 pb-2 pt-4">
                   <div className="flex items-baseline justify-between gap-3">
