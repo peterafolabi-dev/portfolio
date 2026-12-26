@@ -147,11 +147,12 @@ export const projects: Project[] = [
     "repo": "https://github.com/peterafolabi-dev/Spendwise",
     "stack": [
       "Django",
-      "WebAuthn",
-      "Passkeys"
+      "Canvas",
+      "JavaScript",
+      "WebAuthn passkeys"
     ],
-    "summary": "Track your naira budget, savings goals and monthly bills. Sign in with a passkey instead of a password.",
-    "hard": "33 automated tests, decimal money maths and WebAuthn passkeys.",
+    "summary": "When will sapa catch you? Type what you have and what you spend, and it names the exact day your money runs out, then shows which small cuts push it back. Behind it is a full naira budget tracker with passkey sign-in.",
+    "hard": "The pile of notes is drawn live on a canvas with no libraries, and the calculator never sends your numbers anywhere. In the app, sign-in uses WebAuthn passkeys checked on the server. 43 automated tests cover the maths, budgets and sign-in.",
     "liveLabel": "Live site",
     "case": ""
   },
