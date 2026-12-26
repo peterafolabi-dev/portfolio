@@ -31,9 +31,9 @@ function answer(raw: string): Msg {
   if (has(q, ['stack', 'skill', 'tech', 'language', 'framework', 'special', 'tool', 'react', 'django', 'typescript', 'python']))
     return { from: 'bot', text: 'Languages: TypeScript, JavaScript, Python. Frontend: React, Next.js, Tailwind CSS. Backend and data: Django, Supabase, PostgreSQL. This site is Astro + React + Tailwind.' };
   if (has(q, ['experience', 'intern', 'freelance', 'malhub', 'tools by fk', 'company', 'employ']))
-    return { from: 'bot', text: 'Freelance Full-Stack Engineer since Dec 2025, including StudyFlow, which 438 students had signed up to by 17 December 2026. Software Engineering Intern at MALhub, Ilorin (Aug – Oct 2026, on-site industrial training): co-built Travel & Stays with a partner in React and Supabase. Also Customer Support & Sales Assistant at Tools by FK (Jul 2026 – now, remote, part-time).', links: [{ label: 'Experience', href: '/#experience' }] };
+    return { from: 'bot', text: 'Freelance Full-Stack Developer since Dec 2025, including StudyFlow, which 438 students had signed up to by 17 December 2026. Software Engineering Intern at MALhub, Ilorin (Aug – Oct 2026, on-site industrial training): co-built Travel & Stays with a partner in React and Supabase. Also Customer Support & Sales Assistant at Tools by FK (Jul 2026 – now, remote, part-time).', links: [{ label: 'Experience', href: '/#experience' }] };
   if (has(q, ['school', 'study', 'university', 'education', 'cgpa', 'grade', 'degree', 'minna', 'futminna']))
-    return { from: 'bot', text: 'B.Eng. Computer Engineering at the Federal University of Technology, Minna (2024 – 2028). CGPA 3.79/5.00, plus a Frontend Development certificate from MALhub (Oct 2026).' };
+    return { from: 'bot', text: 'B.Eng. at the Federal University of Technology, Minna (2024 – 2028). CGPA 3.79/5.00, plus a Frontend Development certificate from MALhub (Oct 2026).' };
   if (has(q, ['where', 'location', 'nigeria', 'live', 'based', 'time zone', 'timezone']))
     return { from: 'bot', text: 'Based in Nigeria (Lagos time, WAT, UTC+1), open to remote work.' };
   if (has(q, ['wrong', 'mistake', 'weak', 'limit', 'honest', 'gap', 'improve']))
@@ -41,7 +41,7 @@ function answer(raw: string): Msg {
   if (has(q, ['github', 'code', 'repo', 'source']))
     return { from: 'bot', text: 'All the code is public on GitHub.', links: [{ label: 'github.com/peterafolabi-dev', href: GITHUB }] };
   if (has(q, ['who', 'about', 'peter', 'yourself', 'introduce']))
-    return { from: 'bot', text: 'Afolabi Peter is a Full-Stack Developer and Computer Engineering student at FUT Minna (class of 2028). He builds money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, and payments the server confirms.', links: [{ label: 'About', href: '/#about' }] };
+    return { from: 'bot', text: 'Afolabi Peter is a Full-Stack Developer based in Nigeria. He builds money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, and payments the server confirms.', links: [{ label: 'About', href: '/#about' }] };
   if (has(q, ['hi\\b', 'hello', 'hey', 'help', 'what can']))
     return { from: 'bot', text: 'Hi! Ask me about Peter’s projects, tests, experience, stack, education or how to hire him.' };
   return { from: 'bot', text: 'I can only answer from what is on this site, and I am not sure about that one. Try asking about a project (for example “Oja Ledger”), tests, experience, stack, education, or how to contact Peter. Or just email him.', links: [{ label: `Email ${EMAIL}`, href: `mailto:${EMAIL}` }] };
