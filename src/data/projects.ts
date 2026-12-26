@@ -118,21 +118,17 @@ export const projects: Project[] = [
   },
   {
     "slug": "logitrack",
-    "note": "Demo sign-in: username demo, password demo12345 (a public demo account).",
+    "note": "Press Open the sample depot. No account needed.",
     "title": "LogiTrack",
-    "kind": "Shipment tracking · Demo",
+    "kind": "Delivery tracking on a 3D map",
     "year": "2026",
     "img": "/img/logitrack.jpg",
     "real": true,
     "live": "https://logitrack-demo-kappa.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/LogiTrack",
-    "stack": [
-      "Django",
-      "Celery",
-      "CSV import"
-    ],
-    "summary": "Shipment tracking for small delivery businesses: bulk CSV manifest import with row-level validation, a shipment timeline, and a customer tracking page. Runs as a free demo without Redis or S3.",
-    "hard": "35 automated tests. Free demo login is shown on the live site.",
+    "stack": ["Django", "three.js", "JavaScript"],
+    "summary": "Flood any road in Nigeria and watch every truck find another way. LogiTrack runs on a 3D map of the country's real main roads: report a blocked road once and each driver turns back, goes round or waits, whichever arrives first. The front page is a game. Try to stop the yellow truck.",
+    "hard": "I wrote the route-finding with no map library. It plans by arrival time, because drivers sleep from 8pm to 5am and sometimes waiting for a road to open is faster than going round. Trucks reroute from the middle of a road without jumping. The same brain runs in Python and in the browser, and a test compares them on 60 random trips with floods.",
     "liveLabel": "Live demo",
     "case": ""
   },
