@@ -97,22 +97,15 @@ export const projects: Project[] = [
   {
     "slug": "redcart",
     "title": "RedCart",
-    "kind": "E-commerce · Own product",
+    "kind": "Online shop where you bargain",
     "year": "Dec 2025 – now",
     "img": "/img/redcart.jpg",
     "real": true,
     "live": "https://redcart-ten.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/Retail-Logistics-Core",
-    "stack": [
-      "Django",
-      "PostgreSQL",
-      "Next.js",
-      "TypeScript",
-      "Groq LLM",
-      "RAG"
-    ],
-    "summary": "An online store with 103 products, Google sign-in, Paystack checkout, review fraud scoring, an AI shopping assistant, and a second storefront in Next.js reading the store's API.",
-    "hard": "The AI assistant isn't allowed to guess. Order status and stock come from the database, and policy answers come from real documents through a small retrieval layer. Payments are re-checked against the cart total on the server before an order exists. 114 tests run in CI.",
+    "stack": ["Django", "PostgreSQL", "three.js", "Next.js", "TypeScript", "Groq LLM"],
+    "summary": "Do not pay that price. RedCart is a Nigerian online shop where a 3D market seller, Madam Risi, has a secret lowest price and you talk her down. Say “How much last?”, sweet-talk her, or walk away and see if she calls you back. The price you agree is the price at checkout.",
+    "hard": "Her lowest price never reaches the browser until the deal is done, and 1,500 random buyers in the tests could not get below it. The agreed price lives on the server, lasts 24 hours and is checked again before Paystack (test mode) can complete an order. There is also an AI shop assistant that may only answer from the database and real policy documents. 128 tests run in CI.",
     "liveLabel": "Live site",
     "case": "https://github.com/peterafolabi-dev/Retail-Logistics-Core/blob/main/docs/CASE_STUDY.md"
   },
