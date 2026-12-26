@@ -51,7 +51,7 @@ export const cases: Record<string, Case> = {
   'travel-stays': {
     problem:
       'Travellers in Nigeria book short stays mostly through WhatsApp and Instagram: they send money to a stranger and hope the apartment exists. Hosts can’t easily prove they are legitimate, take payment in naira, or stop two people booking the same weekend. The brief was a marketplace for travellers, hosts and tour guides where money, dates and identity can be trusted.',
-    role: 'Built during my MALhub industrial training (Aug to Oct 2026): React front end, Supabase back end, payments, and CI.',
+    role: 'Co-built with a partner during my MALhub industrial training (Aug to Oct 2026). I owned the React front end, Supabase back end, payments and CI.',
     decisions: [
       { t: 'Two guests, same weekend, same second', d: 'A “is the date free?” check followed by an insert has a race. I moved the guarantee into Postgres with an exclusion constraint on listing and date range, so a double booking is impossible, not merely unlikely.' },
       { t: '“The popup said success” is not proof', d: 'The Paystack popup runs in the browser, so anyone can fake it. A server-side Edge Function asks Paystack directly and only accepts the payment when the status, the exact amount to the kobo and the NGN currency all match.' },
