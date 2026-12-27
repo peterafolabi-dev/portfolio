@@ -7,13 +7,13 @@
   --color-ink: #ffffff;
   --color-panel: #ffffff;
   --color-slate: #e8ebee;
-  --color-accent: #17409a;
+  --color-accent: #0b5a3c;
   --color-amber: #7a4b00;
   --color-teal: #006b45;
   --color-cream: #1b2430;
   --color-white: #0f1720;
   --color-black: #000000;
-  --color-danfo: #dfe8f8;
+  --color-danfo: #ffc72e;
   --font-sans: Instrument, ui-sans-serif, system-ui, sans-serif;
   --font-mono: Instrument, ui-sans-serif, system-ui, sans-serif;
 }
@@ -34,7 +34,7 @@
   .h2 { @apply text-3xl font-semibold leading-tight sm:text-4xl; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-base font-semibold transition-colors duration-200; }
   .btn-primary { @apply bg-accent text-ink; }
-  .btn-primary:hover { background: #0f2f75; }
+  .btn-primary:hover { background: #07402a; }
   .btn-ghost { @apply border border-[#b9c3d0] text-cream hover:border-accent hover:text-accent; }
   .card { @apply bg-panel; }
 }

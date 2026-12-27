@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import { stops } from '../data/stops';
 import '../styles/home.css';
+
+const tint = Object.fromEntries(stops.map((q) => [q.slug, q.bg]));
+const facts = [['12', 'projects built'], ['438', 'people signed up to StudyFlow'], ['900+', 'automated tests'], ['1 year', 'hands-on experience']];
 
 const G = 'https://github.com/peterafolabi-dev';
 const skills = [
@@ -37,7 +41,7 @@ const jobs = [
 const x = { target: '_blank', rel: 'noopener' };
 ---
 <Base home>
-<section class="intro box" id="top">
+<section class="top" id="top"><div class="intro box">
   <div>
     <h1>Afolabi Peter</h1>
     <p class="role">Full-stack developer</p>
@@ -45,10 +49,12 @@ const x = { target: '_blank', rel: 'noopener' };
     <p class="btns"><a class="btn btn-primary" href="#projects">View projects</a><a class="btn btn-ghost" href="/Afolabi-Peter-CV.pdf" download>Download CV</a></p>
     <p class="where">Minna, Nigeria (UTC+1). Open to remote roles and internships.<br /><a href="mailto:afolabiprosper329@gmail.com">afolabiprosper329@gmail.com</a>, <a href={G} {...x}>GitHub</a>, <a href="https://www.linkedin.com/in/afolabipeter-dev" {...x}>LinkedIn</a></p>
   </div>
-  <img src="/img/portrait.jpg" alt="Afolabi Peter" width="640" height="800" />
-</section>
+  <canvas id="face" width="480" height="720" role="img" aria-label="Afolabi Peter, turning"></canvas>
+</div></section>
 
-<section class="box part" id="skills">
+<section class="facts"><dl class="box">{facts.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
+
+<section class="box part first" id="skills">
   <h2>Skills</h2>
   <dl class="skills">{skills.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
 </section>
@@ -58,7 +64,7 @@ const x = { target: '_blank', rel: 'noopener' };
   <p class="sub">Every project below is live. Payments run in test mode.</p>
   {main.map((p) => (
     <article class="proj">
-      <a href={p.l} {...x} aria-label={`Open ${p.t}`}><video class="clip" muted loop playsinline preload="none" poster={`/clips/${p.s}.jpg`} data-src={`/clips/${p.s}.mp4`} width="960" height="600"></video></a>
+      <a class="shot" style={`background:${tint[p.s]}`} href={p.l} {...x} aria-label={`Open ${p.t}`}><video class="clip" muted loop playsinline preload="none" poster={`/clips/${p.s}.jpg`} data-src={`/clips/${p.s}.mp4`} width="960" height="600"></video></a>
       <div>
         <h3>{p.t}</h3><p class="kind">{p.k}</p><p>{p.d}</p>
         <ul>{p.p.map((q) => <li>{q}</li>)}</ul>
@@ -69,12 +75,12 @@ const x = { target: '_blank', rel: 'noopener' };
   ))}
 </section>
 
-<section class="box part" id="in-progress">
+<section class="band" id="in-progress"><div class="box">
   <h2>In progress</h2>
   <ul class="cols">{wip.map((p) => <li><h3>{p.t}</h3><p>{p.d}</p><p class="kind">{p.st}</p><p class="links"><a href={p.l} {...x}>Live demo</a>{p.c && <a href={p.c} {...x}>Source code</a>}{p.w && <a href={p.w}>Case study</a>}</p></li>)}</ul>
-</section>
+</div></section>
 
-<section class="box part" id="concepts">
+<section class="box part first" id="concepts">
   <h2>Interactive front-end work</h2>
   <ul class="cols">{ui.map((p) => <li><a href={p.l} {...x} aria-label={`Open ${p.t}`}><video class="clip" muted loop playsinline preload="none" poster={`/clips/${p.s}.jpg`} data-src={`/clips/${p.s}.mp4`} width="960" height="600"></video></a><h3>{p.t}</h3><p>{p.d}</p><p class="links"><a href={p.l} {...x}>Live demo</a><a href={`${G}/peterafolabi-dev/tree/main/${p.s}`} {...x}>Source code</a><a href={`/work/${p.s}/`}>Case study</a></p></li>)}</ul>
 </section>

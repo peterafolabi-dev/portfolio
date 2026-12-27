@@ -1,11 +1,11 @@
 .box { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
 .intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: center; padding: 8.5rem 0 5rem; }
-.intro img { width: 100%; max-width: 22rem; aspect-ratio: 4/5; object-fit: cover; justify-self: end; }
+
 .intro h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 650; line-height: 1.05; }
-.role { font-size: 1.4rem; color: #17409a; font-weight: 600; margin-top: .5rem; }
+.role { font-size: 1.4rem; color: #0b5a3c; font-weight: 600; margin-top: .5rem; }
 .lead { font-size: 1.2rem; line-height: 1.6; max-width: 38rem; margin-top: 1.25rem; }
 .btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-.where { margin-top: 1.75rem; color: #4a5665; } .where a, .links a { color: #17409a; text-decoration: underline; text-underline-offset: 3px; }
+.where { margin-top: 1.75rem; color: #4a5665; } .where a, .links a { color: #0b5a3c; text-decoration: underline; text-underline-offset: 3px; }
 .part { padding: 3.5rem 0; border-top: 1px solid #d5dce5; }
 .part > h2, .contact h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 650; }
 .sub, .kind { color: #4a5665; } .sub { margin-top: .5rem; }
@@ -17,8 +17,20 @@
 .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-weight: 600; margin-top: .9rem; }
 .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem; margin-top: 1.75rem; } .cols h3 { font-size: 1.2rem; font-weight: 650; } .cols .clip { margin-bottom: 1rem; } .cols p { margin-top: .5rem; }
 .job { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1rem 3rem; padding: 1.5rem 0 .5rem; } .job h3 { font-weight: 650; font-size: 1.1rem; } .job ul { margin: 0; }
-.contact { background: #eef3fb; padding: 4rem 0; } .contact p { margin-top: .75rem; } .contact .btns { margin-top: 1.5rem; }
+.contact { background: #ffc72e; color: #10231b; padding: 4rem 0; } .contact p { margin-top: .75rem; } .contact .btns { margin-top: 1.5rem; }
 @media (max-width: 800px) {
-  .intro { grid-template-columns: 1fr; gap: 2rem; padding: 6rem 0 3rem; } .intro img { order: -1; width: 8.5rem; aspect-ratio: 1; border-radius: 50%; justify-self: start; }
+  .intro { grid-template-columns: 1fr; gap: 2rem; padding: 6rem 0 3rem; }
   .proj, .cols, .job { grid-template-columns: 1fr; } .proj { gap: 1.25rem; } .skills { grid-template-columns: 1fr; gap: 1rem; } .part { padding: 2.5rem 0; }
 }
+
+.top { background: #0a4a33; color: #f3f8f5; }
+.top .intro { padding: 6.5rem 0 0; align-items: end; } .top .intro > div { padding-bottom: 4.5rem; align-self: center; }
+.top h1 { color: #fff; } .top .role { color: #ffc72e; } .top .where { color: #cfe3d9; } .top .where a { color: #fff; }
+.top .btn-primary { background: #ffc72e; color: #10231b; } .top .btn-primary:hover { background: #fff; color: #10231b; } .top .btn-ghost { border-color: #7fb09b; color: #fff; } .top .btn-ghost:hover { border-color: #fff; color: #fff; }
+#face { display: block; width: 100%; max-width: 25rem; aspect-ratio: 4/5; object-fit: cover; object-position: top; justify-self: end; background: #3c3f40; }
+.facts { background: #ffc72e; color: #10231b; } .facts dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding: 1.75rem 0; } .facts dt { font-size: 2.1rem; font-weight: 700; line-height: 1.1; }
+.first { border-top: 0; }
+.part > h2, .band h2 { color: #0b5a3c; } .band h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 650; }
+.shot { display: block; padding: clamp(1.1rem, 2.6vw, 2.2rem); } .skills dt { color: #0b5a3c; }
+.band { background: #e4f1ea; padding: 3.5rem 0; }
+@media (max-width: 800px) { .top .intro { padding-top: 5.5rem; gap: 0; } .top .intro > div { padding-bottom: 2rem; } #face { order: -1; max-width: none; aspect-ratio: 1.1; justify-self: stretch; margin-bottom: 1.75rem; } .facts dl { grid-template-columns: 1fr 1fr; gap: 1.25rem; } .facts dt { font-size: 1.7rem; } }
