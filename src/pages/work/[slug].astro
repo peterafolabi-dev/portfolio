@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 const { p, next } = Astro.props;
 const c = cases[p.slug];
-const clips = ['studyflow', 'redcart', 'logitrack', 'spendwise', 'oja-ledger', 'halo', 'orbis', 'sonara'];
+const clips = ['studyflow', 'redcart', 'logitrack', 'spendwise', 'oja-ledger', 'travel-stays', 'halo', 'orbis', 'sonara'];
 const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
 ---
 <Base title={`${p.title} | Afolabi Peter`} description={p.summary} image={p.img}>

@@ -23,6 +23,7 @@ export const cases: Record<string, Case> = {
       { t: 'Prove the rules with property-based tests', d: 'On every push, CI builds 200 random trading histories and asserts the trial balance balances, assets equal liabilities plus equity, reversals restore every account, and six kinds of tampering are caught.' },
       { t: 'Make tampering visible with a hash chain', d: 'Each entry stores a SHA-256 hash that includes the previous entry’s hash. Changing one naira in an old entry breaks every later link, and the app re-verifies the chain on open.' },
       { t: 'Append-only, with reversals', d: 'No edit and no delete. A mistake is fixed by a linked mirror-image entry and the original stays visible, crossed out, the way real accounting systems work.' },
+      { t: 'It looks like the book they already use', d: 'Traders keep exercise books, so the app is one: ruled lines, a red margin, blue ink in and red ink out. The hash chain is drawn as stitching, and the first page hands you Tipp-Ex and dares you to change an amount.' },
       { t: 'Offline-first and atomic', d: 'The book lives in IndexedDB. Each save writes the entries and the new chain head in one transaction, and a service worker lets the app open with no network.' },
     ],
     results: [
@@ -31,7 +32,6 @@ export const cases: Record<string, Case> = {
       'Zero runtime dependencies beyond React; about 68 kB of JavaScript after gzip',
     ],
     next: ['Sync across devices using the existing hash-linked log', 'Encrypted cloud backup with a PIN-derived key', 'Inventory by item so cost of goods sold is calculated', 'Review of the tax logic by a Nigerian chartered accountant'],
-    video: { src: '/video/oja-ledger-tour.mp4', poster: '/img/oja-tour-poster.jpg' },
     ci: { badge: 'https://github.com/peterafolabi-dev/oja-ledger/actions/workflows/ci.yml/badge.svg', url: 'https://github.com/peterafolabi-dev/oja-ledger/actions/workflows/ci.yml' },
     wrong: [
       'My own test had a bug. The first property-test run found a signed-zero (−0) bug in my reversal test. Hand-written example tests would never have hit it.',
@@ -57,6 +57,7 @@ export const cases: Record<string, Case> = {
       { t: '“The popup said success” is not proof', d: 'The Paystack popup runs in the browser, so anyone can fake it. A server-side Edge Function asks Paystack directly and only accepts the payment when the status, the exact amount to the kobo and the NGN currency all match.' },
       { t: 'Prices come from the server', d: 'create_booking reads the nightly price and cleaning fee from the listing and computes nights, fee and total in SQL, then the charge uses exactly that total. A guest can change what they see, not what they pay.' },
       { t: 'Users can only touch their own rows', d: 'Every table has row-level security and writes go through security-definer functions that check the signed-in user, so the rules hold even if someone calls the API directly.' },
+      { t: 'Show the rule, don’t explain it', d: 'The front page is a hotel key board. Each night is a key, and a taken key leaves an empty hook. You can race seven pretend guests for one night, and the page says plainly that the race is pretend and where the real test runs.' },
       { t: 'Trust before visibility', d: 'ID documents sit in a private bucket only admins can read. A host’s listings show Verified only after admin approval, and any listing can be reported and paused immediately.' },
     ],
     results: [
@@ -111,6 +112,7 @@ export const cases: Record<string, Case> = {
       { t: 'Everything is scoped to the signed-in user', d: 'Every query filters by the current user, and the tests check one student cannot read another’s records.' },
       { t: 'Uploads are judged by their bytes', d: 'A file renamed from .exe to .pdf is rejected because the server reads its first bytes, not its name. Accepted files are stored under a random name.' },
       { t: 'AI output is untrusted input', d: 'Model replies can contain HTML, so they are sanitised with DOMPurify before they reach the page, and expensive AI features are rate-limited per student.' },
+      { t: 'One window for each night', d: 'The front page asks when you start reading and shows a hostel block with the time your light goes off each night. Inside, the student’s last seven days are the same windows, lit by the minutes they really studied.' },
       { t: 'Retention is measured, not guessed', d: 'The admin page has an activation funnel, from signing up to coming back, plus week-one retention, so the next fix is picked from data.' },
     ],
     results: [

@@ -45,7 +45,7 @@ export const projects: Project[] = [
       "PWA",
       "fast-check"
     ],
-    "summary": "Offline double-entry bookkeeping for Nigerian traders. Record a sale in two taps with no network, then get profit, VAT returns and the small-company tax check under the Nigeria Tax Act 2025.",
+    "summary": "An exercise book for Nigerian traders that works with no network. Record a sale in two taps, then get profit, VAT returns and the small-company tax check under the Nigeria Tax Act 2025. On the first page you can try to cheat it with Tipp-Ex.",
     "hard": "Every entry is sealed with a SHA-256 hash of the one before it, so editing any past naira is detectable. Money is whole kobo, never floats, and four ledger invariants are checked against 200 generated trading histories each on every push.",
     "liveLabel": "Live demo",
     "case": "https://github.com/peterafolabi-dev/oja-ledger/blob/main/docs/CASE_STUDY.md"
@@ -67,7 +67,7 @@ export const projects: Project[] = [
       "KaTeX",
       "Groq"
     ],
-    "summary": "A study platform used by 438 students at FUT Minna: an AI coach that knows each student's courses and deadlines, CGPA and attendance trackers, spaced-repetition flashcards, CBT practice and study groups.",
+    "summary": "Sleep before the exam. A study platform 438 students at FUT Minna have signed up for: it shares topics out over the nights left, with an AI coach that knows each student's courses and deadlines, CGPA and attendance trackers, spaced-repetition flashcards, CBT practice and study groups.",
     "hard": "Uploads are judged by their bytes, not their names: a renamed .exe is rejected by its magic bytes. AI output is sanitised before it touches the page, and AI features are rate-limited per user. 550+ tests run in CI.",
     "liveLabel": "Live site",
     "case": ""
@@ -89,7 +89,7 @@ export const projects: Project[] = [
       "Row-level security",
       "Paystack"
     ],
-    "summary": "A two-sided marketplace for verified stays and local tours across Nigeria, with guests, hosts and tour guides, Paystack payments in naira, and an admin dashboard.",
+    "summary": "One night has one key. A two-sided marketplace for verified stays and local tours across Nigeria, with guests, hosts and tour guides, Paystack payments in naira, and an admin dashboard. The front page is a key board you can take keys from.",
     "hard": "Two guests can't book the same dates, even in the same second: a Postgres exclusion constraint makes the double booking impossible, and CI proves it with a race of 8 sessions. A booking is only marked paid after the server confirms the exact amount and currency with Paystack (test mode), covered by 11 unit tests.",
     "liveLabel": "Live site",
     "case": "https://github.com/peterafolabi-dev/travel-stays/blob/master/docs/CASE_STUDY.md"
@@ -148,60 +148,45 @@ export const projects: Project[] = [
   {
     "slug": "halo",
     "title": "HALO",
-    "kind": "3D storefront · Concept",
+    "kind": "Headphone shop you can hear · Concept",
     "year": "2026",
     "img": "/img/halo.jpg",
     "real": true,
     "live": "https://halo-store-one.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/halo",
-    "stack": [
-      "Three.js",
-      "GSAP",
-      "Vite",
-      "JavaScript"
-    ],
-    "summary": "A concept audio store with 210 products you can spin, explode and recolour in 3D, with bundles, collections and a find-your-fit flow.",
-    "hard": "Real-time 3D product views in the browser with Three.js and GSAP, with no model downloads blocking the page.",
+    "stack": ["Three.js", "Web Audio API", "GSAP", "Vite"],
+    "summary": "Lagos is loud. A headphone shop where you stand in a motor park, a generator street, the rain or a market, put the headphones on and hear the noise drop. 210 products to spin, take apart and recolour in 3D.",
+    "hard": "Every noise is made live with the Web Audio API, with no recordings. Each model cuts the noise by a different amount, and I measured the difference: the bare street plays about 25 dB louder than it does through the HALO One. The products and their noise figures are a concept.",
     "liveLabel": "Live demo",
     "case": ""
   },
   {
     "slug": "orbis",
     "title": "ORBIS",
-    "kind": "Interactive 3D atlas · Concept",
+    "kind": "World atlas · Concept",
     "year": "2026",
     "img": "/img/orbis.jpg",
     "real": true,
     "live": "https://orbis-atlas-six.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/orbis",
-    "stack": [
-      "Three.js",
-      "GSAP",
-      "Vite",
-      "JavaScript"
-    ],
-    "summary": "An interactive 3D Earth to explore seasons, winds, layers, an atlas of countries and a quiz, all drawn live in the browser.",
-    "hard": "A procedural planet rendered in real time with Three.js, with atmosphere, clouds and a moon, and no image textures.",
+    "stack": ["Canvas", "d3-geo", "Natural Earth data", "Vite"],
+    "summary": "Your wall map lied to you. Drag Greenland down to the equator and watch it shrink to its true size. Then dig straight through the Earth from your town, draw the real shortest flight between two cities, and see where it is night right now.",
+    "hard": "Dragging a country moves it across the sphere, not the page, so it keeps its true area wherever you drop it. The borders are real Natural Earth data drawn on a plain canvas at 60 frames a second, with no 3D library.",
     "liveLabel": "Live demo",
     "case": ""
   },
   {
     "slug": "sonara",
     "title": "SONARA",
-    "kind": "Music studio · Concept",
+    "kind": "Music from your name · Concept",
     "year": "2026",
     "img": "/img/sonara.jpg",
     "real": true,
     "live": "https://sonara-studio-two.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/sonara",
-    "stack": [
-      "Web Audio API",
-      "Three.js",
-      "GSAP",
-      "Vite"
-    ],
-    "summary": "A music studio made of code: 39 rhythms synthesised live in your browser, with a pad sequencer, arranger and recorder. No samples, no downloads.",
-    "hard": "Every drum, bass note and melody is synthesised with the Web Audio API, so there are no audio files to load.",
+    "stack": ["Web Audio API", "JavaScript", "Vite"],
+    "summary": "Your name is already a song. Yoruba speaks in three notes and the talking drum copies them, so Sonara turns the tone marks in your name into a drum line, plays it over a beat, and prints it as an adire cloth you can keep. There is also a studio with 39 rhythms.",
+    "hard": "It splits a name into syllables, reads the tone marks and bends a synthesised drum to each pitch. Without tone marks it says the tune is a guess and lets you correct it. No samples and no audio files.",
     "liveLabel": "Live demo",
     "case": ""
   }

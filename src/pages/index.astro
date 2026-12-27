@@ -52,9 +52,9 @@ const jobs = [
   </section>
 )})}
 
-<section class="depot" id="work" aria-label="Three experiments">
+<section class="depot" id="work" aria-label="Experiments">
   <div class="wide">
-    <h2>Three experiments with sound and 3D</h2>
+    <h2>Three experiments</h2>
     <ul>{concepts.map((p) => (
       <li><a href={p.live} target="_blank" rel="noopener"><video class="clip" muted loop playsinline preload="none" poster={`/clips/${p.slug}.jpg`} data-src={`/clips/${p.slug}.mp4`} width="960" height="600" aria-label={`${p.title} running`}></video><b class="danfo">{p.title}</b></a><p>{p.summary}</p><p class="row"><a class="more" href={`/work/${p.slug}/`}>How I built it</a><a class="more" href={p.repo} target="_blank" rel="noopener">Code</a></p></li>
     ))}</ul>
