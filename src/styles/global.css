@@ -1,20 +1,19 @@
 @import "tailwindcss";
-@font-face { font-family: Danfo; src: url(/fonts/danfo.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Instrument; src: url(/fonts/instrument.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: Instrument; src: url(/fonts/instrument-ext.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0; }
 
-/* Light paper, black ink, danfo yellow. The names are older than the colours: "ink" is the page, "cream" is the text. */
+/* White page, near-black text, one blue. The names are older than the colours: "ink" is the page, "cream" is the text. */
 @theme {
   --color-ink: #ffffff;
   --color-panel: #ffffff;
   --color-slate: #e8ebee;
-  --color-accent: #15120c;
+  --color-accent: #17409a;
   --color-amber: #7a4b00;
   --color-teal: #006b45;
-  --color-cream: #15120c;
-  --color-white: #0b0906;
+  --color-cream: #1b2430;
+  --color-white: #0f1720;
   --color-black: #000000;
-  --color-danfo: #f7b500;
+  --color-danfo: #dfe8f8;
   --font-sans: Instrument, ui-sans-serif, system-ui, sans-serif;
   --font-mono: Instrument, ui-sans-serif, system-ui, sans-serif;
 }
@@ -23,21 +22,21 @@
   html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 6rem; }
   html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; -webkit-text-size-adjust: 100%; }
   body { @apply bg-ink text-cream font-sans font-normal antialiased; line-height: 1.55; }
-  ::selection { background: var(--color-danfo); color: #15120c; }
+  ::selection { background: var(--color-danfo); color: #0f1720; }
   :focus-visible { outline: 3px solid #1f49d6; outline-offset: 3px; }
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
   .eyebrow { @apply text-base font-semibold; }
   h1, h2, h3 { @apply text-white; }
-  h1, h2 { font-stretch: 75%; letter-spacing: -0.025em; }
-  .h2 { @apply text-4xl font-bold leading-none sm:text-5xl lg:text-6xl; }
+  h1, h2 { letter-spacing: -0.02em; }
+  .h2 { @apply text-3xl font-semibold leading-tight sm:text-4xl; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-base font-semibold transition-colors duration-200; }
   .btn-primary { @apply bg-accent text-ink; }
-  .btn-primary:hover { background: var(--color-danfo); color: #15120c; }
-  .btn-ghost { @apply border-2 border-white text-cream hover:bg-accent hover:text-ink; }
-  .card { @apply rounded-xl border-2 border-white bg-panel; }
+  .btn-primary:hover { background: #0f2f75; }
+  .btn-ghost { @apply border border-[#b9c3d0] text-cream hover:border-accent hover:text-accent; }
+  .card { @apply rounded-xl border border-[#d5dce5] bg-panel; }
 }
 dd a.text-accent, p a.text-accent, figure a.text-accent { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 code, pre, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }

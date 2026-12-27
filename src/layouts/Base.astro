@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 interface Props { title?: string; description?: string; home?: boolean; image?: string }
 const {
   title = 'Afolabi Peter, full-stack developer',
-  description = 'Afolabi Peter is a full-stack developer in Nigeria. A study app 438 students signed up for, a shop where you bargain with the seller, a delivery map that reroutes around floods and a ledger where a changed naira shows. Open to remote roles and internships.',
+  description = 'Afolabi Peter is a full-stack developer in Nigeria who builds and tests web applications with React, Next.js, Django and PostgreSQL. Open to remote roles and internships.',
   home = false,
   image,
 } = Astro.props;
@@ -25,9 +25,9 @@ import AskPeter from '../components/AskPeter';
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
-<meta property="og:image" content={ogImage} />{!image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /><meta name="theme-color" content="#f7b500" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F7B500'/%3E%3Cpath d='M9 24 16 8l7 16' stroke='%2315120c' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
-<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin /><link rel="preload" href="/fonts/danfo.woff2" as="font" type="font/woff2" crossorigin />
+<meta property="og:image" content={ogImage} />{!image && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage} /><meta name="theme-color" content="#ffffff" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317409a'/%3E%3Cpath d='M9 24 16 8l7 16' stroke='%23ffffff' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+<link rel="preload" href="/fonts/instrument.woff2" as="font" type="font/woff2" crossorigin />
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </head>
 <body>

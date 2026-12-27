@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/projects';
 import { cases } from '../../data/cases';
 import Snippet from '../../components/Snippet.astro';
+import TamperDemo from '../../components/TamperDemo';
 import snippets from '../../data/snippets.json';
 export function getStaticPaths() {
   return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
@@ -16,7 +17,7 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
 <article class="wrap pb-16 pt-32 sm:pt-40">
   <a href="/work/" class="font-mono text-xs text-cream/90 hover:text-accent">All projects</a>
   
-  <h1 class="mt-5 text-[clamp(2.7rem,10vw,8.5rem)] leading-[.92]" style="font-family:Danfo,serif;font-weight:400;letter-spacing:0">{p.title}</h1>
+  <h1 class="mt-5 text-4xl font-semibold sm:text-6xl">{p.title}</h1>
   <p class="mt-4 text-xl">{p.kind.replaceAll(" · ", ", ")}</p>
 
   <div class="card mt-10 max-w-5xl overflow-hidden p-2.5 sm:p-3">
@@ -36,6 +37,8 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
       {p.note && <p class="rounded-full border border-amber/40 bg-amber/10 px-3.5 py-1.5 text-amber">{p.note}</p>}
     </div>
   )}
+
+  {p.slug === 'oja-ledger' && <div class="mt-10 max-w-4xl"><TamperDemo client:visible /></div>}
 
   {c ? (
     <div class="mt-14 space-y-16">
@@ -80,7 +83,7 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
       </section>
 
       <section>
-        <h2 class="h2 mb-4 !text-4xl">What I got wrong</h2>
+        <h2 class="h2 mb-4 !text-4xl">Lessons learned</h2>
         <p class="mb-6 max-w-2xl text-cream/90">The gaps and mistakes, stated plainly, with what I did about them.</p>
         <ul class="grid gap-4 md:grid-cols-2">{c.wrong.map((w) => <li class="card p-5 text-cream/92 sm:p-6">{w}</li>)}</ul>
       </section>

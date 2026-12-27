@@ -140,7 +140,7 @@ export const projects: Project[] = [
       "JavaScript",
       "WebAuthn passkeys"
     ],
-    "summary": "When will sapa catch you? SpendWise reads your records and names the exact day your money runs out. Type \"2k shawarma, 500 okada yesterday\" and it becomes two records. Type a price and it shows how many days closer broke comes. No sign-up needed: press Try the demo.",
+    "summary": "SpendWise reads your records and names the exact day your money runs out. Type \"2k shawarma, 500 okada yesterday\" and it becomes two records. Type a price and it shows how many days closer broke comes. No sign-up needed: press Try the demo.",
     "hard": "The forecast walks forward one day at a time through your usual spending and every scheduled bill, without counting any bill twice, even when a month is short. The sentence reader and the pattern finder are plain rules, not AI, so every number can be explained. 83 automated tests cover the forecast, the reader, record ownership and passkeys.",
     "liveLabel": "Live site",
     "case": ""
