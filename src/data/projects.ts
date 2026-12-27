@@ -146,6 +146,43 @@ export const projects: Project[] = [
     "case": ""
   },
   {
+    "slug": "weathernow",
+    "title": "WeatherNow",
+    "kind": "Weather dashboard · SkillMe internship",
+    "year": "Dec 2026 – now",
+    "img": "/img/weathernow.jpg",
+    "real": true,
+    "live": "https://weather-row.vercel.app",
+    "liveLabel": "Live site",
+    "repo": "https://github.com/peterafolabi-dev/Weather-row",
+    "note": "In progress: built week by week during the SkillMe internship.",
+    "stack": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Open-Meteo API"
+    ],
+    "summary": "A weather dashboard with live city search, the next 24 hours and a 7-day forecast. It scores each hour and suggests the best time to walk, run, dry laundry or have a picnic.",
+    "hard": "The weather service does not always answer. The app shows a loading state, explains the problem in plain words when a request fails, and never leaves the user with a blank page."
+  },
+  {
+    "slug": "groundtruth",
+    "title": "GroundTruth",
+    "kind": "Civic data · Prototype",
+    "year": "2026",
+    "img": "/img/groundtruth.jpg",
+    "real": true,
+    "live": "https://groundtruth-demo-three.vercel.app",
+    "liveLabel": "Interactive demo",
+    "note": "Prototype. The map uses fictional places and projects.",
+    "stack": [
+      "JavaScript",
+      "3D map"
+    ],
+    "summary": "A prototype that checks whether a public project in a budget is described clearly enough to be verified, with an interactive map that ranks which projects to visit first.",
+    "hard": "Budget lines are often vague. The first rules agreed with manual review on 46 of 58 real lines, and two fixes raised that to 56 of 58. That second score is on the same lines, so it still needs a fresh test."
+  },
+  {
     "slug": "halo",
     "title": "HALO",
     "kind": "Headphone shop you can hear · Concept",
