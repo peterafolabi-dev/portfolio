@@ -8,12 +8,12 @@ export interface Project {
 // Real project data, taken from the live site afolabi-peter.vercel.app.
 export const projects: Project[] = [
   {
-    "slug": "kingimaster",
-    "note": "In development for an online event on 29 to 31 January 2027. The code is in a private repository.",
-    "title": "KingiMaster Live",
-    "kind": "Live events · Ticketing and voting",
+    "slug": "last-mic",
+    "note": "Concept event. The artists and tickets are made up. The code is in a private repository.",
+    "title": "Last Mic",
+    "kind": "Live events · Concept",
     "year": "Dec 2026 – now",
-    "img": "/img/kingimaster.jpg",
+    "img": "/img/last-mic.jpg",
     "real": true,
     "live": "https://kingimaster-live.vercel.app",
     "stack": [
