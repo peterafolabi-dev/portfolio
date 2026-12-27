@@ -23,7 +23,7 @@ function answer(raw: string): Msg {
   if (has(q, ['cv', 'resume', 'résumé']))
     return { from: 'bot', text: 'The CV is a one-page PDF, updated December 2026.', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['project', 'built', 'build', 'work', 'portfolio', 'made']))
-    return { from: 'bot', text: 'Seven apps and four interactive concepts: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
+    return { from: 'bot', text: 'Seven apps and three interactive concepts: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
   if (has(q, ['test', 'unittest', 'ci\\b', 'cicd', 'quality', 'property']))
     return { from: 'bot', text: 'Tests are a habit, not an afterthought. StudyFlow has 550+ Django tests in CI. Oja Ledger runs 4 ledger invariants against 200 generated ledgers on every push (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests that run on a real database in CI. RedCart has 114 Django tests including the payment-amount check.', links: [{ label: 'Oja Ledger case study', href: '/work/oja-ledger/' }] };
   if (has(q, ['paystack', 'payment', 'pay']))
@@ -97,30 +97,30 @@ export default function AskPeter() {
   return (
     <div className="fixed bottom-[5.25rem] right-3 z-50 md:bottom-6 md:right-6">
       {open && (
-        <div role="dialog" aria-label="Ask about Peter" className="mb-3 flex h-[min(32rem,70vh)] w-[min(22rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-white/20 bg-ink/95 shadow-[0_20px_60px_-10px_rgba(0,0,0,.9),0_0_30px_rgba(255,74,28,.12)] backdrop-blur-xl">
-          <div className="flex items-center justify-between border-b border-white/[.14] px-4 py-3">
-            <div><p className="text-sm font-semibold text-white">Ask about Peter</p><p className="font-mono text-[10px] uppercase tracking-widest text-cream/75">{ai ? 'AI (Groq) · may make mistakes' : 'Answers from this site'}</p></div>
+        <div role="dialog" aria-label="Ask about Peter" className="mb-3 flex h-[min(32rem,70vh)] w-[min(22rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-3xl border border-white/20 bg-ink/95 shadow-[0_20px_60px_-10px_rgba(0,0,0,.35)] backdrop-blur-xl">
+          <div className="flex items-center justify-between border-b border-white/25 px-4 py-3">
+            <div><p className="text-sm font-semibold text-white">Ask about Peter</p><p className="font-mono text-sm text-cream/80">{ai ? 'AI (Groq) · may make mistakes' : 'Answers from this site'}</p></div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Close chat" className="grid size-8 place-items-center rounded-full text-cream/90 hover:bg-white/10">✕</button>
           </div>
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
             {msgs.map((m, i) => (
               <div key={i} className={m.from === 'me' ? 'flex justify-end' : 'flex'}>
-                <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.from === 'me' ? 'bg-accent text-ink' : 'border border-white/[.14] bg-panel text-cream/95'}`}>
+                <div className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${m.from === 'me' ? 'bg-accent text-ink' : 'border border-white/25 bg-panel text-cream/95'}`}>
                   <p>{m.text}</p>
-                  {m.links && <div className="mt-2 flex flex-wrap gap-1.5">{m.links.map((l) => <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener" className="rounded-full border border-white/25 px-2.5 py-1 font-mono text-[11px] text-teal hover:bg-white/10">{l.label} →</a>)}</div>}
+                  {m.links && <div className="mt-2 flex flex-wrap gap-1.5">{m.links.map((l) => <a key={l.href} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener" className="rounded-full border border-white/25 px-2.5 py-1 font-mono text-sm text-teal hover:bg-white/10">{l.label}</a>)}</div>}
                 </div>
               </div>
             ))}
             {msgs.length < 3 && <div className="flex flex-wrap gap-1.5 pt-1">{SUGGEST.map((s) => <button key={s} type="button" onClick={() => ask(s)} className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-cream/95 hover:border-accent hover:text-white">{s}</button>)}</div>}
             <div ref={end} />
           </div>
-          <form onSubmit={(e) => { e.preventDefault(); ask(val); }} className="flex gap-2 border-t border-white/[.14] p-3">
+          <form onSubmit={(e) => { e.preventDefault(); ask(val); }} className="flex gap-2 border-t border-white/25 p-3">
             <input ref={input} value={val} onChange={(e) => setVal(e.target.value)} placeholder="Ask about projects, tests, hiring…" aria-label="Your question" className="min-w-0 flex-1 rounded-full border border-white/20 bg-transparent px-4 py-2.5 text-sm text-white placeholder:text-cream/60 focus:border-accent focus:outline-none" />
             <button type="submit" disabled={busy} className="rounded-full bg-accent px-4 text-sm font-medium text-ink active:scale-95 disabled:opacity-60">{busy ? '…' : 'Send'}</button>
           </form>
         </div>
       )}
-      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close chat' : 'Ask about Peter'} className="ml-auto hidden h-12 place-items-center rounded-full bg-accent px-5 text-sm font-medium md:grid text-ink shadow-[inset_0_1px_0_rgba(255,255,255,.28),0_0_0_1px_rgba(255,74,28,.55),0_8px_28px_-6px_rgba(255,74,28,.6)] transition active:scale-95">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close chat' : 'Ask about Peter'} className="ml-auto hidden h-12 place-items-center rounded-full bg-accent px-5 text-sm font-medium md:grid text-ink  transition active:scale-95">
         {open ? 'Close' : 'Ask about Peter'}
       </button>
     </div>

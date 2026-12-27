@@ -87,7 +87,7 @@ export const cases: Record<string, Case> = {
       { t: 'Fake reviews without punishing real customers', d: 'Each review gets a fraud score from signals like near-duplicate text, a burst on one product, brand-new accounts and generic text with an extreme rating. Only high-confidence fraud is hidden; borderline reviews stay public and are flagged for staff.' },
     ],
     results: [
-      '114 Django tests pass in CI, including new tests for payment verification (wrong amount, replayed reference, failed payment)',
+      '135 Django tests pass in CI, including new tests for payment verification (wrong amount, replayed reference, failed payment)',
       'Moved from Render to Vercel with a Neon Postgres database',
       'Payments run in Paystack test mode only; no real money moves',
     ],

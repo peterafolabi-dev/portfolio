@@ -1,254 +1,97 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCarousel from '../components/ProjectCarousel';
-import Dots from '../components/Dots';
 import TamperDemo from '../components/TamperDemo';
-import { peeks } from '../data/peeks';
+import Bus from '../components/Bus.astro';
 import { projects } from '../data/projects';
+import { stops } from '../data/stops';
+import '../styles/home.css';
 
-const items = projects.filter((p) => !['oja-ledger', 'studyflow'].includes(p.slug)).map((p) => ({ slug: p.slug, title: p.title, kind: p.kind, year: p.year, img: p.img, stack: p.stack, peek: peeks[p.slug] }));
-const caps = [
-  ['Full-stack web apps', 'React, Next.js and Django front to back, deployed on real infrastructure.'],
-  ['Payments & money logic', 'Server-verified Paystack payments, whole-kobo maths, ledgers that can’t be quietly edited.'],
-  ['Data & constraints', 'PostgreSQL and Supabase with row-level security and rules the database enforces.'],
-  ['Offline-first & PWA', 'Apps that open, save and report with no network, and keep each save atomic.'],
-  ['Testing & CI', 'Unit and property-based tests that run on every push.'],
-  ['Clean, fast UI', 'Responsive, accessible interfaces in Tailwind that load quickly on mobile data.'],
-];
+const by = Object.fromEntries(projects.map((p) => [p.slug, p]));
+const concepts = ['orbis', 'halo', 'sonara'].map((s) => by[s]);
+const phrases = ['the network drops.', 'the road floods.', 'the first price is a joke.', 'sapa comes early.'];
 const jobs = [
-  { role: 'Full-Stack Developer', org: 'Freelance', where: 'Remote', when: 'Dec 2025 – now', pts: [
-    'Design, build, test and deploy full-stack web apps, from database schema to live release, across edtech, finance, e-commerce and logistics.',
-    'Built and launched StudyFlow alone in three weeks; 438 students had signed up by 17 December 2026.',
-  ] },
-  { role: 'Software Engineering Intern', org: 'MALhub', where: 'Ilorin · On-site · Industrial training', when: 'Aug – Oct 2026', pts: [
-    'Co-built Travel & Stays, a booking marketplace for stays and tours, with a partner. I owned the React front end and the Supabase back end.',
-    'Made double bookings impossible with a PostgreSQL exclusion constraint on booking dates instead of checks in application code.',
-    'Integrated Paystack with server-side verification of the exact amount and currency before a booking is marked paid, covered by 11 unit tests in CI.',
-  ] },
-  { role: 'Customer Support & Sales Assistant', org: 'Tools by FK', where: 'Remote · Part-time', when: 'Jul 2026 – now', pts: [
-    'Advise students and professionals on AI and digital tools, and manage orders, subscription activations and account access end to end.',
-  ] },
+  { role: 'Full-stack developer', org: 'Freelance, remote', when: 'December 2025 to now', pts: ['I design, build, test and ship web apps from the database to the live site: edtech, finance, shopping and logistics.', 'I launched StudyFlow alone in three weeks. 438 students had signed up by 17 December 2026.'] },
+  { role: 'Software engineering intern', org: 'MALhub, Ilorin, on site', when: 'August to October 2026', pts: ['I co-built Travel & Stays with a partner and owned the React front end and the Supabase back end.', 'I moved the double-booking rule into PostgreSQL itself, so no bug in the app can break it.', 'Paystack payments are checked on the server, down to the amount and currency.'] },
+  { role: 'Customer support and sales assistant', org: 'Tools by FK, remote, part-time', when: 'July 2026 to now', pts: ['I help students and professionals choose AI and digital tools, and I look after their orders, activations and access.'] },
 ];
-const stats = [
-  ['438', 'students signed up to StudyFlow, 376 of them active in 30 days (18 Nov to 17 Dec 2026).', '/work/studyflow/', 'StudyFlow'],
-  ['8 → 1', 'Eight sessions race for the same dates on every push. The database lets exactly one book.', '/work/travel-stays/', 'Travel & Stays'],
-  ['4 × 200', 'Four ledger rules, each checked on 200 generated trading histories on every push.', '/work/oja-ledger/', 'Oja Ledger'],
-];
-const tools = [
-  ['Languages', ['TypeScript', 'JavaScript', 'Python']],
-  ['Frontend', ['React', 'Next.js', 'Tailwind CSS']],
-  ['Backend & data', ['Django', 'Supabase', 'PostgreSQL']],
-  ['Testing & delivery', ['Property-based tests', 'GitHub Actions', 'Vercel', 'Render']],
-] as const;
 ---
 <Base home>
-<div id="top"></div>
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="hero-text">
+    <h1>
+      <span class="sr-only">I build software for places where the network drops, the road floods, the first price is a joke and sapa comes early.</span>
+      <span aria-hidden="true">I build software for places where <span class="typed" data-phrases={JSON.stringify(phrases)}>{phrases[0]}</span></span>
+    </h1>
+    <div class="hero-side">
+      <p>I’m Afolabi Peter, a full-stack developer in Nigeria. I work in Django, React and PostgreSQL, and I’m open to remote roles and internships.</p>
+      <p class="row"><a class="btn btn-primary" href="#studyflow">See the work</a><a class="btn btn-ghost" href="/Afolabi-Peter-CV.pdf" download>Download my CV</a></p>
+    </div>
+  </div>
+  <Bus />
+</section>
 
-<section class="relative flex min-h-svh items-end pb-28 pt-32 sm:pb-24" aria-label="Introduction">
-  <Dots client:idle />
-  <div class="wrap relative">
-    <p class="mb-6 inline-flex items-center gap-2 rounded-full border border-white/[.22] bg-ink/50 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[.16em] text-cream/90 backdrop-blur"><span class="size-2 rounded-full bg-teal shadow-[0_0_10px_var(--color-teal)]"></span>Open to remote roles &amp; internships</p>
-    <p class="eyebrow mb-5">Full-Stack Developer · Nigeria</p>
-    <h1 class="text-[clamp(3rem,9vw,7.5rem)] font-semibold leading-[.92] tracking-[-0.055em]">Afolabi<br /><span class="bg-gradient-to-r from-cream via-cream to-teal bg-clip-text text-transparent">Peter</span></h1>
-    <div class="mt-8 grid gap-8 sm:mt-10 md:grid-cols-[1fr_auto] md:items-end">
-      <div>
-        <p class="max-w-md text-base text-cream/90 sm:text-lg">I build money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, payments the server confirms. Based in Nigeria, open to remote roles and internships.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#work" class="btn btn-primary">View my work ↓</a>
-          <a href="/Afolabi-Peter-CV.pdf" download class="btn btn-ghost">Download CV</a>
-        </div>
+{stops.map((s, i) => { const p = by[s.slug]; return (
+  <section id={s.slug} class:list={['stop', i % 2 && 'flip']} style={`--bg:${s.bg};--fg:${s.fg};--pop:${s.pop};--popfg:${s.popFg}`} aria-label={p.title}>
+    <div class="stop-in">
+      <p class="name danfo">{p.title}</p>
+      <div class="show">
+        <a href={p.live} target="_blank" rel="noopener" aria-label={`Open ${p.title}`}>
+          {s.clip
+            ? <video class="clip" muted loop playsinline preload="none" poster={`/clips/${s.slug}.jpg`} data-src={`/clips/${s.slug}.mp4`} width="960" height="600" aria-label={s.alt}></video>
+            : <img src={`/clips/${s.slug}.jpg`} alt={s.alt} width="1200" height="750" loading="lazy" decoding="async" />}
+        </a>
       </div>
-      <aside aria-label="Builder profile" class="hidden w-full max-w-xs rounded-2xl md:block border border-white/[.14] bg-ink/65 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,.08),0_18px_40px_-18px_rgba(0,0,0,.9)] backdrop-blur-xl md:w-72">
-        <div class="mb-3 flex items-center justify-between">
-          <p class="text-sm font-semibold text-white">Builder profile</p>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-teal/40 bg-teal/10 px-2.5 py-1 text-[11px] font-medium text-teal"><span class="relative flex size-1.5"><span class="absolute inline-flex size-full animate-ping rounded-full bg-teal opacity-70"></span><span class="relative inline-flex size-1.5 rounded-full bg-teal"></span></span>Open to work</span>
-        </div>
-        <dl class="divide-y divide-white/10 text-[13px]">
-          {[['Role', 'Full-Stack Developer'], ['Focus', 'Fintech · Marketplaces'], ['Base', 'Nigeria · Remote'], ['Looking for', 'Remote roles']].map(([k, v]) => (
-            <div class="flex items-baseline justify-between gap-4 py-2"><dt class="text-cream/75">{k}</dt><dd class="text-right font-medium text-white">{v}</dd></div>
-          ))}
-        </dl>
-      </aside>
-    </div>
-  </div>
-</section>
-
-<section class="pb-10 sm:pb-14" aria-label="Proof">
-  <div class="wrap">
-    <ul data-r class="card grid grid-cols-1 divide-y divide-white/[.14] overflow-hidden md:grid-cols-3 md:divide-x md:divide-y-0">
-      {stats.map(([n, l, href, cta]) => (
-        <li class="flex flex-col p-6 sm:p-8">
-          <p class="bg-gradient-to-r from-accent via-amber to-teal bg-clip-text text-4xl font-semibold tracking-tighter text-transparent sm:text-5xl">{n}</p>
-          <p class="mb-4 mt-3 text-sm text-cream/90">{l}</p>
-          <a href={href} class="mt-auto text-sm font-medium text-teal underline-offset-4 hover:underline">{cta} →</a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<section class="py-12 sm:py-16" aria-label="Summary">
-  <div class="wrap">
-    <p data-r class="max-w-4xl text-2xl font-medium leading-[1.2] tracking-tight sm:text-3xl lg:text-4xl">My first property test caught a bug in <span class="text-accent">my own test</span>. That is why I keep writing them.</p>
-  </div>
-</section>
-
-<section id="flagship" class="py-12 sm:py-16" aria-label="Flagship project">
-  <div class="wrap">
-    <div data-r class="mb-10 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-end">
-      <div><p class="eyebrow mb-4"><span class="text-accent">01</span> — Flagship</p><h2 class="h2">Oja Ledger</h2></div>
-      <p class="text-lg text-cream/90">Offline bookkeeping for Nigerian traders, where changing a single naira in the past is detectable. Built alone: accounting engine, tests, UI and deployment.</p>
-    </div>
-    <div data-r class="mb-6 grid gap-4 sm:grid-cols-3">
-      {[['4 × 200', 'invariants × generated ledgers, per push'], ['0 floats', 'money is whole kobo behind a branded type'], ['Offline', 'works with no network; each save is one atomic transaction']].map(([n, l]) => (
-        <div class="card p-5"><p class="bg-gradient-to-r from-accent to-amber bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">{n}</p><p class="mt-2 text-xs text-cream/90">{l}</p></div>
-      ))}
-    </div>
-    <div data-r class="mb-6">
-      <p class="mx-auto mb-3 max-w-xl font-mono text-xs uppercase tracking-[.18em] text-teal">40-second tour, recorded from the app with the network switched off</p>
-      <video controls preload="none" playsinline poster="/img/oja-tour-poster.jpg" class="mx-auto aspect-video w-full max-w-xl rounded-3xl border border-white/[.14] bg-black shadow-[0_18px_48px_-18px_rgba(0,0,0,.9)]"><source src="/video/oja-ledger-tour.mp4" type="video/mp4" /></video>
-    </div>
-    <div data-r>
-      <p class="mb-3 font-mono text-xs uppercase tracking-[.18em] text-teal">Try to break it</p>
-      <TamperDemo client:visible />
-    </div>
-    <div data-r class="mt-8 flex flex-wrap items-center gap-3">
-      <a href="/work/oja-ledger/" class="btn btn-primary">Read the case study →</a>
-      <a href="https://oja-ledger.vercel.app" target="_blank" rel="noopener" class="btn btn-ghost">Live demo ↗</a>
-      <a href="https://github.com/peterafolabi-dev/oja-ledger" target="_blank" rel="noopener" class="btn btn-ghost">Code ↗</a>
-    </div>
-  </div>
-</section>
-
-<section id="studyflow" class="py-12 sm:py-16" aria-label="StudyFlow">
-  <div class="wrap">
-    <div data-r class="mb-10 grid gap-6 md:grid-cols-2 md:items-end">
-      <div><p class="eyebrow mb-4"><span class="text-accent">02</span> — In real use</p><h2 class="h2">StudyFlow</h2></div>
-      <p class="text-lg text-cream/90">A free study platform for FUT Minna students, with an AI coach that knows each student’s courses and deadlines. I built it alone in three weeks.</p>
-    </div>
-    <div data-r class="card grid overflow-hidden p-2.5 sm:p-3 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-      <a href="/work/studyflow/" class="block overflow-hidden rounded-2xl bg-slate"><img src="/img/studyflow.jpg" width="846" height="529" alt="StudyFlow dashboard with flashcards due, account setup and quick tools" loading="lazy" decoding="async" class="size-full object-cover object-top" /></a>
-      <div class="flex flex-col justify-center p-5 sm:p-8">
-        <dl class="grid grid-cols-3 gap-4 lg:grid-cols-1 lg:gap-0 lg:divide-y lg:divide-white/10">
-          {[['376', 'active in 30 days'], ['27%', 'came back in week one'], ['550+', 'tests on every push']].map(([n, l]) => (
-            <div class="flex flex-col-reverse justify-end gap-1 lg:flex-row-reverse lg:items-baseline lg:gap-4 lg:py-3.5"><dt class="flex-1 text-xs text-cream/90 sm:text-sm">{l}</dt><dd class="text-2xl font-semibold tracking-tight text-white sm:text-3xl lg:w-24">{n}</dd></div>
-          ))}
-        </dl>
-        <p class="mt-5 text-xs text-cream/75">Usage from the app’s own dashboard, 18 Nov – 17 Dec 2026.</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href="/work/studyflow/" class="btn btn-primary">Read the case study →</a>
-          <a href="https://studyflow-xt1x.onrender.com" target="_blank" rel="noopener" class="btn btn-ghost">Live site ↗</a>
-        </div>
+      <div class="tell">
+        <h2>{s.line}</h2>
+        <p>{s.body}</p>
+        <p class="row"><a class="go" href={p.live} target="_blank" rel="noopener">{s.slug === 'logitrack' ? 'Play the game' : s.slug === 'redcart' ? 'Go and bargain' : `Open ${p.title}`}</a><a class="more" href={`/work/${p.slug}/`}>How I built it</a>{p.repo && <a class="more" href={p.repo} target="_blank" rel="noopener">Code</a>}</p>
       </div>
+      <dl class="proof">{s.proof.map(([n, t]) => <div><dt>{n}</dt><dd>{t}</dd></div>)}</dl>
+      {s.slug === 'oja-ledger' && <div class="try"><TamperDemo client:visible /></div>}
+    </div>
+  </section>
+)})}
+
+<section class="depot" id="work" aria-label="Three experiments">
+  <div class="wide">
+    <h2>Three experiments with sound and 3D</h2>
+    <ul>{concepts.map((p) => (
+      <li><a href={p.live} target="_blank" rel="noopener"><video class="clip" muted loop playsinline preload="none" poster={`/clips/${p.slug}.jpg`} data-src={`/clips/${p.slug}.mp4`} width="960" height="600" aria-label={`${p.title} running`}></video><b class="danfo">{p.title}</b></a><p>{p.summary}</p><p class="row"><a class="more" href={`/work/${p.slug}/`}>How I built it</a><a class="more" href={p.repo} target="_blank" rel="noopener">Code</a></p></li>
+    ))}</ul>
+  </div>
+</section>
+
+<section class="jobs" id="experience" aria-label="Experience">
+  <div class="wide">
+    <h2>Where I’ve worked</h2>
+    <ol>{jobs.map((j) => (
+      <li><div><h3>{j.role}</h3><p>{j.org}</p><p>{j.when}</p></div><ul>{j.pts.map((t) => <li>{t}</li>)}</ul></li>
+    ))}</ol>
+    <p class="edu"><b>School.</b> B.Eng. at the Federal University of Technology, Minna, 2024 to 2028, CGPA 3.79 of 5.00. Frontend Development certificate from MALhub, October 2026.</p>
+    <p class="edu"><b>Open source.</b> <a href="https://github.com/peterafolabi-dev/sdk-typescript/tree/fix/wait-for-review-transient-errors" target="_blank" rel="noopener">A retry fix for the Proofline TypeScript SDK</a>, so one failed read no longer ends the wait for a review.</p>
+    <p class="edu"><b>Tools.</b> Python, TypeScript and JavaScript. Django, React, Next.js, Tailwind and three.js. PostgreSQL and Supabase. Property-based tests, GitHub Actions, Vercel and Render.</p>
+  </div>
+</section>
+
+<section class="me" id="about" aria-label="About">
+  <div class="me-in">
+    <canvas id="face" width="480" height="720" role="img" aria-label="Afolabi Peter turning as you scroll"></canvas>
+    <div>
+      <h2>I like the parts nobody claps for.</h2>
+      <p>The booking that can’t be doubled. The payment that arrives twice and only counts once. The record that works when the network doesn’t.</p>
+      <p>My first property test caught a bug, and the bug was in my own test. That’s why I keep writing them. I also write down what I got wrong in every case study, because you’d find it anyway.</p>
+      <p class="row"><a class="btn btn-primary" href="/work/oja-ledger/">Read a case study</a><a class="btn btn-ghost" href="/work/">All projects</a></p>
     </div>
   </div>
 </section>
 
-<section id="work" class="py-12 sm:py-16">
-  <div class="wrap">
-    <div data-r class="mb-10 flex items-end justify-between gap-6">
-      <div><p class="eyebrow mb-4"><span class="text-accent">03</span> — Also built</p><h2 class="h2">More projects</h2></div>
-      <a href="/work/" class="btn btn-ghost hidden sm:inline-flex">All {projects.length} projects →</a>
-    </div>
-  </div>
-  <ProjectCarousel client:visible items={items} />
-</section>
-
-<section id="capabilities" class="py-12 sm:py-16" aria-label="Capabilities">
-  <div class="wrap">
-    <div data-r class="mb-10 grid gap-4 md:grid-cols-2 md:items-end">
-      <div><p class="eyebrow mb-4"><span class="text-accent">04</span> — Capabilities</p><h2 class="h2">How I can help</h2></div>
-      <p class="text-cream/90">From first schema to deployed, tested product, these are the things I’ve actually shipped.</p>
-    </div>
-    <ul class="grid gap-px overflow-hidden rounded-3xl border border-white/[.14] bg-cream/10 sm:grid-cols-2 lg:grid-cols-3">
-      {caps.map(([t, d], i) => (
-        <li data-r class="bg-panel/90 p-6 backdrop-blur-md transition hover:bg-slate/70 sm:p-8">
-          <span class="font-mono text-xs text-accent">0{i + 1}</span>
-          <h3 class="mt-3 text-lg font-normal tracking-tight">{t}</h3>
-          <p class="mt-2 text-sm text-cream/90">{d}</p>
-        </li>
-      ))}
-    </ul>
+<section class="call" id="contact" aria-label="Contact">
+  <div class="wide">
+    <h2>There’s a seat for you.</h2>
+    <p>Hiring for a remote role or an internship? Tell me what you’re building. I’m on Lagos time, which overlaps with the UK and EU workday and with US mornings.</p>
+    <a class="mail" href="mailto:afolabiprosper329@gmail.com?subject=Role%20or%20interview%3A%20Afolabi%20Peter">afolabiprosper329@gmail.com</a>
+    <p class="row"><a class="btn btn-primary" href="/Afolabi-Peter-CV.pdf" download>Download my CV</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/afolabipeter-dev" target="_blank" rel="noopener">LinkedIn</a><a class="btn btn-ghost" href="https://github.com/peterafolabi-dev" target="_blank" rel="noopener">GitHub</a></p>
   </div>
 </section>
-
-<section id="experience" class="py-12 sm:py-16" aria-label="Experience">
-  <div class="wrap">
-    <div data-r class="mb-10"><p class="eyebrow mb-4"><span class="text-accent">05</span> — Experience</p><h2 class="h2">Where I’ve worked</h2></div>
-    <ol class="space-y-5">
-      {jobs.map((j, i) => (
-        <li data-r style={`--st:${6 + i * 1.25}rem`} class="card grid gap-5 p-6 sm:p-8 md:sticky md:top-(--st) md:bg-panel md:grid-cols-[minmax(0,.8fr)_minmax(0,1.6fr)] md:gap-12">
-          <div>
-            <p class="font-mono text-xs uppercase tracking-widest text-accent">{j.when}</p>
-            <h3 class="mt-3 text-2xl font-medium tracking-tight">{j.role}</h3>
-            <p class="mt-1 text-cream/90">{j.org}</p>
-            <p class="mt-1 text-sm text-cream/75">{j.where}</p>
-          </div>
-          <ul class="space-y-3 text-cream/90">{j.pts.map((t) => <li class="flex gap-3"><span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-teal"></span>{t}</li>)}</ul>
-        </li>
-      ))}
-      <li data-r style="--st:9.75rem" class="card flex flex-col gap-2 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8 md:sticky md:top-(--st) md:bg-panel">
-        <div><p class="font-mono text-xs uppercase tracking-widest text-accent">2024 – 2028</p><h3 class="mt-2 text-xl font-medium tracking-tight">B.Eng., FUT Minna</h3></div>
-        <p class="text-sm text-cream/90">CGPA 3.79/5.00 · Frontend Development certificate, MALhub (Oct 2026)</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section id="about" class="py-12 sm:py-16">
-  <div class="wrap grid items-center gap-10 md:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] md:gap-16">
-    <div data-r class="relative z-10 mx-auto w-full max-w-[20rem] sm:max-w-sm md:mx-0">
-      <div class="aspect-[3/4] w-full overflow-hidden rounded-3xl border border-white/[.14] bg-slate shadow-[10px_10px_0_var(--color-accent)]">
-        <img src="/img/portrait.jpg" alt="Portrait of Afolabi Peter" loading="lazy" class="size-full object-cover contrast-[1.08] saturate-[1.12] brightness-[1.04]" />
-      </div>
-    </div>
-    <div data-r>
-      <p class="eyebrow mb-4"><span class="text-accent">06</span> — About</p>
-      <h2 class="h2 mb-8">About me</h2>
-      <p class="text-base text-cream/92 sm:text-lg">I’m a Full-Stack Developer who learns by shipping. I like the unglamorous layer: database constraints, payment verification, offline behaviour and tests that fail loudly.</p>
-      <p class="mt-6 text-xl font-semibold leading-tight tracking-tight sm:text-3xl">Correctness is a feature you <span class="text-accent">can’t bolt on later.</span></p>
-      <ul class="mt-8 flex flex-wrap gap-2.5 text-sm">
-        <li class="rounded-full border border-teal/60 px-4 py-2 text-teal">Open to remote roles</li>
-        <li class="rounded-full border border-white/[.22] px-4 py-2">Internships</li>
-        <li class="rounded-full border border-white/[.22] px-4 py-2">Based in Nigeria</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="toolkit" class="py-12 sm:py-16" aria-label="Toolkit">
-  <div class="wrap">
-    <div data-r>
-      <p class="eyebrow mb-5"><span class="text-accent">07</span> — Toolkit</p>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {tools.map(([name, list]) => (
-          <div class="card p-6">
-            <h3 class="mb-4 font-mono text-xs uppercase tracking-widest text-teal">{name}</h3>
-            <ul class="flex flex-wrap gap-2">{list.map((t) => <li class="rounded-full border border-white/[.22] px-3.5 py-1.5 text-sm">{t}</li>)}</ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="py-12 sm:py-16">
-  <div class="wrap">
-    <div data-r class="rounded-[2rem] bg-accent p-8 text-ink sm:p-14">
-      <p class="font-mono text-xs uppercase tracking-[0.18em] text-ink/85">Contact</p>
-      <h2 class="mt-4 text-[clamp(2.5rem,7vw,5rem)] font-semibold leading-[.9] tracking-tighter">Let’s talk!</h2>
-      <a href="mailto:afolabiprosper329@gmail.com?subject=Role%20or%20interview%3A%20Afolabi%20Peter" class="mt-8 block break-all text-xl font-medium tracking-tight underline-offset-8 hover:underline sm:text-4xl">afolabiprosper329@gmail.com</a>
-      <dl class="mt-10 grid gap-x-8 gap-y-4 border-t border-ink/25 pt-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
-        {[['Looking for', 'Remote roles and internships'], ['Timezone', 'WAT (UTC+1): overlaps the UK and EU workday and US mornings'], ['Stack', 'TypeScript, React, Django, PostgreSQL'], ['Best way to reach me', 'Email, or LinkedIn']].map(([k, v]) => (
-          <div><dt class="font-mono text-[11px] uppercase tracking-widest text-ink/80">{k}</dt><dd class="mt-1.5 text-ink">{v}</dd></div>
-        ))}
-      </dl>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a href="/Afolabi-Peter-CV.pdf" download class="btn border border-ink hover:bg-ink hover:text-cream">Download CV ↓</a>
-        <a href="https://www.linkedin.com/in/afolabipeter-dev" target="_blank" rel="noopener" class="btn border border-ink hover:bg-ink hover:text-cream">LinkedIn ↗</a>
-        <a href="https://github.com/peterafolabi-dev" target="_blank" rel="noopener" class="btn border border-ink hover:bg-ink hover:text-cream">GitHub ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
+<script src="../lib/home.ts"></script>
 </Base>

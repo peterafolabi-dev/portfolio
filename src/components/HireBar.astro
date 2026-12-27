@@ -1,8 +1,8 @@
 ---
 const mail = 'mailto:afolabiprosper329@gmail.com?subject=' + encodeURIComponent('Role or interview: Afolabi Peter');
 ---
-<nav aria-label="Quick actions" class="fixed inset-x-3 bottom-3 z-40 flex items-center gap-2 rounded-full border border-white/[.22] bg-ink/90 p-1.5 shadow-[0_10px_40px_rgba(0,0,0,.5)] backdrop-blur-xl md:hidden">
-  <a href={mail} class="flex-1 rounded-full bg-accent py-3 text-center text-sm font-medium text-ink active:scale-95">Email me</a>
-  <a href="/Afolabi-Peter-CV.pdf" download class="flex-1 rounded-full py-3 text-center text-sm text-cream active:scale-95">CV ↓</a>
-  <button id="ask-toggle" type="button" aria-expanded="false" onclick="window.dispatchEvent(new Event('ask-peter'))" class="flex-1 rounded-full py-3 text-center text-sm text-cream active:scale-95">Ask AI</button>
+<nav aria-label="Quick actions" class="fixed inset-x-0 bottom-0 z-40 flex border-t-4 border-[#15120c] bg-danfo pb-[env(safe-area-inset-bottom)] text-base font-semibold text-[#15120c] md:hidden">
+  <a href={mail} class="flex-1 py-3.5 text-center">Email me</a>
+  <a href="/Afolabi-Peter-CV.pdf" download class="flex-1 border-x-4 border-[#15120c] py-3.5 text-center">CV</a>
+  <button id="ask-toggle" type="button" aria-expanded="false" onclick="window.dispatchEvent(new Event('ask-peter'))" class="flex-1 py-3.5 text-center">Ask AI</button>
 </nav>

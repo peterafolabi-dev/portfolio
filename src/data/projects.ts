@@ -95,25 +95,6 @@ export const projects: Project[] = [
     "case": "https://github.com/peterafolabi-dev/travel-stays/blob/master/docs/CASE_STUDY.md"
   },
   {
-    "slug": "up-nepa",
-    "title": "UP NEPA",
-    "kind": "3D game · One night in Lagos",
-    "year": "2026",
-    "img": "/img/up-nepa.jpg",
-    "real": true,
-    "live": "https://up-nepa-ebon.vercel.app",
-    "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/up-nepa",
-    "stack": [
-      "three.js",
-      "JavaScript",
-      "Web Audio"
-    ],
-    "summary": "NEPA has taken the light and you own the only generator on the street. Pull the rope to start it, wire the clinic, the barber and the viewing centre, watch the load, and survive till morning. When NEPA returns, the whole street jumps and shouts.",
-    "hard": "The night is a small simulation of watts, litres, money and patience, tested on 60 full nights so that a careful player always survives and a lazy one is chased out. Every house, person and sound is made in code, with no model or audio files.",
-    "liveLabel": "Play it",
-    "case": ""
-  },
-  {
     "slug": "redcart",
     "title": "RedCart",
     "kind": "Online shop where you bargain",
@@ -124,7 +105,7 @@ export const projects: Project[] = [
     "repo": "https://github.com/peterafolabi-dev/Retail-Logistics-Core",
     "stack": ["Django", "PostgreSQL", "three.js", "Next.js", "TypeScript", "Groq LLM"],
     "summary": "Do not pay that price. RedCart is a Nigerian online shop where a 3D market seller, Madam Risi, has a secret lowest price and you talk her down. Say “How much last?”, sweet-talk her, or walk away and see if she calls you back. The price you agree is the price at checkout.",
-    "hard": "Her lowest price never reaches the browser until the deal is done, and 1,500 random buyers in the tests could not get below it. The agreed price lives on the server, lasts 24 hours and is checked again before Paystack (test mode) can complete an order. There is also an AI shop assistant that may only answer from the database and real policy documents. 128 tests run in CI.",
+    "hard": "Her lowest price never reaches the browser until the deal is done, and 1,500 random buyers in the tests could not get below it. The agreed price lives on the server, lasts 24 hours and is checked again before Paystack (test mode) can complete an order. There is also an AI shop assistant that may only answer from the database and real policy documents. 135 tests run in CI.",
     "liveLabel": "Live site",
     "case": "https://github.com/peterafolabi-dev/Retail-Logistics-Core/blob/main/docs/CASE_STUDY.md"
   },

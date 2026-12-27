@@ -4,12 +4,17 @@ Live: **https://afolabipeter-dev.vercel.app**
 
 My portfolio as a Full-Stack Developer: seven full-stack apps, most with a case study covering the problem, my decisions and what I got wrong, plus three interactive concepts. No invented clients or metrics.
 
+![The front page: a yellow danfo with my projects in the windows](public/og.png)
+
 ## What's on it
 
-- A scroll-scrubbed hero: video frames drawn to a canvas as you scroll. Only the first frame loads up front; 23 more load on the first scroll, and slow connections or reduced motion keep the still.
-- Case studies for Oja Ledger, Travel & Stays, RedCart, StudyFlow, LogiTrack and SpendWise.
-- "Ask about Peter", a chat that answers only questions about me, backed by a Vercel serverless function calling Groq (`api/chat.js`). Without a key it falls back to scripted answers.
-- A tamper demo on the home page: edit a past sale and watch the hash chain break.
+- **A danfo with my projects in its windows.** It drives in, and leaves as you scroll. The wheels turn by the distance covered. It is HTML and CSS, no 3D and no image.
+- **Every project in its own colours**, with a real recording of the app running. Clips load only when they are close and stop when you scroll past. Data Saver and reduced motion get stills.
+- **A ledger you can try to cheat.** Edit a past sale and watch the hash chain break.
+- **Case studies** with the problem, my decisions and what I got wrong.
+- **"Ask about Peter"**, a chat that answers only questions about me, through a serverless function calling Groq (`api/chat.js`). Without a key it falls back to scripted answers.
+
+Set in [Danfo](https://fonts.google.com/specimen/Danfo), a typeface made from Lagos bus lettering, and Instrument Sans.
 
 ## Stack
 
