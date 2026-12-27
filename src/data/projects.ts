@@ -8,28 +8,12 @@ export interface Project {
 // Real project data, taken from the live site afolabi-peter.vercel.app.
 export const projects: Project[] = [
   {
-    "slug": "wahala",
-    "title": "WAHALA",
-    "note": "Concept drink. It is not on sale, and orders on the site are tests.",
-    "kind": "Drink brand · Concept",
-    "year": "2026",
-    "img": "/img/wahala.jpg",
-    "real": true,
-    "live": "https://drink-wahala.vercel.app",
-    "repo": "https://github.com/peterafolabi-dev/wahala",
-    "stack": ["JavaScript", "Three.js", "Web Audio API", "Vercel Functions", "Vercel Blob"],
-    "summary": "A Nigerian drink brand built from nothing: a 3D can you shake until it bursts, a Lagos street you can drive, a studio for designing your own can, an advert, posters with working QR codes, and ordering with tracking.",
-    "hard": "On a real phone, three 3D scenes filled the graphics memory and Android shut them down. I rebuilt them to share one engine, lower their own quality on slow phones, and keep the last picture on screen if the engine is lost. Order totals are worked out on the server, so a changed page cannot change a price.",
-    "liveLabel": "Live site",
-    "case": ""
-  },
-  {
-    "slug": "last-mic",
-    "note": "Concept event. The artists and tickets are made up. The code is in a private repository.",
-    "title": "Last Mic",
-    "kind": "Live events · Concept",
+    "slug": "kingimaster",
+    "note": "In development for an online event on 29 to 31 January 2027. The code is in a private repository.",
+    "title": "KingiMaster Live",
+    "kind": "Live events · Ticketing and voting",
     "year": "Dec 2026 – now",
-    "img": "/img/last-mic.jpg",
+    "img": "/img/kingimaster.jpg",
     "real": true,
     "live": "https://kingimaster-live.vercel.app",
     "stack": [

@@ -39,7 +39,7 @@ function answer(raw: string): Msg {
   if (has(q, ['wrong', 'mistake', 'weak', 'limit', 'honest', 'gap', 'improve']))
     return { from: 'bot', text: 'Honest gaps, all listed in the case studies: RedCart keeps money as float naira (Oja Ledger uses whole kobo); Travel & Stays has hold-expiry and a payment webhook written and tested but not switched on yet; payments are test mode; LogiTrack carrier sync is simulated without API keys.', links: [{ label: 'Travel & Stays case study', href: '/work/travel-stays/' }] };
   if (has(q, ['github', 'code', 'repo', 'source']))
-    return { from: 'bot', text: 'The code is public on GitHub, except Last Mic, which is in a private repository.', links: [{ label: 'github.com/peterafolabi-dev', href: GITHUB }] };
+    return { from: 'bot', text: 'The code is public on GitHub, except KingiMaster Live, which is in a private repository.', links: [{ label: 'github.com/peterafolabi-dev', href: GITHUB }] };
   if (has(q, ['who', 'about', 'peter', 'yourself', 'introduce']))
     return { from: 'bot', text: 'Afolabi Peter is a Full-Stack Developer based in Nigeria. He builds money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, and payments the server confirms.', links: [{ label: 'About', href: '/#about' }] };
   if (has(q, ['hi\\b', 'hello', 'hey', 'help', 'what can']))

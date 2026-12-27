@@ -6,7 +6,7 @@ import TamperDemo from '../components/TamperDemo';
 import { peeks } from '../data/peeks';
 import { projects } from '../data/projects';
 
-const clips = ['wahala', 'redcart', 'logitrack', 'spendwise', 'travel-stays', 'halo', 'orbis', 'sonara'];
+const clips = ['redcart', 'logitrack', 'spendwise', 'travel-stays', 'halo', 'orbis', 'sonara'];
 const items = projects.filter((p) => !['oja-ledger', 'studyflow'].includes(p.slug)).map((p) => ({ slug: p.slug, title: p.title, kind: p.kind, year: p.year, img: p.img, clip: clips.includes(p.slug), stack: p.stack, peek: peeks[p.slug] }));
 const caps = [
   ['Full-stack web apps', 'React, Next.js and Django front to back, deployed on real infrastructure.'],
@@ -38,7 +38,7 @@ const stats = [
 const tests = [
   ['StudyFlow', '550+', 72, 'Private data stays private, uploads are what they claim to be, and staff pages stay closed to students.', '/work/studyflow/'],
   ['RedCart', '135', 18, 'Wrong payment amounts create no order, and 1,500 simulated buyers cannot beat the lowest price.', '/work/redcart/'],
-  ['Last Mic', '133', 17.5, 'One vote per account, refunds, payouts, and payment messages that arrive twice.', '/work/last-mic/'],
+  ['KingiMaster Live', '133', 17.5, 'One vote per account, refunds, payouts, and payment messages that arrive twice.', '/work/kingimaster/'],
   ['SpendWise', '83', 11, 'The forecast date, the sentence reader and passkey sign-in.', '/work/spendwise/'],
   ['Travel & Stays', '11', 3, 'Underpaid, overpaid and wrong currency. Eight bookings also race for one room, and one wins.', '/work/travel-stays/'],
 ] as const;

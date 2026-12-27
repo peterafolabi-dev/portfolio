@@ -3,14 +3,14 @@ import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/projects';
 import CodePeek from '../../components/CodePeek';
 import { peeks } from '../../data/peeks';
-const clips = ['wahala', 'studyflow', 'oja-ledger', 'redcart', 'logitrack', 'spendwise', 'travel-stays', 'halo', 'orbis', 'sonara'];
+const clips = ['studyflow', 'oja-ledger', 'redcart', 'logitrack', 'spendwise', 'travel-stays', 'halo', 'orbis', 'sonara'];
 ---
 <Base title="Projects — Afolabi Peter" description="Nine apps and three interactive concepts by Afolabi Peter: live events, fintech, marketplace, e-commerce, edtech, logistics and 3D web, each with a live demo.">
 <section class="wrap pb-20 pt-32 sm:pt-40">
   <p class="mb-5 inline-block rounded-md bg-cream/10 px-3 py-1 text-sm text-cream/92">I love building things</p>
   <p class="eyebrow mb-4">Selected work · {projects.length} projects</p>
   <h1 class="text-[clamp(2.6rem,7vw,5rem)] font-semibold leading-[.92] tracking-[-0.04em]">Projects</h1>
-  <p class="mt-6 max-w-xl text-base text-cream/90 sm:text-lg">Nine web apps across live events, fintech, marketplaces, e-commerce, edtech and logistics, then four 3D and audio concepts. Each one has a live demo and a page on how it works, and most have public code.</p>
+  <p class="mt-6 max-w-xl text-base text-cream/90 sm:text-lg">Nine web apps across live events, fintech, marketplaces, e-commerce, edtech and logistics, then three 3D and audio concepts. Each one has a live demo and a page on how it works, and most have public code.</p>
 
   <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((p, i) => (
