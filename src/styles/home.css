@@ -1,6 +1,6 @@
 .box { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
 .intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; align-items: center; padding: 8.5rem 0 5rem; }
-.intro img { width: 100%; max-width: 22rem; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; justify-self: end; }
+.intro img { width: 100%; max-width: 22rem; aspect-ratio: 4/5; object-fit: cover; justify-self: end; }
 .intro h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 650; line-height: 1.05; }
 .role { font-size: 1.4rem; color: #17409a; font-weight: 600; margin-top: .5rem; }
 .lead { font-size: 1.2rem; line-height: 1.6; max-width: 38rem; margin-top: 1.25rem; }
@@ -11,7 +11,7 @@
 .sub, .kind { color: #4a5665; } .sub { margin-top: .5rem; }
 .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin-top: 1.75rem; } .skills dt { font-weight: 650; color: #0f1720; }
 .proj { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; padding: 2.5rem 0; border-bottom: 1px solid #e6ebf1; } .proj:last-child { border: 0; padding-bottom: 0; }
-.clip { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; border-radius: 10px; border: 1px solid #d5dce5; background: #eef2f6; }
+.clip { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: cover; background: #eef2f6; }
 .proj h3 { font-size: 1.5rem; font-weight: 650; } .proj p + p, .proj .kind + p { margin-top: .6rem; }
 .proj ul, .job ul { list-style: disc; padding-left: 1.2rem; margin: .8rem 0; } .proj li, .job li { margin: .3rem 0; }
 .links { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-weight: 600; margin-top: .9rem; }

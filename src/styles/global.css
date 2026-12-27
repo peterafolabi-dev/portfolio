@@ -36,7 +36,7 @@
   .btn-primary { @apply bg-accent text-ink; }
   .btn-primary:hover { background: #0f2f75; }
   .btn-ghost { @apply border border-[#b9c3d0] text-cream hover:border-accent hover:text-accent; }
-  .card { @apply rounded-xl border border-[#d5dce5] bg-panel; }
+  .card { @apply bg-panel; }
 }
 dd a.text-accent, p a.text-accent, figure a.text-accent { text-decoration: underline; text-underline-offset: 4px; font-weight: 600; }
 code, pre, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }

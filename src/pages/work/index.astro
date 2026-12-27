@@ -9,21 +9,18 @@ import { peeks } from '../../data/peeks';
   <h1 class="text-4xl font-semibold sm:text-5xl">Projects</h1>
   <p class="mt-6 max-w-xl text-base text-cream/90 sm:text-lg">Seven full-stack apps and three interactive front-end concepts. Every one is live, and all but KingiMaster Live have public code.</p>
 
-  <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  <ul class="mt-10">
     {projects.map((p) => (
-      <li data-r>
-        <div class="group card h-full overflow-hidden p-2.5 ">
-          <a href={`/work/${p.slug}/`} class="block rounded-2xl">
-            <div class="aspect-[19/10] overflow-hidden rounded-2xl bg-slate ring-1 ring-white/10"><img src={`/clips/${p.slug}.jpg`} alt={`${p.title} screenshot`} loading="lazy" class="size-full object-cover object-left-top " /></div>
-            <div class="px-2 pb-2 pt-4">
-              <div class="flex items-baseline justify-between gap-3"><h2 class="text-xl font-medium tracking-tight group-hover:text-accent">{p.title}</h2><span class="font-mono text-sm text-cream/80">{p.year}</span></div>
-              <p class="mt-1 text-sm text-cream/90">{p.kind}</p>
-              <p class="mt-3 line-clamp-3 text-sm text-cream/90">{p.summary}</p>
-              {p.note && <p class="mt-3 text-xs text-amber">{p.note}</p>}
-              <div class="mt-4 flex flex-wrap gap-1.5">{p.stack.slice(0, 4).map((s) => <span class="rounded-full border border-white/20 px-2.5 py-1 font-mono text-sm text-cream/90">{s}</span>)}</div>
-            </div>
-          </a>
-          {peeks[p.slug] && <div class="px-2 pb-1"><CodePeek client:visible peek={peeks[p.slug]} /></div>}
+      <li class="grid gap-6 border-t border-[#d5dce5] py-10 md:grid-cols-2 md:gap-10">
+        <a href={`/work/${p.slug}/`}><img src={`/clips/${p.slug}.jpg`} alt={`${p.title} screenshot`} loading="lazy" class="aspect-[8/5] w-full object-cover object-left-top" /></a>
+        <div>
+          <h2 class="text-2xl font-semibold">{p.title}</h2>
+          <p class="mt-1 text-[#4a5665]">{p.kind.replaceAll(' · ', ', ')}. {p.year}</p>
+          <p class="mt-3">{p.summary}</p>
+          <p class="mt-3 text-[#4a5665]">{p.stack.join(', ')}</p>
+          {p.note && <p class="mt-3 text-amber">{p.note}</p>}
+          <p class="mt-4 flex flex-wrap gap-x-6 font-semibold text-accent underline underline-offset-4"><a href={p.live} target="_blank" rel="noopener">Live demo</a>{p.repo && <a href={p.repo} target="_blank" rel="noopener">Source code</a>}<a href={`/work/${p.slug}/`}>Case study</a></p>
+          {peeks[p.slug] && <div class="mt-4"><CodePeek client:visible peek={peeks[p.slug]} /></div>}
         </div>
       </li>
     ))}

@@ -20,8 +20,8 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
   <h1 class="mt-5 text-4xl font-semibold sm:text-6xl">{p.title}</h1>
   <p class="mt-4 text-xl">{p.kind.replaceAll(" · ", ", ")}</p>
 
-  <div class="card mt-10 max-w-5xl overflow-hidden p-2.5 sm:p-3">
-    {clips.includes(p.slug) ? <video class="h-auto w-full rounded-lg" autoplay muted loop playsinline controls poster={`/clips/${p.slug}.jpg`} src={`/clips/${p.slug}.mp4`} width="960" height="600"></video> : <img src={`/clips/${p.slug}.jpg`} alt={`${p.title} screenshot`} class="h-auto w-full rounded-lg" />}
+  <div class="mt-10 max-w-5xl">
+    {clips.includes(p.slug) ? <video class="h-auto w-full" autoplay muted loop playsinline controls poster={`/clips/${p.slug}.jpg`} src={`/clips/${p.slug}.mp4`} width="960" height="600"></video> : <img src={`/clips/${p.slug}.jpg`} alt={`${p.title} screenshot`} class="h-auto w-full" />}
   </div>
 
   <dl class="mt-8 grid grid-cols-2 gap-5 border-y border-white/25 py-6 text-sm md:grid-cols-4">
@@ -50,8 +50,8 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
       {c.shots && (
         <section aria-label="Screens" class="grid gap-4 sm:grid-cols-2">
           {c.shots.map((s) => (
-            <figure class={`card overflow-hidden p-2 ${s.mobile ? 'sm:col-span-1' : ''}`}>
-              <img src={s.src} alt={s.alt} loading="lazy" class={`w-full rounded-2xl ${s.mobile ? 'mx-auto max-h-[34rem] w-auto object-contain' : ''}`} />
+            <figure class={`${s.mobile ? 'sm:col-span-1' : ''}`}>
+              <img src={s.src} alt={s.alt} loading="lazy" class={`w-full ${s.mobile ? 'mx-auto max-h-[34rem] w-auto object-contain' : ''}`} />
             </figure>
           ))}
         </section>
@@ -85,7 +85,7 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
       <section>
         <h2 class="h2 mb-4 !text-4xl">Lessons learned</h2>
         <p class="mb-6 max-w-2xl text-cream/90">The gaps and mistakes, stated plainly, with what I did about them.</p>
-        <ul class="grid gap-4 md:grid-cols-2">{c.wrong.map((w) => <li class="card p-5 text-cream/92 sm:p-6">{w}</li>)}</ul>
+        <ul class="grid gap-4 md:grid-cols-2">{c.wrong.map((w) => <li class="border-t border-[#d5dce5] pt-4">{w}</li>)}</ul>
       </section>
 
       <section class="grid gap-10 md:grid-cols-2">
@@ -100,7 +100,7 @@ const snips = (snippets as Record<string, any[]>)[p.slug] ?? [];
     </div>
   )}
 
-  <a href={`/work/${next.slug}/`} class="group card mt-16 flex items-center justify-between gap-6 p-6 transition hover:border-accent/60 sm:p-8">
+  <a href={`/work/${next.slug}/`} class="group mt-16 flex items-center justify-between gap-6 border-t border-[#d5dce5] pt-8">
     <span><span class="eyebrow block">Next project</span><b class="mt-2 block text-2xl font-medium tracking-tight group-hover:text-accent sm:text-4xl">{next.title}</b></span>
     
   </a>
