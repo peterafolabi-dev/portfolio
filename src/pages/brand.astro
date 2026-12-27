@@ -1,0 +1,89 @@
+---
+import brand from '../data/brand.json';
+import '@fontsource-variable/geist';
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Brand kit</title><meta name="robots" content="noindex" /></head><body>
+  <main id="bk" data-brand={JSON.stringify(brand)}>
+    <section class="top">
+      <div class="live" aria-hidden="true"><p id="big"></p></div>
+      <h1>Change the name. Everything follows.</h1>
+      <form id="f">
+        <label class="w">Name<input name="name" maxlength="28" autocomplete="off" /></label>
+        <label>What you do<input name="role" maxlength="40" autocomplete="off" /></label>
+        <label>Your line<input name="line" maxlength="64" autocomplete="off" /></label>
+        <label>Link<input name="link" maxlength="48" autocomplete="off" /></label>
+        <fieldset><legend>Colours</legend><div id="looks"></div></fieldset>
+        <label class="c"><input type="checkbox" name="face" /> Use my photo</label>
+        <div class="act"><button type="button" id="all">Download everything</button><button type="button" id="copy">Copy link to this brand</button><button type="button" id="reset">Start again</button></div>
+      </form>
+    </section>
+    <section class="sheet" id="sheet"></section>
+    <section class="rules">
+      <h2>How to use it</h2>
+      <ul>
+        <li><b>The dot</b><span>The teal dot means live. It ends the name, once, and never sits anywhere else.</span></li>
+        <li><b>The colours</b><span>Black does most of the work. Orange is for one thing on the page. Teal is only for the dot and for things that are on.</span></li>
+        <li><b>The words</b><span>Short and plain. Say what it does, then prove it.</span></li>
+        <li><b>Changing it for good</b><span>Edit <code>src/data/brand.json</code> and push. This page then starts with the new name.</span></li>
+      </ul>
+    <p class="back"><a href="/">Back to the portfolio</a></p></section>
+  </main>
+</body></html>
+<style is:global>
+  *{box-sizing:border-box;margin:0}body{background:#09090b}
+  #bk{--o:#ff4a1c;--t:#3de0c5;--k:#09090b;--c:#f4f1ec;font-family:"Geist Variable",system-ui,sans-serif;color:var(--c);background:var(--k);position:relative;z-index:2;padding:2.5rem clamp(1rem,5vw,5rem) 5rem}
+  #bk .live{overflow:hidden}#big{font-weight:700;letter-spacing:-.05em;line-height:.95;font-size:clamp(2.6rem,11vw,11rem);white-space:nowrap;transform-origin:0 50%;padding:.08em 0 .14em}#big i{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--t);margin-left:.06em}
+  #bk h1{font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:600;letter-spacing:-.02em;margin:1rem 0 1.6rem}
+  #f{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}#f .w{grid-column:1/-1}#f label{display:grid;gap:.4rem;font-weight:600}#f input:not([type=checkbox]){background:#18181b;border:1px solid #52525b;border-radius:.7rem;color:var(--c);font:500 1.05rem "Geist Variable",sans-serif;padding:.9rem 1rem;width:100%}#f .w input{font-size:clamp(1.3rem,2.6vw,2rem);font-weight:700;border-color:var(--o)}#f input:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+  #f fieldset{border:0;padding:0}#f legend{font-weight:600;margin-bottom:.5rem}#looks{display:flex;gap:.6rem}#looks button{width:3rem;height:3rem;border-radius:50%;border:3px solid #3f3f46;cursor:pointer}#looks button[aria-pressed=true]{border-color:#fff}#f .c{display:flex;align-items:center;gap:.7rem}#f .c input{width:1.5rem;height:1.5rem;accent-color:var(--o)}
+  .act{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.7rem}#bk button.dl,.act button{border:0;border-radius:99px;min-height:3rem;padding:0 1.3rem;font:600 1rem "Geist Variable",sans-serif;cursor:pointer;background:#27272a;color:var(--c)}#all{background:var(--o)!important;color:#09090b!important}
+  .sheet{display:grid;grid-template-columns:repeat(6,1fr);gap:1.6rem 1.2rem;margin-top:3.5rem;align-items:end}.sheet figure{margin:0;grid-column:span 3}.sheet .full{grid-column:1/-1}.sheet .sq{grid-column:span 2}.sheet canvas{width:100%;height:auto;display:block;border-radius:.6rem;border:1px solid #27272a}.sheet figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.7rem;font-weight:600}.sheet small{display:block;font-weight:400;font-size:.95rem;color:#c4c0b9}
+  .back{margin-top:2rem}.back a{color:var(--t)}.rules{margin-top:4rem}.rules h2{font-size:1.8rem;font-weight:700;letter-spacing:-.03em}.rules li{padding:1rem 0;border-top:1px solid #3f3f46;max-width:60rem;display:grid;grid-template-columns:12rem 1fr;gap:1rem}.rules ul{list-style:none;padding:0;margin-top:1rem}
+  @media(max-width:760px){#f{grid-template-columns:1fr}.sheet figure,.sheet .sq{grid-column:1/-1}.rules li{grid-template-columns:1fr;gap:.2rem}}
+</style>
+<script>
+  const root = document.getElementById('bk')!, $ = (s: string) => root.querySelector(s) as any;
+  const base = JSON.parse(root.dataset.brand!), LOOKS = [['#ff4a1c', '#3de0c5'], ['#ffc21a', '#ff5c8a'], ['#7c8cff', '#c8ff3d'], ['#ff7ab8', '#ffd23c'], ['#29c46d', '#ffb347']];
+  const read = () => { try { const h = new URLSearchParams(location.hash.slice(1)); if (h.get('name')) return { ...base, ...Object.fromEntries(h), look: +(h.get('look') || 0) % 5, face: h.get('face') === '1' }; return { ...base, ...JSON.parse(localStorage.brand || '{}') } } catch { return { ...base } } };
+  let b: any = read();
+  const K = '#09090b', C = '#f4f1ec', F = '"Geist Variable"', pics: Record<string, HTMLImageElement> = {};
+  const WALL = ['redcart', 'halo', 'spendwise', 'orbis', 'logitrack', 'sonara', 'travel', 'oja'];
+  const load = (k: string, s: string) => new Promise<void>(r => { const i = new Image(); i.onload = () => { pics[k] = i; r() }; i.onerror = () => r(); i.src = s });
+  type G = CanvasRenderingContext2D;
+  const font = (g: G, w: number, s: number) => { g.font = `${w} ${s}px ${F}`; (g as any).letterSpacing = w > 600 ? `${-s * .045}px` : '0px' };
+  const fit = (g: G, t: string, w: number, s: number, max: number) => { font(g, w, s); const m = g.measureText(t).width; if (m > max) font(g, w, s *= max / m); return s };
+  /* the name, closed by the live dot */
+  const name = (g: G, t: string, x: number, y: number, s: number, max: number, c = C, a = 'left') => { s = fit(g, t, 700, s, max * .93); const w = g.measureText(t).width, d = s * .1, W = w + d * 2.3, X = a === 'center' ? x - W / 2 : x; g.textAlign = 'left'; g.fillStyle = c; g.fillText(t, X, y); g.fillStyle = LOOKS[b.look][1]; g.beginPath(); g.arc(X + w + d * 1.25, y - d, d, 0, 7); g.fill(); return s };
+  const text = (g: G, t: string, x: number, y: number, s: number, max: number, w = 500, c = '#d8d3cb', a: CanvasTextAlign = 'left') => { fit(g, t, w, s, max); g.textAlign = a; g.fillStyle = c; g.fillText(t, x, y) };
+  const initials = () => { const p = b.name.trim().split(/\s+/).filter(Boolean); return (p.length > 1 ? p[0][0] + p[p.length - 1][0] : (p[0] || 'A').slice(0, 2)).toUpperCase() };
+  const mark = (g: G, x: number, y: number, s: number, bg = LOOKS[b.look][0], ink = K) => { g.fillStyle = bg; g.beginPath(); g.arc(x, y, s / 2, 0, 7); g.fill(); font(g, 700, s * .44); g.textAlign = 'center'; g.fillStyle = ink; g.fillText(initials(), x - s * .02, y + s * .155); g.fillStyle = K; g.beginPath(); g.arc(x + s * .37, y + s * .35, s * .155, 0, 7); g.fill(); g.fillStyle = LOOKS[b.look][1]; g.beginPath(); g.arc(x + s * .37, y + s * .35, s * .105, 0, 7); g.fill() };
+  /* a tilted wall of real work */
+  const wall = (g: G, x: number, y: number, w: number, h: number, tw: number, cols: number) => { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x + w / 2, y + h / 2); g.rotate(-.13); const th = tw * .625, gap = tw * .06, rows = Math.ceil(h * 1.6 / (th + gap)) + 1; let n = 0; for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) { const i = pics[WALL[(n++ * 3) % WALL.length]]; if (!i) continue; const X = (c - cols / 2) * (tw + gap), Y = (r - rows / 2) * (th + gap) + (c % 2 ? th * .45 : 0); g.save(); g.beginPath(); g.roundRect(X, Y, tw, th, tw * .03); g.clip(); g.drawImage(i, X, Y, tw, th); g.restore() } g.restore(); };
+  const fade = (g: G, x0: number, x1: number, h: number) => { const l = g.createLinearGradient(x0, 0, x1, 0); l.addColorStop(0, K); l.addColorStop(1, 'rgba(9,9,11,0)'); g.fillStyle = l; g.fillRect(0, 0, x1, h); g.fillStyle = K; g.fillRect(0, 0, x0 + 1, h) };
+  const face = (g: G, x: number, y: number, w: number, h: number) => { const i = pics.face; if (!i) return; const k = Math.max(w / i.width, h / i.height), W = i.width * k, H = i.height * k; g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.drawImage(i, x + (w - W) / 2, y + (h - H) * .1, W, H); g.restore() };
+  const black = (g: G, w: number, h: number) => { g.fillStyle = K; g.fillRect(0, 0, w, h) };
+  const ITEMS: [string, string, string, number, number, string, (g: G, w: number, h: number) => void][] = [
+    ['linkedin-banner', 'LinkedIn banner', '1584 by 396. Your round photo covers the bottom left, so nothing sits there.', 1584, 396, 'full', (g, w, h) => { black(g, w, h); wall(g, 1040, 0, 544, h, 300, 3); const l = g.createLinearGradient(1040, 0, 1240, 0); l.addColorStop(0, K); l.addColorStop(1, 'rgba(9,9,11,0)'); g.fillStyle = l; g.fillRect(1030, 0, 220, h); const t = b.line.split(' '); let a = '', c = ''; for (const x of t) !c && (a + x).length <= b.line.length / 2 + 2 ? a += x + ' ' : c += x + ' '; const s = Math.min(fit(g, a.trim(), 700, 62, 640), fit(g, c.trim() || a, 700, 62, 640)); font(g, 700, s); g.textAlign = 'left'; g.fillStyle = C; g.fillText(a.trim(), 420, 128); const q = c.trim(); g.fillText(q, 420, 128 + s * 1.08); text(g, b.role, 420, 128 + s * 1.08 + 56, 28, 480, 500, LOOKS[b.look][0]); text(g, b.link, 420, 128 + s * 1.08 + 96, 28, 480) }],
+    ['github-banner', 'GitHub banner', '1280 by 420. For the top of your GitHub profile.', 1280, 420, 'full', (g, w, h) => { black(g, w, h); if (b.face) { face(g, 640, 0, 640, h); fade(g, 640, 900, h) } else { wall(g, 620, 0, 660, h, 280, 4); fade(g, 620, 860, h) } name(g, b.name, 60, 190, 116, 600); text(g, b.role, 64, 250, 32, 560, 600, LOOKS[b.look][0]); text(g, b.line, 64, 300, 28, 560) }],
+    ['profile-picture', 'Profile picture', '800 by 800. Use it when you do not want your face.', 800, 800, 'sq', (g, w) => { black(g, w, w); mark(g, 400, 400, 620) }],
+    ['link-preview', 'Link preview', '1200 by 630. What WhatsApp and LinkedIn show for your site.', 1200, 630, 'sq2', (g, w, h) => { black(g, w, h); if (b.face) { face(g, 560, 0, 640, h); fade(g, 560, 820, h) } else { wall(g, 600, 0, 600, h, 300, 3); fade(g, 600, 820, h) } mark(g, 118, 118, 116); name(g, b.name, 58, 350, 124, 560); text(g, b.line, 62, 430, 34, 500); text(g, b.link, 62, 560, 30, 560, 600, LOOKS[b.look][0]) }],
+    ['card-front', 'Business card, front', '1050 by 600.', 1050, 600, '', (g, w, h) => { g.fillStyle = LOOKS[b.look][0]; g.fillRect(0, 0, w, h); name(g, b.name, 70, 330, 150, 910, K) }],
+    ['card-back', 'Business card, back', '1050 by 600.', 1050, 600, '', (g, w, h) => { black(g, w, h); mark(g, 150, 160, 170); text(g, b.role, 70, 400, 52, 900, 700, C); text(g, b.line, 70, 460, 34, 900); text(g, b.link, 70, 530, 34, 900, 600, LOOKS[b.look][0]) }],
+    ['youtube-banner', 'YouTube banner', '2560 by 1440. Phones only show the middle strip, so the words stay there.', 2560, 1440, 'full', (g, w, h) => { black(g, w, h); wall(g, 0, 0, w, h, 560, 6); g.fillStyle = 'rgba(9,9,11,.62)'; g.fillRect(0, 0, w, h); const l = g.createRadialGradient(1280, 720, 120, 1280, 720, 1000); l.addColorStop(0, K); l.addColorStop(1, 'rgba(9,9,11,0)'); g.fillStyle = l; g.fillRect(0, 0, w, h); name(g, b.name, 1280, 740, 220, 1400, C, 'center'); text(g, b.line, 1280, 850, 60, 1300, 500, '#d8d3cb', 'center') }],
+  ];
+  const sheet = $('#sheet'), cs: HTMLCanvasElement[] = [];
+  for (const [id, t, note, w, h, cls] of ITEMS) { const f = document.createElement('figure'); f.className = cls; f.innerHTML = `<canvas width="${w}" height="${h}" role="img" aria-label="${t}"></canvas><figcaption><span>${t}<small>${note}</small></span><button type="button" class="dl">Download</button></figcaption>`; if (cls === 'sq2') f.style.gridColumn = innerWidth > 760 ? 'span 4' : ''; const c = f.querySelector('canvas')!; f.querySelector('button')!.onclick = () => save(c, id); sheet.append(f); cs.push(c) }
+  const slug = () => b.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'brand';
+  const save = (c: HTMLCanvasElement, id: string) => new Promise<void>(r => c.toBlob(x => { const a = document.createElement('a'); a.href = URL.createObjectURL(x!); a.download = `${slug()}-${id}.png`; a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); r() }, 500) }, 'image/png'));
+  let raf = 0; const draw = () => { raf = 0; const [o, t] = LOOKS[b.look]; root.style.setProperty('--o', o); root.style.setProperty('--t', t); const big = $('#big'); big.textContent = b.name || ' '; big.append(document.createElement('i')); big.style.fontSize = ''; const m = big.parentElement.clientWidth; const s = parseFloat(getComputedStyle(big).fontSize), r = document.createRange(); r.selectNodeContents(big); const w = r.getBoundingClientRect().width; if (w > m) big.style.fontSize = s * m / w * .98 + 'px'; $('#looks').querySelectorAll('button').forEach((x: any, i: number) => x.setAttribute('aria-pressed', i === b.look)); ITEMS.forEach((it, i) => { const g = cs[i].getContext('2d')!; g.setTransform(1, 0, 0, 1, 0, 0); g.textBaseline = 'alphabetic'; it[6](g, it[3], it[4]) }) };
+  const go = () => { try { localStorage.brand = JSON.stringify(b) } catch {} if (!raf) raf = requestAnimationFrame(draw) };
+  const f = $('#f'); const fill = () => { for (const k of ['name', 'role', 'line', 'link']) f.elements[k].value = b[k]; f.elements.face.checked = b.face };
+  $('#looks').innerHTML = LOOKS.map(([o, t], i) => `<button type="button" aria-label="Colours ${i + 1}" style="background:linear-gradient(135deg,${o} 62%,${t} 62%)"></button>`).join(''); [...$('#looks').children].forEach((x: any, i) => x.onclick = () => { b.look = i; go() });
+  f.addEventListener('input', (e: any) => { b[e.target.name] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; go() }); f.addEventListener('submit', (e: Event) => e.preventDefault());
+  $('#all').onclick = async () => { for (let i = 0; i < cs.length; i++) await save(cs[i], ITEMS[i][0]) };
+  $('#copy').onclick = async (e: any) => { const u = location.origin + location.pathname + '#' + new URLSearchParams({ ...b, look: String(b.look), face: b.face ? '1' : '0' }); try { await navigator.clipboard.writeText(u); e.target.textContent = 'Link copied' } catch { prompt('Copy this link', u) } setTimeout(() => e.target.textContent = 'Copy link to this brand', 2000) };
+  $('#reset').onclick = () => { b = { ...base }; history.replaceState(null, '', location.pathname); fill(); go() };
+  fill(); addEventListener('resize', go);
+  Promise.all([document.fonts.load(`700 60px ${F}`), document.fonts.load(`500 30px ${F}`), load('face', '/img/portrait.jpg'), ...WALL.map(k => load(k, `/img/${k}.jpg`))]).then(() => { draw(); (window as any).__ready = 1 });
+</script>
