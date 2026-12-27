@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/projects';
 import CodePeek from '../../components/CodePeek';
 import { peeks } from '../../data/peeks';
+const clips = ['studyflow', 'oja-ledger', 'redcart', 'logitrack', 'spendwise', 'travel-stays', 'halo', 'orbis', 'sonara'];
 ---
 <Base title="Projects — Afolabi Peter" description="Nine apps and three interactive concepts by Afolabi Peter: live events, fintech, marketplace, e-commerce, edtech, logistics and 3D web, each with a live demo.">
 <section class="wrap pb-20 pt-32 sm:pt-40">
@@ -16,7 +17,7 @@ import { peeks } from '../../data/peeks';
       <li data-r>
         <div class="group card h-full overflow-hidden p-2.5 transition duration-500 hover:-translate-y-1.5 hover:border-accent/60 hover:shadow-[0_0_0_1px_rgba(255,74,28,.35),0_18px_48px_-16px_rgba(255,74,28,.35)]">
           <a href={`/work/${p.slug}/`} class="block rounded-2xl">
-            <div class="aspect-[19/10] overflow-hidden rounded-2xl bg-slate ring-1 ring-white/10"><img src={p.img} alt={`${p.title} screenshot`} loading="lazy" class="size-full object-cover object-left-top transition duration-700 group-hover:scale-105" /></div>
+            <div class="aspect-[19/10] overflow-hidden rounded-2xl bg-slate ring-1 ring-white/10">{clips.includes(p.slug) ? <video class="clip size-full object-cover object-left-top" muted loop playsinline preload="none" poster={`/clips/${p.slug}.jpg`} data-src={`/clips/${p.slug}.mp4`} aria-label={`${p.title} running`}></video> : <img src={p.img} alt={`${p.title} screenshot`} loading="lazy" class="size-full object-cover object-left-top transition duration-700 group-hover:scale-105" />}</div>
             <div class="px-2 pb-2 pt-4">
               <div class="flex items-baseline justify-between gap-3"><h2 class="text-xl font-medium tracking-tight group-hover:text-accent">{p.title}</h2><span class="font-mono text-[11px] text-cream/75">{String(i + 1).padStart(2, '0')} · {p.year}</span></div>
               <p class="mt-1 text-sm text-cream/90">{p.kind}</p>
@@ -31,4 +32,5 @@ import { peeks } from '../../data/peeks';
     ))}
   </ul>
 </section>
+<script src="../../lib/clips.ts"></script>
 </Base>

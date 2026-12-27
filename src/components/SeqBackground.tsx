@@ -45,15 +45,15 @@ export default function SeqBackground() {
       // Desktop: the figure fills the right side, anchored to the bottom edge so the torso runs off-screen (nothing
       // fades but the empty wall above the cap). Mobile keeps the cover crop. A light colour grade adds richness.
       const wide = innerWidth >= 768 && im.naturalWidth > im.naturalHeight;
-      const scale = wide ? Math.max((ch * 0.93) / im.naturalHeight, cw / im.naturalWidth) : Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+      const scale = wide ? Math.max((ch * 0.93) / im.naturalHeight, cw / im.naturalWidth) : (cw / im.naturalWidth) * (innerWidth < 768 ? 1 : Math.max(1, (ch / im.naturalHeight) / (cw / im.naturalWidth)));
       cx.globalCompositeOperation = 'source-over';
       cx.clearRect(0, 0, cw, ch);
       const w = im.naturalWidth * scale, h = im.naturalHeight * scale;
       const x0 = wide ? Math.min(0, Math.max(cw - w, cw * 0.55 - 0.57 * w)) : (cw - w) * 0.5; // keep the subject (about 57% across the frame) near the middle of the canvas
-      const y0 = wide ? ch - h : (ch - h) * 0.5;
+      const y0 = wide ? ch - h : innerWidth < 768 ? 58 * dpr : (ch - h) * 0.5; // phones: the whole face sits in the top half, under the bar
       cx.imageSmoothingEnabled = true;
       cx.imageSmoothingQuality = 'high';
-      cx.filter = 'brightness(.9) contrast(1.1) saturate(1.12)';
+      cx.filter = innerWidth < 768 ? 'brightness(1.06) contrast(1.06) saturate(1.12)' : 'brightness(.98) contrast(1.1) saturate(1.12)';
       cx.drawImage(im, x0, y0, w, h);
       cx.filter = 'none';
       if (wide) {
@@ -62,14 +62,20 @@ export default function SeqBackground() {
         g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
         cx.fillStyle = g; cx.fillRect(0, 0, cw, ch);
         cx.globalCompositeOperation = 'source-over';
+      } else if (innerWidth < 768) {
+        cx.globalCompositeOperation = 'destination-in';
+        const g = cx.createLinearGradient(0, y0, 0, y0 + h);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.1, 'rgba(0,0,0,1)'); g.addColorStop(.62, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        cx.fillStyle = g; cx.fillRect(0, 0, cw, ch);
+        cx.globalCompositeOperation = 'source-over';
       }
     };
     const progress = () => {
-      return Math.min(1, Math.max(0, scrollY / Math.max(1, innerHeight * 0.8)));
+      return Math.min(1, Math.max(0, scrollY / Math.max(1, innerHeight * 1.05)));
     };
     const update = () => {
       // After the hero the portrait sinks to a barely-there backdrop so it never competes with section content (e.g. the About portrait).
-      cv.style.opacity = String(Math.max(0.06, 1 - (scrollY / Math.max(1, innerHeight * 0.8)) * 0.94));
+      cv.style.opacity = String(Math.min(1, Math.max(0.06, 1 - ((scrollY - innerHeight * 0.35) / Math.max(1, innerHeight * 0.7)) * 0.94)));
       if (ready) draw(reduce ? 0 : Math.round(progress() * (COUNT - 1)));
     };
 
@@ -120,7 +126,7 @@ export default function SeqBackground() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,.8),rgba(9,9,11,.3)_50%,rgba(9,9,11,0)),linear-gradient(transparent_75%,rgba(9,9,11,.4))] max-md:bg-[linear-gradient(rgba(9,9,11,.25),rgba(9,9,11,.82)_38%)]"
+        className="pointer-events-none fixed inset-0 -z-10 bg-[linear-gradient(90deg,rgba(9,9,11,.8),rgba(9,9,11,.3)_50%,rgba(9,9,11,0)),linear-gradient(transparent_75%,rgba(9,9,11,.4))] max-md:bg-[linear-gradient(rgba(9,9,11,0)_35%,rgba(9,9,11,.9)_58%)]"
       />
     </>
   );
