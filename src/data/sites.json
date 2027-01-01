@@ -1,0 +1,310 @@
+[
+ {
+  "id": "load-and-light",
+  "name": "Load and Light",
+  "what": "Sizes a solar system and makes the quotation",
+  "kind": "Tools",
+  "url": "https://load-and-light.vercel.app"
+ },
+ {
+  "id": "signed-and-stamped",
+  "name": "Signed and Stamped",
+  "what": "Invoices, receipts and letters",
+  "kind": "Tools",
+  "url": "https://signed-and-stamped.vercel.app"
+ },
+ {
+  "id": "hear-a-yes",
+  "name": "Hear a Yes",
+  "what": "Business proposals",
+  "kind": "Tools",
+  "url": "https://hear-a-yes.vercel.app"
+ },
+ {
+  "id": "clear-waybill",
+  "name": "Clear Waybill",
+  "what": "Waybills with proof of delivery",
+  "kind": "Tools",
+  "url": "https://clear-waybill.vercel.app"
+ },
+ {
+  "id": "card-day",
+  "name": "Card Day",
+  "what": "ID cards and certificates in bulk",
+  "kind": "Tools",
+  "url": "https://card-day.vercel.app"
+ },
+ {
+  "id": "hire-letter",
+  "name": "Hire Letter",
+  "what": "Application letters and CVs",
+  "kind": "Tools",
+  "url": "https://hire-letter.vercel.app"
+ },
+ {
+  "id": "pot-and-price",
+  "name": "Pot and Price",
+  "what": "Restaurant menu on a QR code",
+  "kind": "Tools",
+  "url": "https://pot-and-price.vercel.app"
+ },
+ {
+  "id": "at-the-gate",
+  "name": "At the Gate",
+  "what": "Guest list and gate check-in",
+  "kind": "Tools",
+  "url": "https://at-the-gate.vercel.app"
+ },
+ {
+  "id": "rent-is-paid",
+  "name": "Rent Is Paid",
+  "what": "Who has paid rent and who owes",
+  "kind": "Tools",
+  "url": "https://rent-is-paid.vercel.app"
+ },
+ {
+  "id": "bag-and-bird",
+  "name": "Bag and Bird",
+  "what": "Poultry feed mix and farm records",
+  "kind": "Tools",
+  "url": "https://bag-and-bird.vercel.app"
+ },
+ {
+  "id": "ten-hands",
+  "name": "Ten Hands",
+  "what": "Records for savings groups",
+  "kind": "Tools",
+  "url": "https://ten-hands.vercel.app"
+ },
+ {
+  "id": "booked-by-noon",
+  "name": "Booked by Noon",
+  "what": "Price lists and bookings",
+  "kind": "Tools",
+  "url": "https://booked-by-noon.vercel.app"
+ },
+ {
+  "id": "board-and-blade",
+  "name": "Board and Blade",
+  "what": "Cutting list for carpenters",
+  "kind": "Tools",
+  "url": "https://board-and-blade.vercel.app"
+ },
+ {
+  "id": "fits-the-wall",
+  "name": "Fits the Wall",
+  "what": "TV stand, kitchen and wardrobe designs",
+  "kind": "Tools",
+  "url": "https://fits-the-wall.vercel.app"
+ },
+ {
+  "id": "half-plot",
+  "name": "Half Plot",
+  "what": "House plans for small land, in 3D",
+  "kind": "Tools",
+  "url": "https://half-plot.vercel.app"
+ },
+ {
+  "id": "iron-and-arch",
+  "name": "Iron and Arch",
+  "what": "Gate and window protector drawings",
+  "kind": "Tools",
+  "url": "https://iron-and-arch.vercel.app"
+ },
+ {
+  "id": "save-our-day",
+  "name": "Cloth and Ring",
+  "what": "Wedding invitations sent by link",
+  "kind": "Tools",
+  "url": "https://cloth-and-ring.vercel.app"
+ },
+ {
+  "id": "kind-farewell",
+  "name": "Kind Farewell",
+  "what": "Burial programs",
+  "kind": "Tools",
+  "url": "https://kind-farewell.vercel.app"
+ },
+ {
+  "id": "big-day-flyer",
+  "name": "Big Day Flyer",
+  "what": "Birthday and event flyers",
+  "kind": "Tools",
+  "url": "https://big-day-flyer.vercel.app"
+ },
+ {
+  "id": "chalk-and-plan",
+  "name": "Chalk and Plan",
+  "what": "Lesson notes for teachers",
+  "kind": "Tools",
+  "url": "https://chalk-and-plan.vercel.app"
+ },
+ {
+  "id": "forty-right",
+  "name": "Forty Right",
+  "what": "Exam practice",
+  "kind": "Tools",
+  "url": "https://forty-right.vercel.app"
+ },
+ {
+  "id": "reach-band-seven",
+  "name": "Band Seven",
+  "what": "IELTS practice",
+  "kind": "Tools",
+  "url": "https://reach-band-seven.vercel.app"
+ },
+ {
+  "id": "seven-suppers",
+  "name": "Seven Suppers",
+  "what": "Meal plan and market list",
+  "kind": "Tools",
+  "url": "https://seven-suppers.vercel.app"
+ },
+ {
+  "id": "red-tag-fire",
+  "name": "Red Tag",
+  "what": "Fire extinguishers and yearly checks",
+  "kind": "Services",
+  "url": "https://red-tag-fire.vercel.app"
+ },
+ {
+  "id": "no-crawl",
+  "name": "No Crawl",
+  "what": "Fumigation with two visits",
+  "kind": "Services",
+  "url": "https://no-crawl.vercel.app"
+ },
+ {
+  "id": "clean-start",
+  "name": "Clean Start",
+  "what": "Cleaning before you move in",
+  "kind": "Services",
+  "url": "https://clean-start.vercel.app"
+ },
+ {
+  "id": "tested-tap",
+  "name": "Tested Tap",
+  "what": "Reads your borehole water result",
+  "kind": "Services",
+  "url": "https://tested-tap.vercel.app"
+ },
+ {
+  "id": "steady-gen",
+  "name": "Steady Gen",
+  "what": "Generator service dates and fuel cost",
+  "kind": "Services",
+  "url": "https://steady-gen.vercel.app"
+ },
+ {
+  "id": "quick-bike-run",
+  "name": "Quick Bike",
+  "what": "Deliveries for online sellers",
+  "kind": "Services",
+  "url": "https://quick-bike-run.vercel.app"
+ },
+ {
+  "id": "day-car-driver",
+  "name": "Day Car",
+  "what": "Plans a day with a car and driver",
+  "kind": "Services",
+  "url": "https://day-car-driver.vercel.app"
+ },
+ {
+  "id": "short-stay-check",
+  "name": "Short Stay",
+  "what": "Ten questions before you pay for a flat",
+  "kind": "Services",
+  "url": "https://short-stay-check.vercel.app"
+ },
+ {
+  "id": "site-watch-ng",
+  "name": "Site Watch",
+  "what": "Checks the blocks and makes a site report",
+  "kind": "Services",
+  "url": "https://site-watch-ng.vercel.app"
+ },
+ {
+  "id": "home-lesson-ng",
+  "name": "Home Lesson",
+  "what": "Lesson plan and lesson book",
+  "kind": "Services",
+  "url": "https://home-lesson-ng.vercel.app"
+ },
+ {
+  "id": "papers-done-ng",
+  "name": "Papers Done",
+  "what": "Checks a business name and the papers",
+  "kind": "Services",
+  "url": "https://papers-done-ng.vercel.app"
+ },
+ {
+  "id": "safe-eye-cctv",
+  "name": "Safe Eye",
+  "what": "Places CCTV cameras on a floor plan",
+  "kind": "Services",
+  "url": "https://safe-eye-cctv.vercel.app"
+ },
+ {
+  "id": "good-seat-office",
+  "name": "Good Seat",
+  "what": "Finds the right chair and desk height",
+  "kind": "Shops",
+  "url": "https://good-seat-office.vercel.app"
+ },
+ {
+  "id": "true-yard-ankara",
+  "name": "True Yard",
+  "what": "Checks if your Ankara is really six yards",
+  "kind": "Shops",
+  "url": "https://true-yard-ankara.vercel.app"
+ },
+ {
+  "id": "one-cloth-asoebi",
+  "name": "One Cloth",
+  "what": "Aso ebi list with who has paid",
+  "kind": "Shops",
+  "url": "https://one-cloth-asoebi.vercel.app"
+ },
+ {
+  "id": "small-bites-trays",
+  "name": "Small Bites",
+  "what": "Counts small chops for your guests",
+  "kind": "Shops",
+  "url": "https://small-bites-trays.vercel.app"
+ },
+ {
+  "id": "keep-this-gifts",
+  "name": "Keep This",
+  "what": "Puts your name on a party gift cup",
+  "kind": "Shops",
+  "url": "https://keep-this-gifts.vercel.app"
+ },
+ {
+  "id": "school-day-uniform",
+  "name": "School Day",
+  "what": "Finds a child’s uniform size",
+  "kind": "Shops",
+  "url": "/brands/school-day-uniform/"
+ },
+ {
+  "id": "exam-week-box",
+  "name": "Exam Week",
+  "what": "Packs an exam box from a parent",
+  "kind": "Shops",
+  "url": "/brands/exam-week-box/"
+ },
+ {
+  "id": "camp-ready-kit",
+  "name": "Camp Ready",
+  "what": "NYSC camp list and what is missing",
+  "kind": "Shops",
+  "url": "/brands/camp-ready-kit/"
+ },
+ {
+  "id": "full-dress-groom",
+  "name": "Full Dress",
+  "what": "Cap, bead and stick sizes for a groom",
+  "kind": "Shops",
+  "url": "/brands/full-dress-groom/"
+ }
+]
