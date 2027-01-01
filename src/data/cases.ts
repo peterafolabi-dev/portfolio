@@ -50,7 +50,7 @@ export const cases: Record<string, Case> = {
   },
   'travel-stays': {
     problem:
-      'Travellers in Nigeria book short stays mostly through WhatsApp and Instagram: they send money to a stranger and hope the apartment exists. Hosts can’t easily prove they are legitimate, take payment in naira, or stop two people booking the same weekend. The brief was a marketplace for travellers, hosts and tour guides where money, dates and identity can be trusted.',
+      'Travelers in Nigeria book short stays mostly through WhatsApp and Instagram: they send money to a stranger and hope the apartment exists. Hosts can’t easily prove they are legitimate, take payment in naira, or stop two people booking the same weekend. The brief was a marketplace for travelers, hosts and tour guides where money, dates and identity can be trusted.',
     role: 'Co-built with a partner during my MALhub industrial training (Aug to Oct 2026). I owned the React front end, Supabase back end, payments and CI.',
     decisions: [
       { t: 'Two guests, same weekend, same second', d: 'A “is the date free?” check followed by an insert has a race. I moved the guarantee into Postgres with an exclusion constraint on listing and date range, so a double booking is impossible, not merely unlikely.' },
@@ -70,7 +70,7 @@ export const cases: Record<string, Case> = {
     ci: { badge: 'https://github.com/peterafolabi-dev/travel-stays/actions/workflows/ci.yml/badge.svg', url: 'https://github.com/peterafolabi-dev/travel-stays/actions/workflows/ci.yml' },
     wrong: [
       'The headline claim had no test. “The database refuses double bookings” was only true by reading the SQL. There is now a CI job that builds Postgres from the real migrations and proves it, including a same-instant race.',
-      'Unpaid holds never expired. Each traveller was capped at 3 unpaid holds, but a hold lasted forever. Migration 019 releases unpaid stays after 72 hours and never touches paid ones or one being paid right now.',
+      'Unpaid holds never expired. Each traveler was capped at 3 unpaid holds, but a hold lasted forever. Migration 019 releases unpaid stays after 72 hours and never touches paid ones or one being paid right now.',
       'If a guest closes the tab right after paying, only the browser call confirmed the payment. I wrote a signature-checked Paystack webhook as a second path.',
       'Two of those fixes (hold expiry and the webhook) are in the repo and tested, but not yet switched on for the live demo project. They need the migration run and the function deployed.',
       'Host payouts are not held until check-in, and refunds are recorded for an admin to process by hand. Paystack is in test mode.',
@@ -86,7 +86,7 @@ export const cases: Record<string, Case> = {
       { t: 'One way to settle a payment', d: 'The browser callback and the Paystack webhook both go through the same settle function, so a payment still counts if the customer closes the tab.' },
       { t: 'No double credit', d: 'Referral rewards are paid into wallets inside a database transaction with select_for_update, so two requests at the same moment cannot pay the same reward twice.' },
       { t: 'An assistant that does not lie', d: 'Order status, stock and prices come from the database, not the model. Policy answers are retrieved from real policy documents, the bot must never claim to have added something to the cart or invent a discount, and a script re-runs guardrail and retrieval checks after changes.' },
-      { t: 'Two frontends, one source of truth', d: 'A Next.js and TypeScript storefront reads the same catalogue through the Django API, so prices and stock cannot drift between the two.' },
+      { t: 'Two frontends, one source of truth', d: 'A Next.js and TypeScript storefront reads the same catalog through the Django API, so prices and stock cannot drift between the two.' },
       { t: 'Fake reviews without punishing real customers', d: 'Each review gets a fraud score from signals like near-duplicate text, a burst on one product, brand-new accounts and generic text with an extreme rating. Only high-confidence fraud is hidden; borderline reviews stay public and are flagged for staff.' },
     ],
     results: [
@@ -111,7 +111,7 @@ export const cases: Record<string, Case> = {
       { t: 'Say when the AI is not configured', d: 'If no AI key is set, the app says so instead of returning a made-up reply.' },
       { t: 'Everything is scoped to the signed-in user', d: 'Every query filters by the current user, and the tests check one student cannot read another’s records.' },
       { t: 'Uploads are judged by their bytes', d: 'A file renamed from .exe to .pdf is rejected because the server reads its first bytes, not its name. Accepted files are stored under a random name.' },
-      { t: 'AI output is untrusted input', d: 'Model replies can contain HTML, so they are sanitised with DOMPurify before they reach the page, and expensive AI features are rate-limited per student.' },
+      { t: 'AI output is untrusted input', d: 'Model replies can contain HTML, so they are sanitized with DOMPurify before they reach the page, and expensive AI features are rate-limited per student.' },
       { t: 'One window for each night', d: 'The front page asks when you start reading and shows a hostel block with the time your light goes off each night. Inside, the student’s last seven days are the same windows, lit by the minutes they really studied.' },
       { t: 'Retention is measured, not guessed', d: 'The admin page has an activation funnel, from signing up to coming back, plus week-one retention, so the next fix is picked from data.' },
     ],
@@ -155,7 +155,7 @@ export const cases: Record<string, Case> = {
     decisions: [
       { t: 'Walk forward one day at a time', d: 'The forecast starts from your balance and takes away your usual spending, plus each bill on the day it is due. The first day it reaches zero is the answer.' },
       { t: 'Read the way people type', d: '“2k shawarma, 500 okada yesterday” becomes two records with amounts, dates and categories. It learns categories from your own past notes.' },
-      { t: 'No AI in the maths', d: 'The forecast, the sentence reader and the patterns are plain arithmetic, so every number can be explained. The optional money coach gets totals, never your list of transactions.' },
+      { t: 'No AI in the math', d: 'The forecast, the sentence reader and the patterns are plain arithmetic, so every number can be explained. The optional money coach gets totals, never your list of transactions.' },
       { t: 'Decimal money, not floats', d: 'Balances and budgets use Python Decimal, with a test for the arithmetic.' },
       { t: 'Passkeys checked on the server', d: 'WebAuthn challenges and signatures are verified server-side, and a test makes sure a bad one does not log anyone in.' },
       { t: 'CSV that is safe to open', d: 'Export escapes cells that start with =, +, - or @ so a spreadsheet cannot run them. Import previews rows and flags likely duplicates.' },

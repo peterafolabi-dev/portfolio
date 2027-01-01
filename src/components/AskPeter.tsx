@@ -15,17 +15,17 @@ function answer(raw: string): Msg {
   // A named project
   const p = projects.find((x) => q.includes(x.title.toLowerCase()) || q.includes(x.slug.replace('-', ' ')) || (x.slug === 'redcart' && q.includes('red cart')));
   if (p) {
-    const links = [{ label: 'Case study page', href: `/work/${p.slug}/` }, { label: 'Live demo', href: p.live }, ...(p.repo ? [{ label: 'Code on GitHub', href: p.repo }] : [])];
+    const links = [{ label: 'How I built it', href: `/work/${p.slug}/` }, { label: 'Live demo', href: p.live }, ...(p.repo ? [{ label: 'Code on GitHub', href: p.repo }] : [])];
     return { from: 'bot', text: `${p.title} (${p.kind}, ${p.year}). ${p.summary} The hard part: ${p.hard}${p.note ? ' Note: ' + p.note : ''}`, links };
   }
   if (has(q, ['hire', 'contact', 'email', 'reach', 'talk', 'interview', 'job', 'role', 'available', 'open to']))
-    return { from: 'bot', text: 'Peter is open to remote roles and internships. The fastest way is email; he replies from his phone.', links: [{ label: `Email ${EMAIL}`, href: `mailto:${EMAIL}?subject=${encodeURIComponent('Role or interview: Afolabi Peter')}` }, { label: 'LinkedIn', href: LINKEDIN }, { label: 'CV (PDF)', href: '/Afolabi-Peter-CV.pdf' }] };
+    return { from: 'bot', text: 'Peter is open to remote roles, internships and business websites. The fastest way is email; he replies from his phone.', links: [{ label: `Email ${EMAIL}`, href: `mailto:${EMAIL}?subject=${encodeURIComponent('Role or interview: Afolabi Peter')}` }, { label: 'LinkedIn', href: LINKEDIN }, { label: 'CV (PDF)', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['cv', 'resume', 'résumé']))
-    return { from: 'bot', text: 'The CV is a one-page PDF, updated December 2026.', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
+    return { from: 'bot', text: 'You can download his CV here. It is a PDF from December 2026.', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['project', 'built', 'build', 'work', 'portfolio', 'made']))
-    return { from: 'bot', text: 'Seven apps and three interactive concepts: ' + projects.map((x) => `${x.title} (${x.kind.split(' · ')[0]})`).join(', ') + '. Ask me about any one by name.', links: [{ label: 'See all projects', href: '/work/' }] };
+    return { from: 'bot', text: 'Twelve main projects: ' + projects.map((x) => `${x.title} (${x.kind.split(',')[0]})`).join(', ') + '. He also built 44 small business sites, listed at peter-workshop.vercel.app. Ask me about any project by name.', links: [{ label: 'See all projects', href: '/work/' }] };
   if (has(q, ['test', 'unittest', 'ci\\b', 'cicd', 'quality', 'property']))
-    return { from: 'bot', text: 'Tests are a habit, not an afterthought. StudyFlow has 550+ Django tests in CI. Oja Ledger runs 4 ledger invariants against 200 generated ledgers on every push (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests that run on a real database in CI. RedCart has 114 Django tests including the payment-amount check.', links: [{ label: 'Oja Ledger case study', href: '/work/oja-ledger/' }] };
+    return { from: 'bot', text: 'Peter has more than 900 automated tests across his projects. StudyFlow has 550+ Django tests. Oja Ledger checks 4 rules on 200 pretend sales books every time the code changes (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests on a real database. RedCart has 135 Django tests including the payment-amount check.', links: [{ label: 'How I built Oja Ledger', href: '/work/oja-ledger/' }] };
   if (has(q, ['paystack', 'payment', 'pay']))
     return { from: 'bot', text: 'Payments are verified on the server: the amount and currency are re-checked against the order before anything is marked paid (Travel & Stays and RedCart). All of it runs in Paystack test mode, so no real money moves.', links: [{ label: 'Travel & Stays', href: '/work/travel-stays/' }, { label: 'RedCart', href: '/work/redcart/' }] };
   if (has(q, ['stack', 'skill', 'tech', 'language', 'framework', 'special', 'tool', 'react', 'django', 'typescript', 'python']))
@@ -33,15 +33,15 @@ function answer(raw: string): Msg {
   if (has(q, ['experience', 'intern', 'freelance', 'malhub', 'tools by fk', 'company', 'employ']))
     return { from: 'bot', text: 'Freelance Full-Stack Developer since Dec 2025, including StudyFlow, which 438 students had signed up to by 17 December 2026. Software Engineering Intern at MALhub, Ilorin (Aug – Oct 2026, on-site industrial training): co-built Travel & Stays with a partner in React and Supabase. Also Customer Support & Sales Assistant at Tools by FK (Jul 2026 – now, remote, part-time).', links: [{ label: 'Experience', href: '/#experience' }] };
   if (has(q, ['school', 'study', 'university', 'education', 'cgpa', 'grade', 'degree', 'minna', 'futminna']))
-    return { from: 'bot', text: 'B.Eng. at the Federal University of Technology, Minna (2024 – 2028). CGPA 3.79/5.00, plus a Frontend Development certificate from MALhub (Oct 2026).' };
+    return { from: 'bot', text: 'B.Eng. at the Federal University of Technology, Minna (2024 – 2028). CGPA 3.79/5.00, plus certificates in Front-End Development from MALhub (Oct 2026) and AI Data Harness Solution Developer from Zetaris x SpaceXSI (Nov 2026).' };
   if (has(q, ['where', 'location', 'nigeria', 'live', 'based', 'time zone', 'timezone']))
     return { from: 'bot', text: 'Based in Nigeria (Lagos time, WAT, UTC+1), open to remote work.' };
   if (has(q, ['wrong', 'mistake', 'weak', 'limit', 'honest', 'gap', 'improve']))
-    return { from: 'bot', text: 'Honest gaps, all listed in the case studies: RedCart keeps money as float naira (Oja Ledger uses whole kobo); Travel & Stays has hold-expiry and a payment webhook written and tested but not switched on yet; payments are test mode; LogiTrack carrier sync is simulated without API keys.', links: [{ label: 'Travel & Stays case study', href: '/work/travel-stays/' }] };
+    return { from: 'bot', text: 'These are on the project pages: RedCart keeps money as float naira (Oja Ledger uses whole kobo); Travel & Stays has hold-expiry and a payment webhook written and tested but not switched on yet; payments are test mode; LogiTrack carrier sync is simulated without API keys.', links: [{ label: 'How I built Travel & Stays', href: '/work/travel-stays/' }] };
   if (has(q, ['github', 'code', 'repo', 'source']))
     return { from: 'bot', text: 'The code is public on GitHub, except Last Mic, which is in a private repository.', links: [{ label: 'github.com/peterafolabi-dev', href: GITHUB }] };
   if (has(q, ['who', 'about', 'peter', 'yourself', 'introduce']))
-    return { from: 'bot', text: 'Afolabi Peter is a Full-Stack Developer based in Nigeria. He builds money-handling software: an offline ledger that catches a changed naira, bookings the database refuses to double, and payments the server confirms.', links: [{ label: 'About', href: '/#about' }] };
+    return { from: 'bot', text: 'Afolabi Peter is a Full-Stack Developer based in Nigeria. He builds websites and web apps, and tests the payments, bookings and private data in them.', links: [{ label: 'About', href: '/#about' }] };
   if (has(q, ['hi\\b', 'hello', 'hey', 'help', 'what can']))
     return { from: 'bot', text: 'Hi! Ask me about Peter’s projects, tests, experience, stack, education or how to hire him.' };
   return { from: 'bot', text: 'I can only answer from what is on this site, and I am not sure about that one. Try asking about a project (for example “Oja Ledger”), tests, experience, stack, education, or how to contact Peter. Or just email him.', links: [{ label: `Email ${EMAIL}`, href: `mailto:${EMAIL}` }] };

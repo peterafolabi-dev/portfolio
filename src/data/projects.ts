@@ -11,7 +11,7 @@ export const projects: Project[] = [
     "slug": "last-mic",
     "note": "Concept event. The artists and tickets are made up. The code is in a private repository.",
     "title": "Last Mic",
-    "kind": "Live events · Concept",
+    "kind": "Live events, concept",
     "year": "Dec 2026 – now",
     "img": "/img/last-mic.jpg",
     "real": true,
@@ -24,7 +24,7 @@ export const projects: Project[] = [
       "Paystack",
       "Stripe"
     ],
-    "summary": "A platform for an online rap battle event: event passes, live fan voting, auditions, artist pages, and an admin control room that runs the show from the first round to the winner.",
+    "summary": "A site for an online rap battle. Fans buy a pass and vote live, artists audition and get their own page, and the organizer runs every round from one control room.",
     "hard": "Each account gets one vote per battle, the server closes voting when time runs out, and the split stays secret until the result is announced. A payment message can arrive twice without opening a second pass, and pot splits are exact to the last kobo. 133 automated tests cover voting, tickets, refunds and payouts.",
     "liveLabel": "Live site",
     "case": ""
@@ -32,7 +32,7 @@ export const projects: Project[] = [
   {
     "slug": "oja-ledger",
     "title": "Oja Ledger",
-    "kind": "Fintech · Own product",
+    "kind": "Money app, my own product",
     "year": "2026",
     "img": "/img/oja.jpg",
     "real": true,
@@ -45,16 +45,16 @@ export const projects: Project[] = [
       "PWA",
       "fast-check"
     ],
-    "summary": "Offline bookkeeping for Nigerian market traders. Record a sale in two taps with no internet, then get profit, VAT returns and the small-company tax check under the Nigeria Tax Act 2025.",
-    "hard": "Every entry is sealed with a SHA-256 hash of the one before it, so editing any past naira is detectable. Money is whole kobo, never floats, and four ledger invariants are checked against 200 generated trading histories each on every push.",
+    "summary": "A sales book for Nigerian market traders that needs no internet. Record a sale in two taps, then see your profit, your VAT and whether the small-company tax rate in the Nigeria Tax Act 2025 fits you.",
+    "hard": "Every record is sealed with a code made from the one before it (a SHA-256 hash), so changing one old naira shows. Money is kept in whole kobo, and four rules are each checked on 200 pretend sales books every time the code changes.",
     "liveLabel": "Live demo",
     "case": "https://github.com/peterafolabi-dev/oja-ledger/blob/main/docs/CASE_STUDY.md"
   },
   {
     "slug": "studyflow",
-    "note": "Free-tier hosting: the first load after a quiet spell can take up to a minute.",
+    "note": "It is on free hosting, so the first page can take up to a minute to open.",
     "title": "StudyFlow",
-    "kind": "EdTech · For FUT Minna students",
+    "kind": "Study app for FUT Minna students",
     "year": "2026",
     "img": "/img/studyflow.jpg",
     "real": true,
@@ -67,16 +67,16 @@ export const projects: Project[] = [
       "KaTeX",
       "Groq"
     ],
-    "summary": "A free study platform that 438 students at FUT Minna have signed up for. It has a study planner, an AI coach that knows each student's courses and deadlines, CGPA and attendance trackers, flashcards, practice tests and study groups.",
-    "hard": "Uploads are judged by their bytes, not their names: a renamed .exe is rejected by its magic bytes. AI output is sanitised before it touches the page, and AI features are rate-limited per user. 550+ tests run in CI.",
+    "summary": "A free study app that 438 students at FUT Minna have signed up for. It has a study planner, an AI coach that knows each student's courses and deadlines, CGPA and attendance records, flashcards, practice tests and study groups.",
+    "hard": "Files are checked by what is inside them, not by their name, so a program renamed as a PDF is refused. AI answers are cleaned before they reach the page, and each student has a fair limit. 550+ tests run on every change.",
     "liveLabel": "Live site",
     "case": ""
   },
   {
     "slug": "travel-stays",
-    "note": "Payments run in Paystack test mode: no real money moves.",
+    "note": "Payments are in Paystack test mode, so no real money moves.",
     "title": "Travel & Stays",
-    "kind": "Marketplace · MALhub internship",
+    "kind": "Booking marketplace, MALhub internship",
     "year": "Aug – Oct 2026",
     "img": "/img/travel.jpg",
     "real": true,
@@ -89,8 +89,8 @@ export const projects: Project[] = [
       "Row-level security",
       "Paystack"
     ],
-    "summary": "A two-sided marketplace for verified stays and local tours across Nigeria, with guests, hosts and tour guides, Paystack payments in naira, and an admin dashboard.",
-    "hard": "Two guests can't book the same dates, even in the same second: a Postgres exclusion constraint makes the double booking impossible, and CI proves it with a race of 8 sessions. A booking is only marked paid after the server confirms the exact amount and currency with Paystack (test mode), covered by 11 unit tests.",
+    "summary": "A place to book checked apartments and local tours across Nigeria. It has pages for guests, hosts, tour guides and the admin, with Paystack payments in naira.",
+    "hard": "Two guests can't book the same dates, even in the same second. The PostgreSQL database itself refuses the second one, and a test proves it by sending 8 bookings at once: only one gets in. A booking counts as paid only after the server confirms the exact amount and currency with Paystack (test mode).",
     "liveLabel": "Live site",
     "case": "https://github.com/peterafolabi-dev/travel-stays/blob/master/docs/CASE_STUDY.md"
   },
@@ -104,8 +104,8 @@ export const projects: Project[] = [
     "live": "https://redcart-ten.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/Retail-Logistics-Core",
     "stack": ["Django", "PostgreSQL", "three.js", "Next.js", "TypeScript", "Groq LLM"],
-    "summary": "An online store where customers can negotiate the price with an automated seller. The agreed price is the price at checkout. It has a Django site and a Next.js storefront on one catalogue.",
-    "hard": "Her lowest price never reaches the browser until the deal is done, and 1,500 random buyers in the tests could not get below it. The agreed price lives on the server, lasts 24 hours and is checked again before Paystack (test mode) can complete an order. There is also an AI shop assistant that may only answer from the database and real policy documents. 135 tests run in CI.",
+    "summary": "An online shop where you bargain with the seller, the way you do in the market. The price you agree is the price you pay. It has a Django site and a Next.js shop front using the same products.",
+    "hard": "Her lowest price never reaches the browser until the deal is done, and 1,500 random buyers in the tests could not get below it. The agreed price lives on the server, lasts 24 hours and is checked again before Paystack (test mode) can complete an order. There is also an AI shop assistant that may only answer from the database and real policy documents. 135 tests run on every change.",
     "liveLabel": "Live site",
     "case": "https://github.com/peterafolabi-dev/Retail-Logistics-Core/blob/main/docs/CASE_STUDY.md"
   },
@@ -120,15 +120,15 @@ export const projects: Project[] = [
     "live": "https://logitrack-demo-kappa.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/LogiTrack",
     "stack": ["Django", "three.js", "JavaScript"],
-    "summary": "Delivery dispatch on a 3D map of Nigeria's main roads. Report a blocked road once and every truck turns back, goes round or waits, whichever arrives first.",
-    "hard": "I wrote the route-finding with no map library. It plans by arrival time, because drivers sleep from 8pm to 5am and sometimes waiting for a road to open is faster than going round. Trucks reroute from the middle of a road without jumping. The same brain runs in Python and in the browser, and a test compares them on 60 random trips with floods.",
+    "summary": "Follow delivery trucks on a 3D map of Nigeria's main roads. Report a blocked road once, and every truck turns back, goes around or waits, whichever gets there first.",
+    "hard": "I wrote the route-finding with no map library. It plans by arrival time, because drivers sleep from 8pm to 5am and sometimes waiting for a road to open is faster than going around. Trucks reroute from the middle of a road without jumping. The same route-finder runs in Python and in the browser, and a test compares them on 60 random trips with floods.",
     "liveLabel": "Live demo",
     "case": ""
   },
   {
     "slug": "spendwise",
     "title": "SpendWise",
-    "kind": "Personal finance · Naira",
+    "kind": "Personal money app",
     "year": "2026",
     "img": "/img/spendwise.jpg",
     "real": true,
@@ -148,7 +148,7 @@ export const projects: Project[] = [
   {
     "slug": "weathernow",
     "title": "WeatherNow",
-    "kind": "Weather dashboard · SkillMe internship",
+    "kind": "Weather app, SkillMe internship",
     "year": "Dec 2026 – now",
     "img": "/img/weathernow.jpg",
     "real": true,
@@ -168,7 +168,7 @@ export const projects: Project[] = [
   {
     "slug": "groundtruth",
     "title": "GroundTruth",
-    "kind": "Civic data · Prototype",
+    "kind": "Civic data, prototype",
     "year": "2026",
     "img": "/img/groundtruth.jpg",
     "real": true,
@@ -179,20 +179,20 @@ export const projects: Project[] = [
       "JavaScript",
       "3D map"
     ],
-    "summary": "A prototype that checks whether a public project in a budget is described clearly enough to be verified, with an interactive map that ranks which projects to visit first.",
+    "summary": "It reads a government budget line and tells you if the project is described clearly enough for someone to go and check it. A map then shows which projects to visit first.",
     "hard": "Budget lines are often vague. The first rules agreed with manual review on 46 of 58 real lines, and two fixes raised that to 56 of 58. That second score is on the same lines, so it still needs a fresh test."
   },
   {
     "slug": "halo",
     "title": "HALO",
-    "kind": "Headphone shop you can hear · Concept",
+    "kind": "Headphone shop you can hear, concept",
     "year": "2026",
     "img": "/img/halo.jpg",
     "real": true,
     "live": "https://halo-store-one.vercel.app",
     "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/halo",
     "stack": ["Three.js", "Web Audio API", "GSAP", "Vite"],
-    "summary": "A 3D headphone store with 210 products to turn, take apart and recolour, and a sound demo of noise cancelling in busy places.",
+    "summary": "A 3D headphone store with 210 products to turn, take apart and recolor, and a sound demo of noise cancelling in busy places.",
     "hard": "Every noise is made live with the Web Audio API, with no recordings. Each model cuts the noise by a different amount, and I measured the difference: the bare street plays about 25 dB louder than it does through the HALO One. The products and their noise figures are a concept.",
     "liveLabel": "Live demo",
     "case": ""
@@ -200,7 +200,7 @@ export const projects: Project[] = [
   {
     "slug": "orbis",
     "title": "ORBIS",
-    "kind": "World atlas · Concept",
+    "kind": "World atlas, concept",
     "year": "2026",
     "img": "/img/orbis.jpg",
     "real": true,
@@ -215,7 +215,7 @@ export const projects: Project[] = [
   {
     "slug": "sonara",
     "title": "SONARA",
-    "kind": "Music from your name · Concept",
+    "kind": "Music from your name, concept",
     "year": "2026",
     "img": "/img/sonara.jpg",
     "real": true,
@@ -223,7 +223,7 @@ export const projects: Project[] = [
     "repo": "https://github.com/peterafolabi-dev/peterafolabi-dev/tree/main/sonara",
     "stack": ["Web Audio API", "JavaScript", "Vite"],
     "summary": "A browser music studio that turns the tone marks of a Yoruba name into a drum line, with 39 rhythms to arrange and record.",
-    "hard": "It splits a name into syllables, reads the tone marks and bends a synthesised drum to each pitch. Without tone marks it says the tune is a guess and lets you correct it. No samples and no audio files.",
+    "hard": "It splits a name into syllables, reads the tone marks and bends a computer-made drum to each pitch. Without tone marks it says the tune is a guess and lets you correct it. No samples and no audio files.",
     "liveLabel": "Live demo",
     "case": ""
   }

@@ -5,12 +5,13 @@ import CodePeek from '../../components/CodePeek';
 import { peeks } from '../../data/peeks';
 const clips = ['studyflow', 'oja-ledger', 'redcart', 'logitrack', 'spendwise', 'travel-stays', 'halo', 'orbis', 'sonara'];
 ---
-<Base title="Projects — Afolabi Peter" description="Nine apps and three interactive concepts by Afolabi Peter: live events, fintech, marketplace, e-commerce, edtech, logistics and 3D web, each with a live demo.">
+<Base title="Projects | Afolabi Peter" description="Twelve projects by Afolabi Peter: nine web apps and three experiments with 3D and sound. Each one has a live demo.">
 <section class="wrap pb-20 pt-32 sm:pt-40">
   <p class="mb-5 inline-block rounded-md bg-cream/10 px-3 py-1 text-sm text-cream/92">I love building things</p>
-  <p class="eyebrow mb-4">Selected work · {projects.length} projects</p>
+  <p class="eyebrow mb-4">{projects.length} projects</p>
   <h1 class="text-[clamp(2.6rem,7vw,5rem)] font-semibold leading-[.92] tracking-[-0.04em]">Projects</h1>
-  <p class="mt-6 max-w-xl text-base text-cream/90 sm:text-lg">Nine web apps across live events, fintech, marketplaces, e-commerce, edtech and logistics, then three 3D and audio concepts. Each one has a live demo and a page on how it works, and most have public code.</p>
+  <p class="mt-6 max-w-xl text-base text-cream/90 sm:text-lg">Nine web apps for study, money, travel, shopping, events and delivery, then three experiments with 3D and sound. You can open every one, and most show their code.</p>
+  <a href="https://peter-workshop.vercel.app" target="_blank" rel="noopener" class="btn btn-ghost mt-6">See my 44 small business sites ↗</a>
 
   <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((p, i) => (

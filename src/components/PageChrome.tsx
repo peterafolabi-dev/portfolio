@@ -5,7 +5,7 @@ const SECTIONS = [
   ['flagship', 'Oja Ledger'],
   ['studyflow', 'StudyFlow'],
   ['work', 'More projects'],
-  ['capabilities', 'Capabilities'],
+  ['capabilities', 'What I do'],
   ['experience', 'Experience'],
   ['about', 'About'],
   ['contact', 'Contact'],

@@ -81,12 +81,12 @@ export default function TamperDemo() {
       <div className={`flex flex-wrap items-center justify-between gap-3 border-b border-white/[.14] px-5 py-4 sm:px-6 ${chainOk ? (fingerprintMatches ? 'bg-teal/10' : 'bg-amber/10') : 'bg-accent/15'}`} role="status" aria-live="polite">
         <p className="text-sm font-medium sm:text-base">
           {!chainOk
-            ? `✗ Entry #${firstBad + 1} was changed after it was recorded`
+            ? `✗ Record #${firstBad + 1} was changed after it was saved`
             : fingerprintMatches
-              ? '✓ Books balanced and sealed'
-              : '⚠ Chain is valid again, but the fingerprint is not the one you wrote down'}
+              ? '✓ Nothing has been changed'
+              : '⚠ The change is hidden, but the book code is not the one you wrote down'}
         </p>
-        <p className="font-mono text-[11px] uppercase tracking-widest text-cream/75">Fingerprint now: {headNow ? short(headNow) : '…'}</p>
+        <p className="font-mono text-[11px] uppercase tracking-widest text-cream/75">Book code now: {headNow ? short(headNow) : '…'}</p>
       </div>
 
       <ol className="divide-y divide-white/[.12]">
@@ -116,9 +116,9 @@ export default function TamperDemo() {
 
       <div className="flex flex-wrap items-center gap-3 border-t border-white/[.14] px-5 py-4 sm:px-6">
         <button onClick={reset} className="btn btn-ghost !px-4 !py-2 text-xs" disabled={!edited && chainOk && fingerprintMatches}>Restore</button>
-        <button onClick={forge} className="btn btn-ghost !px-4 !py-2 text-xs" disabled={!edited}>Try to cover it up (recompute the hashes)</button>
+        <button onClick={forge} className="btn btn-ghost !px-4 !py-2 text-xs" disabled={!edited}>Try to hide the change</button>
         <p className="w-full text-xs text-cream/75 sm:w-auto sm:flex-1 sm:text-right">
-          Edit any amount. Covering it up repairs the chain but changes the fingerprint, so it only gets caught if the owner wrote the old one down. Tamper-evident, not tamper-proof.
+          Change any amount and watch. Hiding it gives the book a new code at the top, so the owner catches it if they wrote the old code down.
         </p>
       </div>
     </div>
