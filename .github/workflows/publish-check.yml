@@ -1,0 +1,21 @@
+name: Publish check
+# Vercel's free plan stops publishing after 100 deployments in a day.
+# This looks at the live site and, if the newest version is missing, pushes an empty commit so Vercel tries again.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 11,15,19 2 1 *'
+    - cron: '37 7,15 3,4 1 *'
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if curl -fsSL https://portfolio-one-kappa-p2gg1ejjj4.vercel.app/brands/full-dress-groom/ | grep -q "Full Dress"; then echo "Already live"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Ask Vercel to publish the latest version"
+          git push

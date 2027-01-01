@@ -11,7 +11,7 @@ const facts = {
     'Software Engineering Intern at MALhub, Ilorin (Aug – Oct 2026, on-site industrial training): co-built Travel & Stays with a partner, owning the React front end and Supabase back end; double bookings made impossible by a PostgreSQL exclusion constraint; Paystack payments verified server-side with 11 unit tests in CI.',
     'Customer Support & Sales Assistant at Tools by FK (Jul 2026 – now, remote, part-time): advises students and professionals on AI and digital tools, manages orders, subscription activations and account access.',
   ],
-  smallBusinessSites: 'Peter also designed and built 44 small business sites and tools (his own brand ideas, such as Keep This party gifts, Safe Eye CCTV planner, Good Seat office chairs and Half Plot house plans). None of them is open for sales yet. All are listed at https://peter-workshop.vercel.app',
+  smallBusinessSites: 'Peter also designed and built 44 small business sites and tools (his own brand ideas, such as Keep This party gifts, Safe Eye CCTV planner, Good Seat office chairs and Half Plot house plans). None of them is open for sales yet. All are listed at https://afolabipeter-dev.vercel.app/workshop/',
   stack: 'Languages: TypeScript, JavaScript, Python. Frontend: React, Next.js, Tailwind CSS. Backend and data: Django, Supabase, PostgreSQL.',
   projects: projects.map((p) => ({
     name: p.title, kind: p.kind, year: p.year, summary: p.summary, hardestPart: p.hard, note: p.note ?? null, stack: p.stack,

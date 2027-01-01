@@ -23,7 +23,7 @@ function answer(raw: string): Msg {
   if (has(q, ['cv', 'resume', 'résumé']))
     return { from: 'bot', text: 'You can download his CV here. It is a PDF from December 2026.', links: [{ label: 'Download CV', href: '/Afolabi-Peter-CV.pdf' }] };
   if (has(q, ['project', 'built', 'build', 'work', 'portfolio', 'made']))
-    return { from: 'bot', text: 'Twelve main projects: ' + projects.map((x) => `${x.title} (${x.kind.split(',')[0]})`).join(', ') + '. He also built 44 small business sites, listed at peter-workshop.vercel.app. Ask me about any project by name.', links: [{ label: 'See all projects', href: '/work/' }] };
+    return { from: 'bot', text: 'Twelve main projects: ' + projects.map((x) => `${x.title} (${x.kind.split(',')[0]})`).join(', ') + '. He also built 44 small business sites, listed at afolabipeter-dev.vercel.app/workshop/. Ask me about any project by name.', links: [{ label: 'See all projects', href: '/work/' }] };
   if (has(q, ['test', 'unittest', 'ci\\b', 'cicd', 'quality', 'property']))
     return { from: 'bot', text: 'Peter has more than 900 automated tests across his projects. StudyFlow has 550+ Django tests. Oja Ledger checks 4 rules on 200 pretend sales books every time the code changes (29 tests). Travel & Stays has 11 unit tests on the Paystack payment decision plus Postgres tests on a real database. RedCart has 135 Django tests including the payment-amount check.', links: [{ label: 'How I built Oja Ledger', href: '/work/oja-ledger/' }] };
   if (has(q, ['paystack', 'payment', 'pay']))

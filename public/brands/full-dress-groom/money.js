@@ -1,0 +1,7 @@
+const num=x=>{const n=parseFloat(String(x??'').replace(/,/g,''));return isFinite(n)&&n>0?n:0},nf=(n,d=0)=>n.toLocaleString('en-NG',{maximumFractionDigits:d}),naira=n=>'₦'+(Math.round(n*100)%100?n.toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2}):nf(Math.round(n))),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 1250300.50 -> One million, two hundred and fifty thousand, three hundred naira, fifty kobo only
+const words=(()=>{const A='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),T='  twenty thirty forty fifty sixty seventy eighty ninety'.split(' '),S=['','thousand','million','billion','trillion'];
+const three=n=>{const h=Math.floor(n/100),r=n%100,t=r<20?(r?A[r]:''):T[Math.floor(r/10)]+(r%10?'-'+A[r%10]:'');return(h?A[h]+' hundred'+(t?' and ':''):'')+t};
+const whole=n=>{if(!n)return'zero';const g=[];for(let i=0;n&&i<5;i++,n=Math.floor(n/1000))if(n%1000)g.unshift([n%1000,S[i]]);return g.map(([v,s],i)=>(i===g.length-1&&g.length>1&&!s&&v<100?'and ':'')+three(v)+(s?' '+s:'')).join(', ').replace(/, and /,' and ')};
+return n=>{if(n>=1e15)return'';const k=Math.round(n*100),N=Math.floor(k/100),b=k%100,s=whole(N)+' naira'+(b?`, ${whole(b)} kobo`:'')+' only';return s[0].toUpperCase()+s.slice(1)}})();
+if(typeof module!=='undefined')module.exports={num,nf,naira,words};

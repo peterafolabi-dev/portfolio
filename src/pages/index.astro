@@ -51,7 +51,7 @@ const jobs = [
 ];
 const stats = [
   ['438', 'students signed up to StudyFlow. 376 of them used it in one month (18 Nov to 17 Dec 2026).', '/work/studyflow/', 'See StudyFlow'],
-  ['44', 'small business sites and tools, from wedding invitations to office chairs. All designed and built by me.', 'https://peter-workshop.vercel.app', 'See all 44'],
+  ['44', 'small business sites and tools, from wedding invitations to office chairs. All designed and built by me.', '/workshop/', 'See all 44'],
   ['900+', 'automated tests check my work. They cover payments, private data, votes and bookings.', '/#testing', 'See what I test'],
 ];
 const tests = [
@@ -103,10 +103,10 @@ const tools = [
 <section id="ring" class="overflow-hidden pb-14 pt-4 sm:pb-20" aria-label="Apps I have built, on phones">
   <div class="ring" data-ring>
     {ring.map(([id, name, what]) => (
-      <a href={`https://${id === 'save-our-day' ? 'cloth-and-ring' : id}.vercel.app`} target="_blank" rel="noopener" data-n={name} data-w={what} aria-label={`Open ${name}. ${what}`} draggable="false"><img src={`/img/ring/${id}.webp`} width="300" height="600" alt="" draggable="false" /></a>
+      <a href={id === 'full-dress-groom' ? '/brands/full-dress-groom/' : `https://${id === 'save-our-day' ? 'cloth-and-ring' : id}.vercel.app`} target="_blank" rel="noopener" data-n={name} data-w={what} aria-label={`Open ${name}. ${what}`} draggable="false"><img src={`/img/ring/${id}.webp`} width="300" height="600" alt="" draggable="false" /></a>
     ))}
   </div>
-  <div class="wrap text-center"><p class="mt-5 text-xl font-medium text-white" data-ring-n>{ring[0][1]}</p><p class="mx-auto mt-1 min-h-12 max-w-[19rem] text-sm text-cream/90 sm:max-w-none sm:min-h-0" data-ring-w>{ring[0][2]}</p><a href="https://peter-workshop.vercel.app" target="_blank" rel="noopener" class="btn btn-ghost mt-5">See all 44 small business sites</a></div>
+  <div class="wrap text-center"><p class="mt-5 text-xl font-medium text-white" data-ring-n>{ring[0][1]}</p><p class="mx-auto mt-1 min-h-12 max-w-[19rem] text-sm text-cream/90 sm:max-w-none sm:min-h-0" data-ring-w>{ring[0][2]}</p><a href="/workshop/" target="_blank" rel="noopener" class="btn btn-ghost mt-5">See all 44 small business sites</a></div>
 </section>
 <style>
 .ring{position:relative;height:400px;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
