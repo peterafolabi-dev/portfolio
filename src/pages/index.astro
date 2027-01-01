@@ -8,6 +8,14 @@ import { projects } from '../data/projects';
 
 const clips = ['redcart', 'logitrack', 'spendwise', 'travel-stays', 'halo', 'orbis', 'sonara'];
 const items = projects.filter((p) => !['oja-ledger', 'studyflow'].includes(p.slug)).map((p) => ({ slug: p.slug, title: p.title, kind: p.kind, year: p.year, img: p.img, clip: clips.includes(p.slug), stack: p.stack, peek: peeks[p.slug] }));
+const small = [
+  ['half-plot', 'Half Plot', 'Type the size of your land, see the house plans that fit, and turn the house in 3D.'],
+  ['load-and-light', 'Load and Light', 'Sizes a solar system from the appliances and writes the quotation.'],
+  ['board-and-blade', 'Board and Blade', 'Works out every piece of a cabinet and the best way to cut the boards.'],
+  ['iron-and-arch', 'Iron and Arch', 'Draws a gate from its size and lists every pipe to cut.'],
+  ['signed-and-stamped', 'Signed and Stamped', 'Invoices, receipts and letters as a PDF, made on the phone.'],
+  ['reach-band-seven', 'Band Seven', 'IELTS practice with a timer, recording and a reason for each answer.'],
+];
 const caps = [
   ['Full-stack web apps', 'React, Next.js and Django front to back, deployed on real infrastructure.'],
   ['Payments & money logic', 'Server-verified Paystack payments, whole-kobo maths, ledgers that can’t be quietly edited.'],
@@ -154,6 +162,23 @@ const tools = [
     </div>
   </div>
   <ProjectCarousel client:visible items={items} />
+  <div class="wrap mt-16 sm:mt-24">
+    <div data-r class="mb-8 grid gap-4 md:grid-cols-2 md:items-end">
+      <h3 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">Small tools for real work</h3>
+      <p class="text-cream/90">Each one does one job on a phone, keeps its data on the phone, and works with no network. They are new and have no customers yet, so I am still learning what people need.</p>
+    </div>
+    <ul class="-mx-5 flex snap-x snap-mandatory scroll-pl-5 gap-4 overflow-x-auto px-5 pb-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
+      {small.map(([id, name, what]) => (
+        <li class="w-[62vw] max-w-[250px] shrink-0 snap-start lg:w-auto">
+          <a href={`https://${id}.vercel.app`} target="_blank" rel="noopener" class="group block">
+            <span class="block overflow-hidden rounded-[26px] border-[5px] border-[#26262c] bg-slate shadow-[0_30px_50px_-26px_#000] transition-transform duration-300 group-hover:-translate-y-2"><img src={`/img/tools/${id}.webp`} width="440" height="880" loading="lazy" alt={`${name} on a phone`} class="block w-full" /></span>
+            <b class="mt-4 block text-lg font-medium text-white group-hover:text-accent">{name}</b>
+            <span class="mt-1 block text-sm text-cream/90">{what}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>
 
 <section id="testing" class="py-12 sm:py-16" aria-label="Testing">
