@@ -10,14 +10,18 @@ const clips = ['redcart', 'logitrack', 'spendwise', 'travel-stays', 'halo', 'orb
 const items = projects.filter((p) => !['oja-ledger', 'studyflow'].includes(p.slug)).map((p) => ({ slug: p.slug, title: p.title, kind: p.kind, year: p.year, img: p.img, clip: clips.includes(p.slug), stack: p.stack, peek: peeks[p.slug] }));
 const ring = [
   ['half-plot', 'Half Plot', 'Type the size of your land and turn the house in 3D.'],
+  ['keep-this-gifts', 'Keep This', 'Type two names and see them on the party cup.'],
   ['load-and-light', 'Load and Light', 'Sizes a solar system and writes the quotation.'],
+  ['safe-eye-cctv', 'Safe Eye', 'Place cameras on a floor plan and see the blind spots.'],
   ['drink-wahala', 'Wahala', 'A soda shop with a can you can spin.'],
+  ['good-seat-office', 'Good Seat', 'Enter your height and get the right chair and desk height.'],
   ['iron-and-arch', 'Iron and Arch', 'Draws a gate and lists every pipe to cut.'],
+  ['true-yard-ankara', 'True Yard', 'Checks if the Ankara you bought is really six yards.'],
   ['hang-it-well', 'Hang It Well', 'Shows the curtain on your window and counts the yards.'],
+  ['full-dress-groom', 'Full Dress', 'Works out cap, bead and stick sizes for a groom.'],
   ['signed-and-stamped', 'Signed and Stamped', 'Invoices, receipts and letters, made on the phone.'],
+  ['site-watch-ng', 'Site Watch', 'Keeps an eye on a building site from far away.'],
   ['pot-and-price', 'Pot and Price', 'A restaurant menu that opens from a QR code.'],
-  ['board-and-blade', 'Board and Blade', 'Works out the best way to cut the boards.'],
-  ['dressed-for-duty', 'Dressed for Duty', 'Draws staff uniforms and counts the sizes.'],
   ['reach-band-seven', 'Band Seven', 'IELTS practice with a reason for each answer.'],
   ['card-day', 'Card Day', 'ID cards and certificates for a whole school.'],
   ['save-our-day', 'Cloth and Ring', 'Wedding invitations guests open from a link.'],
@@ -101,7 +105,7 @@ const tools = [
       <a href={`https://${id === 'save-our-day' ? 'cloth-and-ring' : id}.vercel.app`} target="_blank" rel="noopener" data-n={name} data-w={what} aria-label={`Open ${name}. ${what}`} draggable="false"><img src={`/img/ring/${id}.webp`} width="300" height="600" alt="" draggable="false" /></a>
     ))}
   </div>
-  <div class="wrap text-center"><p class="mt-5 text-xl font-medium text-white" data-ring-n>{ring[0][1]}</p><p class="mx-auto mt-1 min-h-12 max-w-[19rem] text-sm text-cream/90 sm:max-w-none sm:min-h-0" data-ring-w>{ring[0][2]}</p></div>
+  <div class="wrap text-center"><p class="mt-5 text-xl font-medium text-white" data-ring-n>{ring[0][1]}</p><p class="mx-auto mt-1 min-h-12 max-w-[19rem] text-sm text-cream/90 sm:max-w-none sm:min-h-0" data-ring-w>{ring[0][2]}</p><a href="https://peter-workshop.vercel.app" target="_blank" rel="noopener" class="btn btn-ghost mt-5">See all 44 small business sites</a></div>
 </section>
 <style>
 .ring{position:relative;height:400px;perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
@@ -114,7 +118,7 @@ const tools = [
   const nm = document.querySelector('[data-ring-n]')!, wt = document.querySelector('[data-ring-w]')!, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let a = 0, spin = 0, held: number | null = null, moved = 0, front = -1, last = 0, seen = false, over = false, sy = scrollY;
   const put = () => {
-    const r = innerWidth > 860 ? 600 : 395; let best = -2, bi = 0;
+    const r = innerWidth > 860 ? 800 : 500; let best = -2, bi = 0;
     E.forEach((e, i) => {
       const t = a + (i / n) * T, z = Math.cos(t); if (z > best) { best = z; bi = i; }
       e.style.transform = `translate(-50%,-50%) translateX(${Math.sin(t) * r}px) translateZ(${(z - 1) * r}px) rotateY(${t * 57.3}deg)`;
